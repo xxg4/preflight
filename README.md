@@ -4,7 +4,6 @@ Check your app against Saudi Arabia's Personal Data Protection Law (PDPL) **befo
 
 Preflight reads your code, asks a few questions the code can't answer, and gives you a report: what may break the law, where it is in your code, how to fix it, and whether you're ready to launch.
 
-> This is a course project and a screening tool, **not legal advice**. It can miss problems.
 
 ## Screenshots
 
