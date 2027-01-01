@@ -1,0 +1,27 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "topic": "legal_basis",
+      "question": "Your signup endpoint collects national_id and phone. What is your legal basis for the national ID — consent, a contract, or a legal requirement?",
+      "why_asked": "national_id at models/user.py:14, no consent code"
+    },
+    {
+      "id": "q2",
+      "topic": "retention_period",
+      "question": "How long do you keep user records after an account is deleted?",
+      "why_asked": "no deletion or retention logic found"
+    },
+    {
+      "id": "q3",
+      "topic": "cross_border",
+      "question": "Your config points to an AWS region in Ireland. Is user data actually stored there, or is that test-only?",
+      "why_asked": "AWS_REGION=eu-west-1 at .env.example:3"
+    }
+  ],
+  "answers": {
+    "q1": "We use it to verify identity at signup. We don't ask for consent.",
+    "q2": "We haven't decided yet, we keep everything.",
+    "q3": "Yes, production is in Ireland."
+  }
+}

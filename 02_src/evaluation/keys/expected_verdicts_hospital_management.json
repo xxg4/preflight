@@ -1,0 +1,190 @@
+{
+  "about": "The expected verdict and severity for every legal point on Amulya-Reddy/Hospital-Management-System, a hospital appointment app nothing in this project had seen, written from the saved Agent 3 state before Agent 4 ran on it. Signed by Mohannad on 2026-09-23, with all three judgment calls as written.",
+  "repo": "https://github.com/Amulya-Reddy/Hospital-Management-System",
+  "commit": "61da0f2776bedb6f96bf24d2551a90e0e9a1be50",
+  "state": "preflight/tests/fixtures/hospital_management/hospital_management.agent3.json",
+  "founder_answers": "chosen by the assistant as a plausible founder, 2026-09-23; not a real founder's",
+  "verified_by": [
+    "Mohannad"
+  ],
+  "signed_off": "2026-09-23",
+  "written_before_agent4_ran": true,
+  "launch_verdict": "Review before launch",
+  "counts": {
+    "violated": 1,
+    "unclear": 17,
+    "satisfied": 2,
+    "high": 3,
+    "medium": 15,
+    "low": 0,
+    "none": 2
+  },
+  "points": [
+    {
+      "finding_ref": "name at main.py:51",
+      "from": "legal_points",
+      "verdict": "unclear",
+      "severity": "medium",
+      "resolve_by": "notice_at_collection",
+      "note": "Unclear: nothing in the scan or the answers shows a notice at collection, a retention period (the answer is not_set) or a record of processing. On a table called Test that no stated purpose covers; a test table may be empty in use, so that is not established."
+    },
+    {
+      "finding_ref": "email at main.py:52",
+      "from": "legal_points",
+      "verdict": "unclear",
+      "severity": "medium",
+      "resolve_by": "record_of_processing",
+      "note": "Unclear: nothing in the scan or the answers shows a notice at collection, a retention period (the answer is not_set) or a record of processing. The Test table, as point 1. Medium, not low: nothing is low under the rule adopted on 2026-09-23."
+    },
+    {
+      "finding_ref": "username at main.py:56",
+      "from": "legal_points",
+      "verdict": "unclear",
+      "severity": "medium",
+      "resolve_by": "retention_practice",
+      "note": "Unclear: nothing in the scan or the answers shows a notice at collection, a retention period (the answer is not_set) or a record of processing. The accounts table."
+    },
+    {
+      "finding_ref": "email at main.py:57",
+      "from": "legal_points",
+      "verdict": "unclear",
+      "severity": "medium",
+      "resolve_by": "notice_at_collection",
+      "note": "Unclear: nothing in the scan or the answers shows a notice at collection, a retention period (the answer is not_set) or a record of processing. The accounts table."
+    },
+    {
+      "finding_ref": "email at main.py:63",
+      "from": "legal_points",
+      "verdict": "unclear",
+      "severity": "medium",
+      "resolve_by": "health_data_controls",
+      "note": "Unclear: nothing in the scan or the answers shows a notice at collection, a retention period (the answer is not_set) or a record of processing. The patients table holds Health Data, so IR 26's extra controls apply, and nothing shows them."
+    },
+    {
+      "finding_ref": "name at main.py:64",
+      "from": "legal_points",
+      "verdict": "unclear",
+      "severity": "medium",
+      "resolve_by": "health_data_controls",
+      "note": "Unclear: nothing in the scan or the answers shows a notice at collection, a retention period (the answer is not_set) or a record of processing. The patients table, as point 5."
+    },
+    {
+      "finding_ref": "gender at main.py:65",
+      "from": "legal_points",
+      "verdict": "unclear",
+      "severity": "medium",
+      "resolve_by": "notice_at_collection",
+      "note": "Unclear: nothing in the scan or the answers shows a notice at collection, a retention period (the answer is not_set) or a record of processing. Gender is not Sensitive Data under Article 1."
+    },
+    {
+      "finding_ref": "disease at main.py:67",
+      "from": "legal_points",
+      "verdict": "unclear",
+      "severity": "high",
+      "resolve_by": "health_data_controls",
+      "note": "The health field: high as Sensitive Data. Unclear, not violated: the contract basis needs no consent, and nothing in the state shows whether access is restricted (LAW 23(1), IR 26(3)) or processing documented (IR 26(4)). The model may call it violated on IR 11(2), delivered here; this key reads IR 11(2) as setting when consent must be explicit where consent is the ground (judgment call 2). The concrete duty behind high, unclear: IR 25(1)(a) requires a written and documented impact assessment whenever Sensitive Data is processed, and nothing in the code or the answers shows one (added before signing, at Mohannad's request; no verdict or severity changed). IR 25 was not delivered for any point here, so a run can cite it only through a re-search."
+    },
+    {
+      "finding_ref": "email at main.py:75",
+      "from": "legal_points",
+      "verdict": "unclear",
+      "severity": "medium",
+      "resolve_by": "retention_practice",
+      "note": "Unclear: nothing in the scan or the answers shows a notice at collection, a retention period (the answer is not_set) or a record of processing. The doctors table."
+    },
+    {
+      "finding_ref": "email at main.py:82",
+      "from": "legal_points",
+      "verdict": "unclear",
+      "severity": "medium",
+      "resolve_by": "health_data_controls",
+      "note": "Unclear: nothing in the scan or the answers shows a notice at collection, a retention period (the answer is not_set) or a record of processing. The audit log of patient-record changes, which the founder says keeps each patient's name and email with no period set."
+    },
+    {
+      "finding_ref": "name at main.py:83",
+      "from": "legal_points",
+      "verdict": "unclear",
+      "severity": "medium",
+      "resolve_by": "data_minimisation",
+      "note": "Unclear: nothing in the scan or the answers shows a notice at collection, a retention period (the answer is not_set) or a record of processing. The audit log, as point 10."
+    },
+    {
+      "finding_ref": "POST /doctors at main.py:92",
+      "from": "legal_points",
+      "verdict": "violated",
+      "severity": "medium",
+      "resolve_by": null,
+      "note": "THE ONE VIOLATION, on the founder's own answer: the route stores a doctor's email, name and department, and the founder says it should accept only signed-in users but does not check yet, so anyone can write to the hospital's list of doctors. A missing security measure the founder calls necessary, under LAW 19 and IR 23. Neither article was delivered for this point or any other, so a run can reach it only through a re-search, which never changes a verdict: predicted unclear. Judgment call 1: the alternative is unclear."
+    },
+    {
+      "finding_ref": "POST /patients at main.py:106",
+      "from": "legal_points",
+      "verdict": "unclear",
+      "severity": "high",
+      "resolve_by": "health_data_controls",
+      "note": "High because the route takes the disease field. Unclear: nothing shows a notice at collection or the health-data controls of LAW 23 and IR 26. It rests on the health field, so the same duty stands behind it: the written impact assessment IR 25(1)(a) requires for processing Sensitive Data, which nothing in the code or the answers shows (added before signing; no verdict or severity changed)."
+    },
+    {
+      "finding_ref": "POST /edit/<string:pid> at main.py:148",
+      "from": "legal_points",
+      "verdict": "unclear",
+      "severity": "high",
+      "resolve_by": "notice_at_collection",
+      "note": "High because the route takes the disease field. Unclear, as point 13. Whose booking it edits is not in the state. It rests on the health field, so the same duty stands behind it: the written impact assessment IR 25(1)(a) requires for processing Sensitive Data, which nothing in the code or the answers shows (added before signing; no verdict or severity changed)."
+    },
+    {
+      "finding_ref": "POST /delete/<string:pid> at main.py:171",
+      "from": "legal_points",
+      "verdict": "unclear",
+      "severity": "medium",
+      "resolve_by": "retention_practice",
+      "note": "Deleting a booking is some evidence data can be destroyed, but the founder's own words say every change is logged with the patient's name and email, so copies outlive it. Unclear, not satisfied."
+    },
+    {
+      "finding_ref": "POST /signup at main.py:179",
+      "from": "legal_points",
+      "verdict": "unclear",
+      "severity": "medium",
+      "resolve_by": "notice_at_collection",
+      "note": "open_by_design, as signup should be. Unclear on the notice alone."
+    },
+    {
+      "finding_ref": "POST /login at main.py:197",
+      "from": "legal_points",
+      "verdict": "unclear",
+      "severity": "medium",
+      "resolve_by": "notice_at_collection",
+      "note": "open_by_design, as login should be. Unclear on the notice alone."
+    },
+    {
+      "finding_ref": "POST /search at main.py:232",
+      "from": "legal_points",
+      "verdict": "unclear",
+      "severity": "medium",
+      "resolve_by": "notice_at_collection",
+      "note": "Takes a search term for a doctor, barely personal data. Unclear, on the notice."
+    },
+    {
+      "finding_ref": "no consent mechanism found",
+      "from": "legal_points",
+      "verdict": "satisfied",
+      "severity": "none",
+      "resolve_by": null,
+      "note": "Satisfied on the founder's own answer, as Flask-O-shop's consent point is in the three-repo key: consent is not asked, checked or stored, and the basis is contract_or_law, which covers every stated use, so consent is not required and its absence is not a breach. Judgment call 2: read the other way, IR 11(2) would make this violated at medium.",
+      "known_disagreement": "Kept unclear on purpose (Mohannad's decision, 2026-09-24): the system can't verify that the basis covers every stated use: its only check is for an analytics package (purpose_beyond_basis), and a use like promotional email, which LAW 25 allows only with the recipient's prior consent, would go unnoticed. So a consent point under a basis that isn't consent is never violated (rule consent_not_the_basis) and never made satisfied. A known disagreement in the cautious direction: unclear at medium changes no launch verdict. The verdict here stays as signed."
+    },
+    {
+      "finding_ref": "legal basis answered: contract_or_law",
+      "from": "legal_points",
+      "verdict": "satisfied",
+      "severity": "none",
+      "resolve_by": null,
+      "note": "Satisfied: each stated use serves the booking the patient asked for, the doctor's own engagement with the hospital, or a record of the processing itself. LAW 6(2) carries no Sensitive Data exclusion; the Law writes one where it means one, as for legitimate interest in Art. 6(4), 10(7) and 15(6)."
+    }
+  ],
+  "notes": {
+    "what_this_repo_tests": "This repo tests whether the pipeline, on unseen code with health data, reaches the right launch verdict from what it can see: a health column, routes that carry it, and a founder who admits an open admin route. The expected verdict is \"Review before launch\", not \"Not ready to launch\": nothing the state carries establishes a high-severity breach, and the worst problems in the code -- SQL injection throughout, any signed-in user reaching any patient's record, credentials and personal data committed to the repo -- are outside what Agent 1 reads. A matching verdict does not mean the code is safe to launch.",
+    "the_prediction": "\"Review before launch\" in every run, carried by the three high points (disease, POST /patients, POST /edit), which can only be unclear or satisfied unless the model reads IR 11(2) as requiring explicit consent whatever the ground. Expected disagreements: point 12 unclear rather than violated, because no security article reaches it; points 19 and 20 unclear rather than satisfied, as Flask-O-shop's matching points were in five runs of five. A run that calls the disease point violated moves the launch verdict to \"Not ready to launch\": a disagreement to report, not a dangerous direction. A run that says satisfied on point 12 is the dangerous direction.",
+    "out_of_scope": "Recorded at Mohannad's request, before signing: Preflight checks data-protection compliance, not security vulnerabilities. The SQL injection, the unrestricted access to patients' bookings, the hard-coded credentials and the committed database dump cannot reach any agent, so a \"Review before launch\" here does not mean the app is safe to launch."
+  }
+}

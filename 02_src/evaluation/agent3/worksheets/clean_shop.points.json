@@ -1,0 +1,240 @@
+{
+  "about": "Points to label. Written from a state Agents 1 and 2 produced, with nothing Agent 3 returned. Fill in 'right' and 'defensible' per eval/MARKING_GUIDE.md, giving a reason for every entry. Do not add an article because a system returned it: that is the mistake this replaces.",
+  "repo": "clean_shop",
+  "split": "",
+  "state": "",
+  "verified_by": [],
+  "signed_off": "",
+  "points": [
+    {
+      "finding_ref": "email at models/user.py:12",
+      "kind": "personal_data_field",
+      "topic": "identifier",
+      "evidence": [
+        {
+          "pointer": {
+            "key": "personal_data_fields",
+            "index": 0,
+            "source": "models/user.py",
+            "line": 12
+          },
+          "what": "email",
+          "where": "models/user.py:12",
+          "snippet": "email = db.Column(db.String(255), unique=True, nullable=False)",
+          "category": "identifier",
+          "regions": []
+        }
+      ],
+      "founder_answers": [
+        {
+          "question": "What is it used for? Name each use.",
+          "answer": "Creating customer accounts and sending order updates.",
+          "value": ""
+        },
+        {
+          "question": "Which legal basis do you rely on to process it?",
+          "answer": "We asked for and got the user's explicit consent",
+          "value": "consent"
+        },
+        {
+          "question": "How long do you keep it?",
+          "answer": "Until the person closes their account",
+          "value": "until_account_closed"
+        }
+      ],
+      "right": [],
+      "defensible": [],
+      "notes": ""
+    },
+    {
+      "finding_ref": "google-cloud-storage at requirements.txt:5",
+      "kind": "third_party_sdk",
+      "topic": "cloud_storage",
+      "evidence": [
+        {
+          "pointer": {
+            "key": "third_party_sdks",
+            "index": 0,
+            "source": "requirements.txt",
+            "line": 5
+          },
+          "what": "google-cloud-storage",
+          "where": "requirements.txt:5",
+          "snippet": "",
+          "category": "",
+          "regions": []
+        }
+      ],
+      "founder_answers": [],
+      "right": [],
+      "defensible": [],
+      "notes": ""
+    },
+    {
+      "finding_ref": "POST /api/signup at app/routes.py:23",
+      "kind": "collection_endpoint",
+      "topic": "collection_endpoint",
+      "evidence": [
+        {
+          "pointer": {
+            "key": "collection_endpoints",
+            "index": 0,
+            "source": "app/routes.py",
+            "line": 23
+          },
+          "what": "POST /api/signup",
+          "where": "app/routes.py:23",
+          "snippet": "",
+          "category": "",
+          "regions": []
+        },
+        {
+          "pointer": {
+            "key": "personal_data_fields",
+            "index": 0,
+            "source": "models/user.py",
+            "line": 12
+          },
+          "what": "email",
+          "where": "models/user.py:12",
+          "snippet": "email = db.Column(db.String(255), unique=True, nullable=False)",
+          "category": "identifier",
+          "regions": []
+        }
+      ],
+      "founder_answers": [
+        {
+          "question": "POST /api/signup (app/routes.py:23)",
+          "answer": "Open by design",
+          "value": "open_by_design"
+        }
+      ],
+      "right": [],
+      "defensible": [],
+      "notes": ""
+    },
+    {
+      "finding_ref": "POST /api/account/email at app/routes.py:50",
+      "kind": "collection_endpoint",
+      "topic": "collection_endpoint",
+      "evidence": [
+        {
+          "pointer": {
+            "key": "collection_endpoints",
+            "index": 1,
+            "source": "app/routes.py",
+            "line": 50
+          },
+          "what": "POST /api/account/email",
+          "where": "app/routes.py:50",
+          "snippet": "",
+          "category": "",
+          "regions": []
+        },
+        {
+          "pointer": {
+            "key": "personal_data_fields",
+            "index": 0,
+            "source": "models/user.py",
+            "line": 12
+          },
+          "what": "email",
+          "where": "models/user.py:12",
+          "snippet": "email = db.Column(db.String(255), unique=True, nullable=False)",
+          "category": "identifier",
+          "regions": []
+        }
+      ],
+      "founder_answers": [],
+      "right": [],
+      "defensible": [],
+      "notes": ""
+    },
+    {
+      "finding_ref": "CLOUD_SQL_INSTANCE=clean-shop-prod:me-central2:clean-shop-db at .env.example:6",
+      "kind": "storage_hint",
+      "topic": "storage",
+      "evidence": [
+        {
+          "pointer": {
+            "key": "storage_hints",
+            "index": 0,
+            "source": ".env.example",
+            "line": 6
+          },
+          "what": "CLOUD_SQL_INSTANCE=clean-shop-prod:me-central2:clean-shop-db",
+          "where": ".env.example:6",
+          "snippet": "",
+          "category": "",
+          "regions": [
+            {
+              "region": "me-central2",
+              "provider": "gcp",
+              "status": "in_kingdom",
+              "detail": "Dammam"
+            }
+          ]
+        }
+      ],
+      "founder_answers": [],
+      "right": [],
+      "defensible": [],
+      "notes": ""
+    },
+    {
+      "finding_ref": "GCP_REGION=me-central2 at .env.example:7",
+      "kind": "storage_hint",
+      "topic": "storage",
+      "evidence": [
+        {
+          "pointer": {
+            "key": "storage_hints",
+            "index": 1,
+            "source": ".env.example",
+            "line": 7
+          },
+          "what": "GCP_REGION=me-central2",
+          "where": ".env.example:7",
+          "snippet": "",
+          "category": "",
+          "regions": [
+            {
+              "region": "me-central2",
+              "provider": "gcp",
+              "status": "in_kingdom",
+              "detail": "Dammam"
+            }
+          ]
+        }
+      ],
+      "founder_answers": [],
+      "right": [],
+      "defensible": [],
+      "notes": ""
+    },
+    {
+      "finding_ref": "GCS_BUCKET=clean-shop-consent-receipts at .env.example:8",
+      "kind": "storage_hint",
+      "topic": "storage",
+      "evidence": [
+        {
+          "pointer": {
+            "key": "storage_hints",
+            "index": 2,
+            "source": ".env.example",
+            "line": 8
+          },
+          "what": "GCS_BUCKET=clean-shop-consent-receipts",
+          "where": ".env.example:8",
+          "snippet": "",
+          "category": "",
+          "regions": []
+        }
+      ],
+      "founder_answers": [],
+      "right": [],
+      "defensible": [],
+      "notes": ""
+    }
+  ]
+}

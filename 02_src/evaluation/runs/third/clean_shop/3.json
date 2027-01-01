@@ -1,0 +1,3305 @@
+{
+ "repo": {
+  "path": "C:\\Users\\user\\Documents\\SDA\\PDPL Project V3\\preflight\\test_repos\\clean_shop",
+  "commit_sha": null,
+  "languages": [
+   "HTML",
+   "Python"
+  ],
+  "files_scanned": 6
+ },
+ "scan_status": {
+  "tools": {
+   "collect_files": "ok",
+   "personal_data_fields": "ok",
+   "third_party_sdks": "ok",
+   "collection_endpoints": "ok",
+   "consent_signals": "ok",
+   "storage_hints": "ok",
+   "interpret": "ok"
+  },
+  "skipped": []
+ },
+ "label_basis": {
+  "third_party_sdks.data_leaves_country": "model_judgment"
+ },
+ "personal_data_fields": [
+  {
+   "field": "email",
+   "source": "models/user.py",
+   "line": 12,
+   "snippet": "email = db.Column(db.String(255), unique=True, nullable=False)",
+   "category": "identifier",
+   "confidence": "high"
+  }
+ ],
+ "third_party_sdks": [
+  {
+   "package": "google-cloud-storage",
+   "source": "requirements.txt",
+   "line": 5,
+   "purpose_guess": "cloud_storage",
+   "data_leaves_country": "likely"
+  }
+ ],
+ "collection_endpoints": [
+  {
+   "route": "POST /api/signup",
+   "source": "app/routes.py",
+   "line": 23,
+   "fields_accepted": [
+    "email",
+    "consent"
+   ],
+   "auth_required": false
+  },
+  {
+   "route": "POST /api/account/email",
+   "source": "app/routes.py",
+   "line": 50,
+   "fields_accepted": [
+    "email"
+   ],
+   "auth_required": true
+  }
+ ],
+ "consent_signals": {
+  "found": true,
+  "evidence": [
+   {
+    "signal": "GCS_BUCKET=clean-shop-consent-receipts",
+    "source": ".env.example",
+    "line": 8,
+    "kind": "storage"
+   },
+   {
+    "signal": "PRIVACY_POLICY_VERSION = \"2026-09-01\"",
+    "source": "app/routes.py",
+    "line": 11,
+    "kind": "policy_doc"
+   },
+   {
+    "signal": "if data.get(\"consent\") not in (True, \"true\", \"yes\"):",
+    "source": "app/routes.py",
+    "line": 29,
+    "kind": "server_check"
+   },
+   {
+    "signal": "return jsonify(error=\"consent to the privacy policy is required\"), 400",
+    "source": "app/routes.py",
+    "line": 30,
+    "kind": "server_check"
+   },
+   {
+    "signal": "consent = Consent(purpose=\"account\", policy_version=PRIVACY_POLICY_VERSION, granted=True)",
+    "source": "app/routes.py",
+    "line": 33,
+    "kind": "storage"
+   },
+   {
+    "signal": "blob = gcs.bucket(os.environ[\"GCS_BUCKET\"]).blob(f\"consent-receipts/{user.id}.json\")",
+    "source": "app/routes.py",
+    "line": 44,
+    "kind": "storage"
+   },
+   {
+    "signal": "<input type=\"checkbox\" name=\"consent\" value=\"yes\" required>",
+    "source": "app/templates/signup.html",
+    "line": 14,
+    "kind": "ui_prompt"
+   },
+   {
+    "signal": "I agree to the <a href=\"/privacy\">Privacy Policy</a> and consent to Clean Shop processing my email address to run my account.",
+    "source": "app/templates/signup.html",
+    "line": 15,
+    "kind": "ui_prompt"
+   },
+   {
+    "signal": "<span lang=\"ar\" dir=\"rtl\">أوافق على سياسة الخصوصية وعلى معالجة بريدي الإلكتروني لإدارة حسابي.</span>",
+    "source": "app/templates/signup.html",
+    "line": 16,
+    "kind": "ui_prompt"
+   },
+   {
+    "signal": "class Consent(db.Model):",
+    "source": "models/user.py",
+    "line": 18,
+    "kind": "storage"
+   },
+   {
+    "signal": "__tablename__ = \"consents\"",
+    "source": "models/user.py",
+    "line": 19,
+    "kind": "storage"
+   }
+  ],
+  "searched_for": [
+   "consent",
+   "opt_in",
+   "agree",
+   "tos_accepted",
+   "privacy_policy",
+   "terms",
+   "أوافق",
+   "سياسة الخصوصية",
+   "الشروط والأحكام",
+   "شروط وأحكام",
+   "شروط الاستخدام"
+  ]
+ },
+ "storage_hints": [
+  {
+   "signal": "CLOUD_SQL_INSTANCE=clean-shop-prod:me-central2:clean-shop-db",
+   "source": ".env.example",
+   "line": 6,
+   "implication": "The data stays in Saudi Arabia with GCP in the me-central2 region, in Dammam.",
+   "regions": [
+    {
+     "region": "me-central2",
+     "provider": "gcp",
+     "status": "in_kingdom",
+     "detail": "Dammam"
+    }
+   ]
+  },
+  {
+   "signal": "GCP_REGION=me-central2",
+   "source": ".env.example",
+   "line": 7,
+   "implication": "The data stays in Saudi Arabia with GCP in the me-central2 region, in Dammam.",
+   "regions": [
+    {
+     "region": "me-central2",
+     "provider": "gcp",
+     "status": "in_kingdom",
+     "detail": "Dammam"
+    }
+   ]
+  },
+  {
+   "signal": "GCS_BUCKET=clean-shop-consent-receipts",
+   "source": ".env.example",
+   "line": 8,
+   "implication": "The line names a GCS bucket, but not whether the data is stored inside or outside Saudi Arabia.",
+   "regions": []
+  }
+ ],
+ "unknowns": [
+  "purpose_of_processing",
+  "legal_basis",
+  "retention_period"
+ ],
+ "questions": [
+  {
+   "id": "endpoint_auth",
+   "text": "These routes accept data, and we couldn't see a sign-in check on them: POST /api/signup (app/routes.py:23). Routes such as signup and login are often open by design. Should any of them accept only signed-in users, and if so, where is that checked, for example in a before_request hook, inside the handler, or at a gateway?",
+   "why_asked": {
+    "reason": "The scan recognises a sign-in check only as an auth decorator placed under the route decorator.",
+    "evidence": [
+     {
+      "key": "collection_endpoints",
+      "index": 0,
+      "source": "app/routes.py",
+      "line": 23
+     }
+    ]
+   },
+   "parts": [
+    {
+     "id": "item_1",
+     "about": {
+      "key": "collection_endpoints",
+      "index": 0,
+      "source": "app/routes.py",
+      "line": 23
+     },
+     "prompt": "POST /api/signup (app/routes.py:23)",
+     "type": "choice",
+     "options": [
+      {
+       "value": "open_by_design",
+       "label": "Open by design",
+       "detail": ""
+      },
+      {
+       "value": "checked_elsewhere",
+       "label": "Signed-in users only, checked where the scan couldn't see",
+       "detail": "Where, for example a before_request hook, inside the handler, or a gateway?"
+      },
+      {
+       "value": "not_checked_yet",
+       "label": "Should be signed-in users only, but it isn't checked yet",
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "processing_basics",
+   "text": "Your app stores email (models/user.py:12). Code can't show what this data is used for, the legal basis for processing it, or how long it's kept.",
+   "why_asked": {
+    "reason": "No code can show these, so the scan always leaves them to you.",
+    "evidence": [
+     {
+      "key": "personal_data_fields",
+      "index": 0,
+      "source": "models/user.py",
+      "line": 12
+     }
+    ]
+   },
+   "parts": [
+    {
+     "id": "purpose_of_processing",
+     "about": null,
+     "prompt": "What is it used for? Name each use.",
+     "type": "text",
+     "options": []
+    },
+    {
+     "id": "legal_basis",
+     "about": null,
+     "prompt": "Which legal basis do you rely on to process it?",
+     "type": "choice",
+     "options": [
+      {
+       "value": "consent",
+       "label": "We asked for and got the user's explicit consent",
+       "detail": ""
+      },
+      {
+       "value": "contract_or_law",
+       "label": "It's necessary to fulfil a contract with the user, or required by another law",
+       "detail": ""
+      },
+      {
+       "value": "users_interest",
+       "label": "It serves the user's own interest and we couldn't reasonably reach them to ask first",
+       "detail": "What evidence do you keep that it served the user's interest and that they couldn't be reached?"
+      },
+      {
+       "value": "legitimate_interest",
+       "label": "It's a legitimate business interest of ours",
+       "detail": ""
+      },
+      {
+       "value": "public_entity",
+       "label": "We're a public entity acting for security or judicial reasons",
+       "detail": ""
+      },
+      {
+       "value": "none_apply",
+       "label": "None of these apply",
+       "detail": ""
+      },
+      {
+       "value": "not_sure",
+       "label": "We're not sure",
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "id": "retention_period",
+     "about": null,
+     "prompt": "How long do you keep it?",
+     "type": "choice",
+     "options": [
+      {
+       "value": "until_account_closed",
+       "label": "Until the person closes their account",
+       "detail": "How soon after that is it deleted?"
+      },
+      {
+       "value": "fixed_period",
+       "label": "For a fixed period",
+       "detail": "How long, counted from when?"
+      },
+      {
+       "value": "another_law",
+       "label": "As long as another law requires",
+       "detail": "Which law?"
+      },
+      {
+       "value": "not_set",
+       "label": "No period is set yet",
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "question_status": {
+  "national_id_verification": "not_triggered",
+  "consent_mechanism": "not_triggered",
+  "endpoint_auth": "asked",
+  "vendor_data_location": "not_triggered",
+  "processing_basics": "asked"
+ },
+ "answers": [
+  {
+   "question_id": "endpoint_auth",
+   "parts": [
+    {
+     "part_id": "item_1",
+     "status": "answered",
+     "choice": "open_by_design",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "question_id": "processing_basics",
+   "parts": [
+    {
+     "part_id": "purpose_of_processing",
+     "status": "answered",
+     "choice": "",
+     "text": "Creating customer accounts and sending order updates."
+    },
+    {
+     "part_id": "legal_basis",
+     "status": "answered",
+     "choice": "consent",
+     "text": ""
+    },
+    {
+     "part_id": "retention_period",
+     "status": "answered",
+     "choice": "until_account_closed",
+     "text": ""
+    }
+   ]
+  }
+ ],
+ "legal_points": [
+  {
+   "finding_ref": "email at models/user.py:12",
+   "kind": "personal_data_field",
+   "topic": "identifier",
+   "evidence": [
+    {
+     "key": "personal_data_fields",
+     "index": 0,
+     "source": "models/user.py",
+     "line": 12
+    },
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "purpose_of_processing"
+    },
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "legal_basis"
+    },
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "retention_period"
+    }
+   ],
+   "queries": [
+    "The Controller processes the Data Subject's email as Personal Data to create customer accounts and send order updates, based on explicit Consent; requirements for specified purposes and Consent.",
+    "The Controller retains the Data Subject's email Personal Data until the person closes their account; requirements for retention periods and Destruction when the purpose ends or retention is no longer necessary."
+   ],
+   "query_builder": "openai"
+  },
+  {
+   "finding_ref": "google-cloud-storage at requirements.txt:5",
+   "kind": "third_party_sdk",
+   "topic": "cloud_storage",
+   "evidence": [
+    {
+     "key": "third_party_sdks",
+     "index": 0,
+     "source": "requirements.txt",
+     "line": 5
+    }
+   ],
+   "queries": [
+    "Controller or Processor use of a cloud storage service to store Personal Data, including duties concerning Disclosure, security, retention, and Destruction"
+   ],
+   "query_builder": "openai"
+  },
+  {
+   "finding_ref": "POST /api/signup at app/routes.py:23",
+   "kind": "collection_endpoint",
+   "topic": "collection_endpoint",
+   "evidence": [
+    {
+     "key": "collection_endpoints",
+     "index": 0,
+     "source": "app/routes.py",
+     "line": 23
+    },
+    {
+     "key": "personal_data_fields",
+     "index": 0,
+     "source": "models/user.py",
+     "line": 12
+    },
+    {
+     "key": "answers",
+     "index": 0,
+     "part_id": "item_1"
+    }
+   ],
+   "queries": [
+    "Controller collection of an email identifier from a Data Subject through an open signup endpoint, including the stated consent field, and the applicable Personal Data and Consent duties."
+   ],
+   "query_builder": "openai"
+  },
+  {
+   "finding_ref": "POST /api/account/email at app/routes.py:50",
+   "kind": "collection_endpoint",
+   "topic": "collection_endpoint",
+   "evidence": [
+    {
+     "key": "collection_endpoints",
+     "index": 1,
+     "source": "app/routes.py",
+     "line": 50
+    },
+    {
+     "key": "personal_data_fields",
+     "index": 0,
+     "source": "models/user.py",
+     "line": 12
+    }
+   ],
+   "queries": [
+    "Controller collection of a Data Subject's email address as Personal Data through an authenticated account endpoint, including the lawful basis and transparency duties for collection and Processing",
+    "Controller retention and Destruction of a Data Subject's email address collected as Personal Data, including storage limitation and obligations when it is no longer needed"
+   ],
+   "query_builder": "openai"
+  },
+  {
+   "finding_ref": "CLOUD_SQL_INSTANCE=clean-shop-prod:me-central2:clean-shop-db at .env.example:6",
+   "kind": "storage_hint",
+   "topic": "storage",
+   "evidence": [
+    {
+     "key": "storage_hints",
+     "index": 0,
+     "source": ".env.example",
+     "line": 6
+    }
+   ],
+   "queries": [
+    "Personal Data stored by a Controller or Processor with a cloud service provider in the Kingdom, including duties for secure storage, retention, and Destruction"
+   ],
+   "query_builder": "openai"
+  },
+  {
+   "finding_ref": "GCP_REGION=me-central2 at .env.example:7",
+   "kind": "storage_hint",
+   "topic": "storage",
+   "evidence": [
+    {
+     "key": "storage_hints",
+     "index": 1,
+     "source": ".env.example",
+     "line": 7
+    }
+   ],
+   "queries": [
+    "Controller and Processor storage of Personal Data within the Kingdom, including safeguards for processing and retention of Personal Data and Destruction when the data is no longer needed"
+   ],
+   "query_builder": "openai"
+  },
+  {
+   "finding_ref": "GCS_BUCKET=clean-shop-consent-receipts at .env.example:8",
+   "kind": "storage_hint",
+   "topic": "storage",
+   "evidence": [
+    {
+     "key": "storage_hints",
+     "index": 2,
+     "source": ".env.example",
+     "line": 8
+    }
+   ],
+   "queries": [
+    "Controller and Processor storage of Personal Data and Consent records in a cloud storage bucket, including duties for security, retention, and Destruction where the storage location is unspecified"
+   ],
+   "query_builder": "openai"
+  },
+  {
+   "finding_ref": "legal basis answered: consent",
+   "kind": "legal_basis",
+   "topic": "legal_basis",
+   "evidence": [
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "legal_basis"
+    }
+   ],
+   "queries": [],
+   "query_builder": "curated"
+  }
+ ],
+ "legal_matches": [
+  {
+   "id": "m21988aa2c003",
+   "finding_ref": "email at models/user.py:12",
+   "rank": 1,
+   "citation": {
+    "doc": "IR",
+    "article": 8,
+    "paragraph": 1
+   },
+   "display": "Implementing Regulation, Article 8(1)",
+   "title": "Right to Request Destruction of Personal Data",
+   "text": "The Controller shall destroy Personal Data in any of the following cases:\na) Upon Data Subject's request.\nb) If the Personal Data are no longer necessary to achieve the purpose for which they were collected.\nc) If the Data Subject withdraws their consent, and consent is the sole legal basis for Processing.\nd) If the Controller becomes aware that the Personal Data have been unlawfully processed.",
+   "lead_in": "",
+   "relevance_score": 0.0611,
+   "found_by": [
+    "The Controller processes the Data Subject's email as Personal Data to create customer accounts and send order updates, based on explicit Consent; requirements for specified purposes and Consent.",
+    "The Controller retains the Data Subject's email Personal Data until the person closes their account; requirements for retention periods and Destruction when the purpose ends or retention is no longer necessary."
+   ],
+   "related": [
+    {
+     "doc": "LAW",
+     "article": 18,
+     "display": "PDPL Law, Article 18",
+     "title": "",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "The Controller shall, without undue delay, Destroy the Personal Data when no longer necessary for the purpose for which they were collected. However, the Controller may retain data after the purpose of the Collection ceases to exist; provided that it does not contain anything that may lead to specifically identifying Data Subject pursuant to the controls stipulated in the Regulations."
+      },
+      {
+       "paragraph": 2,
+       "text": "In the following cases, the Controller shall retain the Personal Data after the purpose of the Collection ceases to exist:\na) If there is a legal basis for retaining the Personal Data for a specific period, in which case the Personal Data shall be destroyed upon the lapse of that period or when the purpose of the Collection is satisfied, whichever longer.\nb) If the Personal Data is closely related to a case under consideration before a judicial authority and the retention of the Personal Data is required for that purpose, in which case the Personal Data shall be destroyed once the judicial procedures are concluded."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "mddde1c25d7a1",
+   "finding_ref": "email at models/user.py:12",
+   "rank": 2,
+   "citation": {
+    "doc": "IR",
+    "article": 30,
+    "paragraph": null
+   },
+   "display": "Implementing Regulation, Article 30",
+   "title": "Collection and Processing of Data for Scientific, Research, or Statistical Purposes",
+   "text": "When collecting or Processing Personal Data for scientific, research, or statistical purposes without Data Subject's consent, the Controller shall commit to the following:\n1- Clearly and accurately specify the scientific, research, or statistical purposes in the records of Personal Data Processing activities\n2- Take the necessary measures to ensure that only the minimum Personal Data necessary to achieve the specified purposes is collected.\n3- Pseudonymise Personal Data that is being processed, provided that those purposes of the processing can be fulfilled\n4- Take the necessary measures to ensure that the Processing does not have any negative impact on the rights and interests of the Data Subject.",
+   "lead_in": "",
+   "relevance_score": 0.0541,
+   "found_by": [
+    "The Controller processes the Data Subject's email as Personal Data to create customer accounts and send order updates, based on explicit Consent; requirements for specified purposes and Consent.",
+    "The Controller retains the Data Subject's email Personal Data until the person closes their account; requirements for retention periods and Destruction when the purpose ends or retention is no longer necessary."
+   ],
+   "related": [
+    {
+     "doc": "LAW",
+     "article": 27,
+     "display": "PDPL Law, Article 27",
+     "title": "",
+     "paragraphs": [
+      {
+       "paragraph": null,
+       "text": "Personal data may be collected or processed for scientific, research, or statistical purposes without the consent of the Data Subject in the following situations:"
+      },
+      {
+       "paragraph": 1,
+       "text": "If it does not specifically identify the Data Subject."
+      },
+      {
+       "paragraph": 2,
+       "text": "If evidence of the Data Subject's identity will be destroyed during the Processing and prior to Disclosure of such data to any other entity, if it is not Sensitive Data."
+      },
+      {
+       "paragraph": 3,
+       "text": "If personal data is collected or processed for these purposes is required by another law or in implementation of a previous agreement to which the Data Subject is a party. The Regulations shall set out the controls required by the provisions of this Article."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m02d0458ceb70",
+   "finding_ref": "email at models/user.py:12",
+   "rank": 3,
+   "citation": {
+    "doc": "LAW",
+    "article": 25,
+    "paragraph": null
+   },
+   "display": "PDPL Law, Article 25",
+   "title": "",
+   "text": "With the exception of the awareness-raising materials sent by Public Entities, Controller may not use personal means of communication, including the post and email, of the Data Subject to send advertising or awareness-raising materials, unless:",
+   "lead_in": "",
+   "relevance_score": 0.0431,
+   "found_by": [
+    "The Controller processes the Data Subject's email as Personal Data to create customer accounts and send order updates, based on explicit Consent; requirements for specified purposes and Consent.",
+    "The Controller retains the Data Subject's email Personal Data until the person closes their account; requirements for retention periods and Destruction when the purpose ends or retention is no longer necessary."
+   ],
+   "related": [
+    {
+     "doc": "IR",
+     "article": 28,
+     "display": "Implementing Regulation, Article 28",
+     "title": "Processing Data for Advertising or Awareness Purposes",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "Controller shall obtain Consent from a targeted recipient before sending advertising or awareness material in case of the absence of a prior interaction between the Controller and the targeted recipient."
+      },
+      {
+       "paragraph": 2,
+       "text": "Conditions for obtaining the targeted recipient's consent for advertising or awareness materials shall be as follows:\na) Consent shall be given freely, and no misleading methods shall be used to obtain it.\nb) Targeted recipient shall be enabled to specify the options related to advertising or awareness material subject to consent.\nc) Consent of a targeted recipient shall be documented in a manner allowing future verification."
+      },
+      {
+       "paragraph": 3,
+       "text": "Without prejudice to the Telecommunication and Information Technology Act or any other related laws, before using communication methods for the purpose of sending advertising or awareness material, including via postal and electronic addresses of the Data Subject, the Controller shall commit to the following:\na) Clearly mention sender's name without hiding their identity.\nb) Provide a mechanism that enables the Data Subject to halt reception of advertising and awareness materials when desired, and ensure that the procedures to halt the of reception of such material are as simple and easy as the procedures to the obtain consent to receive the material.\nc) Immediately halt sending advertising or awareness material upon request from targeted recipient.\nd) Halting reception of advertising or awareness material shall be free of charge.\ne) Keep material evidence of consent from the targeted recipient to receive advertising or awareness material."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "mbbdcdf7bfc11",
+   "finding_ref": "email at models/user.py:12",
+   "rank": 4,
+   "citation": {
+    "doc": "IR",
+    "article": 8,
+    "paragraph": 3
+   },
+   "display": "Implementing Regulation, Article 8(3)",
+   "title": "Right to Request Destruction of Personal Data",
+   "text": "The provisions of this article shall not prejudice the requirements specified in Article 18 of the Law and the legal requirements established by the relevant Competent Authorities.",
+   "lead_in": "",
+   "relevance_score": 0.0403,
+   "found_by": [
+    "The Controller retains the Data Subject's email Personal Data until the person closes their account; requirements for retention periods and Destruction when the purpose ends or retention is no longer necessary.",
+    "The Controller processes the Data Subject's email as Personal Data to create customer accounts and send order updates, based on explicit Consent; requirements for specified purposes and Consent."
+   ],
+   "related": []
+  },
+  {
+   "id": "m4ed8306c4202",
+   "finding_ref": "email at models/user.py:12",
+   "rank": 5,
+   "citation": {
+    "doc": "LAW",
+    "article": 18,
+    "paragraph": 2
+   },
+   "display": "PDPL Law, Article 18(2)",
+   "title": "",
+   "text": "In the following cases, the Controller shall retain the Personal Data after the purpose of the Collection ceases to exist:\na) If there is a legal basis for retaining the Personal Data for a specific period, in which case the Personal Data shall be destroyed upon the lapse of that period or when the purpose of the Collection is satisfied, whichever longer.\nb) If the Personal Data is closely related to a case under consideration before a judicial authority and the retention of the Personal Data is required for that purpose, in which case the Personal Data shall be destroyed once the judicial procedures are concluded.",
+   "lead_in": "",
+   "relevance_score": 0.0325,
+   "found_by": [
+    "The Controller retains the Data Subject's email Personal Data until the person closes their account; requirements for retention periods and Destruction when the purpose ends or retention is no longer necessary."
+   ],
+   "related": [
+    {
+     "doc": "IR",
+     "article": 8,
+     "display": "Implementing Regulation, Article 8",
+     "title": "Right to Request Destruction of Personal Data",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "The Controller shall destroy Personal Data in any of the following cases:\na) Upon Data Subject's request.\nb) If the Personal Data are no longer necessary to achieve the purpose for which they were collected.\nc) If the Data Subject withdraws their consent, and consent is the sole legal basis for Processing.\nd) If the Controller becomes aware that the Personal Data have been unlawfully processed."
+      },
+      {
+       "paragraph": 2,
+       "text": "When destroying Personal Data, the Controller shall take the following steps:\na) Take appropriate measures to notify other parties to whom the Controller has disclosed such Personal Data and request their Destruction.\nb) Take the appropriate measures to notify the individuals to whom the Personal Data have been disclosed by any means and request their Destruction.\nc) Destroy all copies of the Personal Data stored in the Controller's systems, including backups, in accordance with relevant regulatory requirements."
+      },
+      {
+       "paragraph": 3,
+       "text": "The provisions of this article shall not prejudice the requirements specified in Article 18 of the Law and the legal requirements established by the relevant Competent Authorities."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m2aa18fc36461",
+   "finding_ref": "google-cloud-storage at requirements.txt:5",
+   "rank": 1,
+   "citation": {
+    "doc": "LAW",
+    "article": 8,
+    "paragraph": null
+   },
+   "display": "PDPL Law, Article 8",
+   "title": "",
+   "text": "Subject to the provisions of this Law and the Regulations regarding the Disclosure of Personal Data, the Controller shall only select Processors providing the necessary guarantees to implement the provisions of this Law and the Regulations. The Controller shall also monitor the compliance of said Processors with the provisions of this Law and the Regulations. This shall not prejudice the Controller's responsibilities towards the Data Subject or the Competent Authority as the case may be. The Regulations shall set out the provisions necessary in this regard, including provisions related to any subsequent contracts conducted by the Processor.",
+   "lead_in": "",
+   "relevance_score": 0.032,
+   "found_by": [
+    "Controller or Processor use of a cloud storage service to store Personal Data, including duties concerning Disclosure, security, retention, and Destruction"
+   ],
+   "related": [
+    {
+     "doc": "IR",
+     "article": 17,
+     "display": "Implementing Regulation, Article 17",
+     "title": "Processor selection",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "The Controller shall ensure that any Processor selected provides sufficient guarantees to protect Personal Data, and that the agreement with the Processor includes the following:\na) Purpose of the Processing.\nb) Categories of Personal Data being processed.\nc) Duration of the Processing.\nd) Processor's commitment to notify, without undue delay, the Controller in case of a Personal Data Breach occurs, in accordance with the provisions of the Lawthis Regulation.\ne) Clarification of whether the Processor is subject to Regulations in other countries and the impact on their compliance with the Law and its Regulations.\nf) Not requiring the Data Subject's prior consent for mandatory Disclosure of Personal Data under the applicable laws in the Kingdom, provided that the Processor notifies the Controller of such Disclosure.\ng) Identifying any subcontractors contracted by the Processor, or any other party to whom Personal Data will be disclosed."
+      },
+      {
+       "paragraph": 2,
+       "text": "The Controller shall issue clear instructions to the Processor, and in case of any violation of the Controller's instructions or any applicable laws in the Kingdom, the Processor shall notify the Controller in writing without undue delay."
+      },
+      {
+       "paragraph": 3,
+       "text": "The Controller is responsible to periodically assess Processor's compliance with the Law and its Regulations, and ensuring that all regulatory requirements are met, whether the Processing is achieved by the Processor or third parties acting under their behalf. The Controller may appoint an independent third party to assess and monitor Processor's compliance on its behalf."
+      },
+      {
+       "paragraph": 4,
+       "text": "If Processor violates the instructions issued by the Controller or the agreement regarding the Processing of Personal Data, the Processor shall be considered as a Controller and held directly accountable for any violation of any provisions of the Law."
+      },
+      {
+       "paragraph": 5,
+       "text": "Before entering any subsequent contracts with sub-Processors, the Processor shall abide by the following:\na) Take sufficient guarantees to ensure that such contracts would not impact the level of protection provided to the Personal Data being processed.\nb) Choose only sub-Processors that provide the sufficient guarantees to comply with the Law and its Regulations.\nc) Obtain prior acceptance from Controller, with the Controller being notified before entering into such contracts and enabling the Controller to object to them within a timeframe agreed upon between the Controller and the Processor."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m19450f770a86",
+   "finding_ref": "google-cloud-storage at requirements.txt:5",
+   "rank": 2,
+   "citation": {
+    "doc": "IR",
+    "article": 8,
+    "paragraph": 2
+   },
+   "display": "Implementing Regulation, Article 8(2)",
+   "title": "Right to Request Destruction of Personal Data",
+   "text": "When destroying Personal Data, the Controller shall take the following steps:\na) Take appropriate measures to notify other parties to whom the Controller has disclosed such Personal Data and request their Destruction.\nb) Take the appropriate measures to notify the individuals to whom the Personal Data have been disclosed by any means and request their Destruction.\nc) Destroy all copies of the Personal Data stored in the Controller's systems, including backups, in accordance with relevant regulatory requirements.",
+   "lead_in": "",
+   "relevance_score": 0.032,
+   "found_by": [
+    "Controller or Processor use of a cloud storage service to store Personal Data, including duties concerning Disclosure, security, retention, and Destruction"
+   ],
+   "related": [
+    {
+     "doc": "LAW",
+     "article": 18,
+     "display": "PDPL Law, Article 18",
+     "title": "",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "The Controller shall, without undue delay, Destroy the Personal Data when no longer necessary for the purpose for which they were collected. However, the Controller may retain data after the purpose of the Collection ceases to exist; provided that it does not contain anything that may lead to specifically identifying Data Subject pursuant to the controls stipulated in the Regulations."
+      },
+      {
+       "paragraph": 2,
+       "text": "In the following cases, the Controller shall retain the Personal Data after the purpose of the Collection ceases to exist:\na) If there is a legal basis for retaining the Personal Data for a specific period, in which case the Personal Data shall be destroyed upon the lapse of that period or when the purpose of the Collection is satisfied, whichever longer.\nb) If the Personal Data is closely related to a case under consideration before a judicial authority and the retention of the Personal Data is required for that purpose, in which case the Personal Data shall be destroyed once the judicial procedures are concluded."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "mb8ab593d7566",
+   "finding_ref": "google-cloud-storage at requirements.txt:5",
+   "rank": 3,
+   "citation": {
+    "doc": "IR",
+    "article": 20,
+    "paragraph": 6
+   },
+   "display": "Implementing Regulation, Article 20(6)",
+   "title": "Disclosure of Personal Data",
+   "text": "The Controller shall include Disclosure operations in the records of Personal Data Processing activities, document the dates, methods, and purposes of Disclosure.",
+   "lead_in": "",
+   "relevance_score": 0.0315,
+   "found_by": [
+    "Controller or Processor use of a cloud storage service to store Personal Data, including duties concerning Disclosure, security, retention, and Destruction"
+   ],
+   "related": [
+    {
+     "doc": "LAW",
+     "article": 15,
+     "display": "PDPL Law, Article 15",
+     "title": "",
+     "paragraphs": [
+      {
+       "paragraph": null,
+       "text": "The Controller may not Disclose Personal Data except in the following situations:"
+      },
+      {
+       "paragraph": 1,
+       "text": "Data Subject consents to the Disclosure in accordance with the provisions of the Law."
+      },
+      {
+       "paragraph": 2,
+       "text": "Personal Data has been collected from a publicly available source."
+      },
+      {
+       "paragraph": 4,
+       "text": "The Disclosure is necessary to protect public health, public safety, or to protect the lives or health of specific individuals."
+      },
+      {
+       "paragraph": 5,
+       "text": "The Disclosure will only involve subsequent Processing in a form that makes it impossible to directly or indirectly identify the Data Subject."
+      },
+      {
+       "paragraph": 6,
+       "text": "The Disclosure is necessary to achieve legitimate interests of the Controller, without prejudice to the rights and interests of the Data Subject, and provided that no Sensitive Data is to be processed. The Regulations shall set out the provisions, controls and procedures related to what is stated in paragraphs (2) to (6) of this Article."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m78ede0f6ed0b",
+   "finding_ref": "google-cloud-storage at requirements.txt:5",
+   "rank": 4,
+   "citation": {
+    "doc": "IR",
+    "article": 17,
+    "paragraph": 1
+   },
+   "display": "Implementing Regulation, Article 17(1)",
+   "title": "Processor selection",
+   "text": "The Controller shall ensure that any Processor selected provides sufficient guarantees to protect Personal Data, and that the agreement with the Processor includes the following:\na) Purpose of the Processing.\nb) Categories of Personal Data being processed.\nc) Duration of the Processing.\nd) Processor's commitment to notify, without undue delay, the Controller in case of a Personal Data Breach occurs, in accordance with the provisions of the Lawthis Regulation.\ne) Clarification of whether the Processor is subject to Regulations in other countries and the impact on their compliance with the Law and its Regulations.\nf) Not requiring the Data Subject's prior consent for mandatory Disclosure of Personal Data under the applicable laws in the Kingdom, provided that the Processor notifies the Controller of such Disclosure.\ng) Identifying any subcontractors contracted by the Processor, or any other party to whom Personal Data will be disclosed.",
+   "lead_in": "",
+   "relevance_score": 0.0315,
+   "found_by": [
+    "Controller or Processor use of a cloud storage service to store Personal Data, including duties concerning Disclosure, security, retention, and Destruction"
+   ],
+   "related": [
+    {
+     "doc": "LAW",
+     "article": 8,
+     "display": "PDPL Law, Article 8",
+     "title": "",
+     "paragraphs": [
+      {
+       "paragraph": null,
+       "text": "Subject to the provisions of this Law and the Regulations regarding the Disclosure of Personal Data, the Controller shall only select Processors providing the necessary guarantees to implement the provisions of this Law and the Regulations. The Controller shall also monitor the compliance of said Processors with the provisions of this Law and the Regulations. This shall not prejudice the Controller's responsibilities towards the Data Subject or the Competent Authority as the case may be. The Regulations shall set out the provisions necessary in this regard, including provisions related to any subsequent contracts conducted by the Processor."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m69e53992c9c6",
+   "finding_ref": "google-cloud-storage at requirements.txt:5",
+   "rank": 5,
+   "citation": {
+    "doc": "LAW",
+    "article": 12,
+    "paragraph": null
+   },
+   "display": "PDPL Law, Article 12",
+   "title": "",
+   "text": "The Controller shall use a privacy policy and make it available to Data Subjects for their information prior to collecting their Personal Data. The policy shall specify the purpose of Collection, Personal Data to be collected, the means used for Collection, Processing, storage and Destruction, and information about the Data Subject rights and how to exercise such rights.",
+   "lead_in": "",
+   "relevance_score": 0.0313,
+   "found_by": [
+    "Controller or Processor use of a cloud storage service to store Personal Data, including duties concerning Disclosure, security, retention, and Destruction"
+   ],
+   "related": []
+  },
+  {
+   "id": "me1e1e604f90f",
+   "finding_ref": "POST /api/signup at app/routes.py:23",
+   "rank": 1,
+   "citation": {
+    "doc": "IR",
+    "article": 11,
+    "paragraph": 1
+   },
+   "display": "Implementing Regulation, Article 11(1)",
+   "title": "Consent",
+   "text": "The Controller shall obtain Data Subject's consent to Process their Data in any appropriate form or means, including written or verbal consent or electronic means, subject to the following conditions:\na) Consent shall be given freely and not obtained through misleading methods, and obtaining consent shall comply with the provisions of Article (7) of the Law.\nb) Processing purposes shall be clear, specific, and shall be explained and clarified to the Data Subject before or at the time of requesting consent.\nc) Consent shall be given by a person who has full legal capacity.\nd) Consent shall be documented through means allowing future verification, such as keeping registers recording Data Subjects' consent for Processing operations, specifying time and the mean of Consent.\ne) A separate consent shall be obtained for each Processing purpose.",
+   "lead_in": "",
+   "relevance_score": 0.032,
+   "found_by": [
+    "Controller collection of an email identifier from a Data Subject through an open signup endpoint, including the stated consent field, and the applicable Personal Data and Consent duties."
+   ],
+   "related": [
+    {
+     "doc": "LAW",
+     "article": 5,
+     "display": "PDPL Law, Article 5",
+     "title": "",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "Except for the cases stated in this Law, neither Personal Data may be processed nor the purpose of Personal Data Processing may be changed without the consent of the Data Subject. The Regulations Shall set out the conditions of the consent, the cases in which the consent must be explicit, and the terms and conditions related to obtaining the consent of the legal guardian if the Data Subject fully or partially lacks legal capacity."
+      },
+      {
+       "paragraph": 2,
+       "text": "In all cases, Data Subject may withdraw the consent mentioned in Paragraph (1) of this Article at any time; the Regulations determines the necessary controls for such case."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "mef1891b7f6f6",
+   "finding_ref": "POST /api/signup at app/routes.py:23",
+   "rank": 2,
+   "citation": {
+    "doc": "IR",
+    "article": 12,
+    "paragraph": 1
+   },
+   "display": "Implementing Regulation, Article 12(1)",
+   "title": "Consent withdrawal",
+   "text": "A Data Subject shall have the right to withdraw their consent for Processing their Personal Data at any time, and they shall inform the Controller of this through any available mean in accordance with Article (4) of this Regulation.",
+   "lead_in": "",
+   "relevance_score": 0.0302,
+   "found_by": [
+    "Controller collection of an email identifier from a Data Subject through an open signup endpoint, including the stated consent field, and the applicable Personal Data and Consent duties."
+   ],
+   "related": []
+  },
+  {
+   "id": "md78a51cef878",
+   "finding_ref": "POST /api/signup at app/routes.py:23",
+   "rank": 3,
+   "citation": {
+    "doc": "LAW",
+    "article": 25,
+    "paragraph": null
+   },
+   "display": "PDPL Law, Article 25",
+   "title": "",
+   "text": "With the exception of the awareness-raising materials sent by Public Entities, Controller may not use personal means of communication, including the post and email, of the Data Subject to send advertising or awareness-raising materials, unless:",
+   "lead_in": "",
+   "relevance_score": 0.03,
+   "found_by": [
+    "Controller collection of an email identifier from a Data Subject through an open signup endpoint, including the stated consent field, and the applicable Personal Data and Consent duties."
+   ],
+   "related": [
+    {
+     "doc": "IR",
+     "article": 28,
+     "display": "Implementing Regulation, Article 28",
+     "title": "Processing Data for Advertising or Awareness Purposes",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "Controller shall obtain Consent from a targeted recipient before sending advertising or awareness material in case of the absence of a prior interaction between the Controller and the targeted recipient."
+      },
+      {
+       "paragraph": 2,
+       "text": "Conditions for obtaining the targeted recipient's consent for advertising or awareness materials shall be as follows:\na) Consent shall be given freely, and no misleading methods shall be used to obtain it.\nb) Targeted recipient shall be enabled to specify the options related to advertising or awareness material subject to consent.\nc) Consent of a targeted recipient shall be documented in a manner allowing future verification."
+      },
+      {
+       "paragraph": 3,
+       "text": "Without prejudice to the Telecommunication and Information Technology Act or any other related laws, before using communication methods for the purpose of sending advertising or awareness material, including via postal and electronic addresses of the Data Subject, the Controller shall commit to the following:\na) Clearly mention sender's name without hiding their identity.\nb) Provide a mechanism that enables the Data Subject to halt reception of advertising and awareness materials when desired, and ensure that the procedures to halt the of reception of such material are as simple and easy as the procedures to the obtain consent to receive the material.\nc) Immediately halt sending advertising or awareness material upon request from targeted recipient.\nd) Halting reception of advertising or awareness material shall be free of charge.\ne) Keep material evidence of consent from the targeted recipient to receive advertising or awareness material."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m8948abf2d774",
+   "finding_ref": "POST /api/signup at app/routes.py:23",
+   "rank": 4,
+   "citation": {
+    "doc": "LAW",
+    "article": 13,
+    "paragraph": null
+   },
+   "display": "PDPL Law, Article 13",
+   "title": "",
+   "text": "When collecting Personal Data directly from the Data Subject, the Controller shall take appropriate measures to inform the Data Subject of the following upon Collection:",
+   "lead_in": "",
+   "relevance_score": 0.0291,
+   "found_by": [
+    "Controller collection of an email identifier from a Data Subject through an open signup endpoint, including the stated consent field, and the applicable Personal Data and Consent duties."
+   ],
+   "related": [
+    {
+     "doc": "IR",
+     "article": 4,
+     "display": "Implementing Regulation, Article 4",
+     "title": "Right to be informed",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "If the Personal Data is collected directly from the Data Subject, the Controller shall, before or when collecting the Data, take the necessary measures to inform the Data Subject of the following:\na) Controller's identity, its contact details, and any other details related to the channels established by the Controller for the purpose of communicating in relation with Personal Data protection.\nb) Contact details of the data protection officer appointed by the Controller, where applicable.\nc) The legal basis and a specific, clear, and explicit purpose for collecting and Processing Personal Data.\nd) The period for which the Personal Data will be stored, or if that is not possible, the criteria used to determine that period.\ne) Explanation about Data Subject's rights, as stipulated in Article (4) of the Law and the mechanisms for exercising those rights.\nf) Explanation on how to withdraw consent given to process of any Personal Data.\ng) Explaining whether collecting or Processing Personal Data is mandatory or optional."
+      },
+      {
+       "paragraph": 2,
+       "text": "Paragraph (1) of this article shall not apply if the information specified in sub-paragraphs (a) to (g) is already available to the Data Subject, or if providing such information conflicts with any of the existing laws in the Kingdom."
+      },
+      {
+       "paragraph": 3,
+       "text": "If Personal Data is collected from a party other than the Data Subject, the Controller shall, without undue delay and within a period not exceeding (30) days, take necessary steps to provide to the Data Subject information specified in paragraph (1) of this article, in addition to the categories of Personal Data being processed and the source from which the Controller obtained it."
+      },
+      {
+       "paragraph": 4,
+       "text": "Paragraph (3) of this article shall not apply in any of the following conditions if:\na) The information is already available to the Data Subject.\nb) the provision of such information proves impossible or would involve a disproportionate effort.\nc) The Controller collects data to fulfil a legal requirement.\nd) The Controller is a Public Entity and the Collection of Personal Data is for security purposes, or to fulfil judicial requirements, or to achieve a Public Interest.\ne) The Personal Data is subject to an obligation to a professional secrecy regulated by a law."
+      },
+      {
+       "paragraph": 5,
+       "text": "A Controller whose activities require continuous or large scale Processing of Personal Data on individuals lacking full or partial legal capacity or whose parents are unknown, continuous monitoring of Data Subjects, adoption of new technologies, or making automated decisions based on Personal Data, shall take the necessary measures to inform the Data Subject of what is stipulated in paragraph (1) of this Article, in addition to the following:\na) Means and methods of collecting and Processing Sensitive Data, where applicable.\nb) Means and procedures taken to protect Personal Data.\nc) Indicate whether decisions will be made based solely on automated Processing of Personal Data."
+      },
+      {
+       "paragraph": 6,
+       "text": "When the Controller engages in an additional Processing of Personal Data for a purpose other than the one for which it was initially collected for, it shall provide the Data Subject with the necessary information in accordance with the provisions of this article, before conducting such additional Processing."
+      },
+      {
+       "paragraph": 7,
+       "text": "The Controller shall provide the required information in an appropriate language as stipulated in this Article when aware that the Data Subject lacks full or partial legal capacity."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m876226282cca",
+   "finding_ref": "POST /api/signup at app/routes.py:23",
+   "rank": 5,
+   "citation": {
+    "doc": "LAW",
+    "article": 24,
+    "paragraph": 1
+   },
+   "display": "PDPL Law, Article 24(1)",
+   "title": "",
+   "text": "Implementing appropriate measures to verify that the Data Subject has given their explicit consent to the Collection of the Personal Data, changing the purpose of the Collection, or Disclosure or Publishing of the Personal Data in accordance with the provisions of this Law and the Credit Information Law.",
+   "lead_in": "Without prejudice to this Law, the Regulations shall set out additional controls and procedures for the Processing of Credit Data in a manner that ensures the privacy of the Data Subject and protects their rights under this Law and the Credit Information Law. Such controls and procedures shall include the following:",
+   "relevance_score": 0.029,
+   "found_by": [
+    "Controller collection of an email identifier from a Data Subject through an open signup endpoint, including the stated consent field, and the applicable Personal Data and Consent duties."
+   ],
+   "related": [
+    {
+     "doc": "IR",
+     "article": 27,
+     "display": "Implementing Regulation, Article 27",
+     "title": "Processing Credit Data",
+     "paragraphs": [
+      {
+       "paragraph": null,
+       "text": "Without prejudice to the provisions of the Credit Information Law, the Controller shall take organizational, technical, and administrative measures to protect Credit Data from any unauthorized use, misuse, access by unauthorized individuals, use for purposes other than for which it was collected, and Disclosure. The Controller shall adopt the following controls and procedures:"
+      },
+      {
+       "paragraph": 1,
+       "text": "Adopt and implement requirements and controls issued by the Saudi Central Bank and other relevant authorities, which define the roles and responsibilities of employees of establishments providing credit information services and of the parties that have contracts with such establishments to process Credit Data."
+      },
+      {
+       "paragraph": 2,
+       "text": "Controller shall obtain Data Subject consent and notify them of any request to disclose their Credit Data in accordance with the provisions of the Credit Information Law, while considering the provisions stated in subparagraph (d) of paragraph (1) of Article 11 of the Regulation."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m4ffeb2ebb658",
+   "finding_ref": "POST /api/account/email at app/routes.py:50",
+   "rank": 1,
+   "citation": {
+    "doc": "LAW",
+    "article": 12,
+    "paragraph": null
+   },
+   "display": "PDPL Law, Article 12",
+   "title": "",
+   "text": "The Controller shall use a privacy policy and make it available to Data Subjects for their information prior to collecting their Personal Data. The policy shall specify the purpose of Collection, Personal Data to be collected, the means used for Collection, Processing, storage and Destruction, and information about the Data Subject rights and how to exercise such rights.",
+   "lead_in": "",
+   "relevance_score": 0.0568,
+   "found_by": [
+    "Controller collection of a Data Subject's email address as Personal Data through an authenticated account endpoint, including the lawful basis and transparency duties for collection and Processing",
+    "Controller retention and Destruction of a Data Subject's email address collected as Personal Data, including storage limitation and obligations when it is no longer needed"
+   ],
+   "related": []
+  },
+  {
+   "id": "m9798dc0cfe8c",
+   "finding_ref": "POST /api/account/email at app/routes.py:50",
+   "rank": 2,
+   "citation": {
+    "doc": "IR",
+    "article": 8,
+    "paragraph": 1
+   },
+   "display": "Implementing Regulation, Article 8(1)",
+   "title": "Right to Request Destruction of Personal Data",
+   "text": "The Controller shall destroy Personal Data in any of the following cases:\na) Upon Data Subject's request.\nb) If the Personal Data are no longer necessary to achieve the purpose for which they were collected.\nc) If the Data Subject withdraws their consent, and consent is the sole legal basis for Processing.\nd) If the Controller becomes aware that the Personal Data have been unlawfully processed.",
+   "lead_in": "",
+   "relevance_score": 0.0466,
+   "found_by": [
+    "Controller retention and Destruction of a Data Subject's email address collected as Personal Data, including storage limitation and obligations when it is no longer needed",
+    "Controller collection of a Data Subject's email address as Personal Data through an authenticated account endpoint, including the lawful basis and transparency duties for collection and Processing"
+   ],
+   "related": [
+    {
+     "doc": "LAW",
+     "article": 18,
+     "display": "PDPL Law, Article 18",
+     "title": "",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "The Controller shall, without undue delay, Destroy the Personal Data when no longer necessary for the purpose for which they were collected. However, the Controller may retain data after the purpose of the Collection ceases to exist; provided that it does not contain anything that may lead to specifically identifying Data Subject pursuant to the controls stipulated in the Regulations."
+      },
+      {
+       "paragraph": 2,
+       "text": "In the following cases, the Controller shall retain the Personal Data after the purpose of the Collection ceases to exist:\na) If there is a legal basis for retaining the Personal Data for a specific period, in which case the Personal Data shall be destroyed upon the lapse of that period or when the purpose of the Collection is satisfied, whichever longer.\nb) If the Personal Data is closely related to a case under consideration before a judicial authority and the retention of the Personal Data is required for that purpose, in which case the Personal Data shall be destroyed once the judicial procedures are concluded."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m634b79f0186e",
+   "finding_ref": "POST /api/account/email at app/routes.py:50",
+   "rank": 3,
+   "citation": {
+    "doc": "LAW",
+    "article": 18,
+    "paragraph": 2
+   },
+   "display": "PDPL Law, Article 18(2)",
+   "title": "",
+   "text": "In the following cases, the Controller shall retain the Personal Data after the purpose of the Collection ceases to exist:\na) If there is a legal basis for retaining the Personal Data for a specific period, in which case the Personal Data shall be destroyed upon the lapse of that period or when the purpose of the Collection is satisfied, whichever longer.\nb) If the Personal Data is closely related to a case under consideration before a judicial authority and the retention of the Personal Data is required for that purpose, in which case the Personal Data shall be destroyed once the judicial procedures are concluded.",
+   "lead_in": "",
+   "relevance_score": 0.0443,
+   "found_by": [
+    "Controller retention and Destruction of a Data Subject's email address collected as Personal Data, including storage limitation and obligations when it is no longer needed",
+    "Controller collection of a Data Subject's email address as Personal Data through an authenticated account endpoint, including the lawful basis and transparency duties for collection and Processing"
+   ],
+   "related": [
+    {
+     "doc": "IR",
+     "article": 8,
+     "display": "Implementing Regulation, Article 8",
+     "title": "Right to Request Destruction of Personal Data",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "The Controller shall destroy Personal Data in any of the following cases:\na) Upon Data Subject's request.\nb) If the Personal Data are no longer necessary to achieve the purpose for which they were collected.\nc) If the Data Subject withdraws their consent, and consent is the sole legal basis for Processing.\nd) If the Controller becomes aware that the Personal Data have been unlawfully processed."
+      },
+      {
+       "paragraph": 2,
+       "text": "When destroying Personal Data, the Controller shall take the following steps:\na) Take appropriate measures to notify other parties to whom the Controller has disclosed such Personal Data and request their Destruction.\nb) Take the appropriate measures to notify the individuals to whom the Personal Data have been disclosed by any means and request their Destruction.\nc) Destroy all copies of the Personal Data stored in the Controller's systems, including backups, in accordance with relevant regulatory requirements."
+      },
+      {
+       "paragraph": 3,
+       "text": "The provisions of this article shall not prejudice the requirements specified in Article 18 of the Law and the legal requirements established by the relevant Competent Authorities."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m43e87a8d232e",
+   "finding_ref": "POST /api/account/email at app/routes.py:50",
+   "rank": 4,
+   "citation": {
+    "doc": "IR",
+    "article": 4,
+    "paragraph": 1
+   },
+   "display": "Implementing Regulation, Article 4(1)",
+   "title": "Right to be informed",
+   "text": "If the Personal Data is collected directly from the Data Subject, the Controller shall, before or when collecting the Data, take the necessary measures to inform the Data Subject of the following:\na) Controller's identity, its contact details, and any other details related to the channels established by the Controller for the purpose of communicating in relation with Personal Data protection.\nb) Contact details of the data protection officer appointed by the Controller, where applicable.\nc) The legal basis and a specific, clear, and explicit purpose for collecting and Processing Personal Data.\nd) The period for which the Personal Data will be stored, or if that is not possible, the criteria used to determine that period.\ne) Explanation about Data Subject's rights, as stipulated in Article (4) of the Law and the mechanisms for exercising those rights.\nf) Explanation on how to withdraw consent given to process of any Personal Data.\ng) Explaining whether collecting or Processing Personal Data is mandatory or optional.",
+   "lead_in": "",
+   "relevance_score": 0.0433,
+   "found_by": [
+    "Controller collection of a Data Subject's email address as Personal Data through an authenticated account endpoint, including the lawful basis and transparency duties for collection and Processing",
+    "Controller retention and Destruction of a Data Subject's email address collected as Personal Data, including storage limitation and obligations when it is no longer needed"
+   ],
+   "related": [
+    {
+     "doc": "LAW",
+     "article": 4,
+     "display": "PDPL Law, Article 4",
+     "title": "",
+     "paragraphs": [
+      {
+       "paragraph": null,
+       "text": "Data Subject shall have the following rights pursuant to this Law and as set out in the Regulations:"
+      },
+      {
+       "paragraph": 1,
+       "text": "The right to be informed about the legal basis and the purpose of the Collection of their Personal Data."
+      },
+      {
+       "paragraph": 2,
+       "text": "The right to access their Personal Data held by the Controller, in accordance with the rules and procedures set out in the Regulations, and without prejudice to the provisions of Article (9) of this Law."
+      },
+      {
+       "paragraph": 3,
+       "text": "The right to request obtaining their Personal Data held by the Controller in a readable and clear format, in accordance with the controls and procedures specified by the Regulations."
+      },
+      {
+       "paragraph": 4,
+       "text": "The right to request correcting, completing, or updating their Personal Data held by the Controller."
+      },
+      {
+       "paragraph": 5,
+       "text": "The right to request a Destruction of their Personal Data held by the Controller when such Personal Data is no longer needed by Data Subject, without prejudice to the provisions of Article (18) of this Law."
+      }
+     ],
+     "source": "cross_ref"
+    },
+    {
+     "doc": "LAW",
+     "article": 13,
+     "display": "PDPL Law, Article 13",
+     "title": "",
+     "paragraphs": [
+      {
+       "paragraph": null,
+       "text": "When collecting Personal Data directly from the Data Subject, the Controller shall take appropriate measures to inform the Data Subject of the following upon Collection:"
+      },
+      {
+       "paragraph": 1,
+       "text": "The legal basis for collecting their Personal Data."
+      },
+      {
+       "paragraph": 2,
+       "text": "The purpose of the Collection, and shall specify the Personal Data whose Collection is mandatory and the Personal Data whose Collection is optional. The Data Subject shall be informed that the Personal Data will not be subsequently processed in a manner inconsistent with the Collection purpose or in cases other than those stated in Article (10) of this Law."
+      },
+      {
+       "paragraph": 3,
+       "text": "Unless the Collection is for security purposes, the identity of the person collecting the Personal Data and the address of its representative, if necessary."
+      },
+      {
+       "paragraph": 4,
+       "text": "The entities to which the Personal Data will be disclosed, the capacity of such entities, and whether the Personal Data will be transferred, disclosed or processed outside the Kingdom."
+      },
+      {
+       "paragraph": 5,
+       "text": "The potential consequences and risks that may result from not collecting the Personal Data."
+      },
+      {
+       "paragraph": 6,
+       "text": "The rights of the Data Subject pursuant to Article (4) herein."
+      },
+      {
+       "paragraph": 7,
+       "text": "Such other elements as set out in the Regulations based on the nature of the activity done by the Controller."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m9cef12a0d820",
+   "finding_ref": "POST /api/account/email at app/routes.py:50",
+   "rank": 5,
+   "citation": {
+    "doc": "LAW",
+    "article": 13,
+    "paragraph": 3
+   },
+   "display": "PDPL Law, Article 13(3)",
+   "title": "",
+   "text": "Unless the Collection is for security purposes, the identity of the person collecting the Personal Data and the address of its representative, if necessary.",
+   "lead_in": "When collecting Personal Data directly from the Data Subject, the Controller shall take appropriate measures to inform the Data Subject of the following upon Collection:",
+   "relevance_score": 0.0433,
+   "found_by": [
+    "Controller collection of a Data Subject's email address as Personal Data through an authenticated account endpoint, including the lawful basis and transparency duties for collection and Processing",
+    "Controller retention and Destruction of a Data Subject's email address collected as Personal Data, including storage limitation and obligations when it is no longer needed"
+   ],
+   "related": [
+    {
+     "doc": "IR",
+     "article": 4,
+     "display": "Implementing Regulation, Article 4",
+     "title": "Right to be informed",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "If the Personal Data is collected directly from the Data Subject, the Controller shall, before or when collecting the Data, take the necessary measures to inform the Data Subject of the following:\na) Controller's identity, its contact details, and any other details related to the channels established by the Controller for the purpose of communicating in relation with Personal Data protection.\nb) Contact details of the data protection officer appointed by the Controller, where applicable.\nc) The legal basis and a specific, clear, and explicit purpose for collecting and Processing Personal Data.\nd) The period for which the Personal Data will be stored, or if that is not possible, the criteria used to determine that period.\ne) Explanation about Data Subject's rights, as stipulated in Article (4) of the Law and the mechanisms for exercising those rights.\nf) Explanation on how to withdraw consent given to process of any Personal Data.\ng) Explaining whether collecting or Processing Personal Data is mandatory or optional."
+      },
+      {
+       "paragraph": 2,
+       "text": "Paragraph (1) of this article shall not apply if the information specified in sub-paragraphs (a) to (g) is already available to the Data Subject, or if providing such information conflicts with any of the existing laws in the Kingdom."
+      },
+      {
+       "paragraph": 3,
+       "text": "If Personal Data is collected from a party other than the Data Subject, the Controller shall, without undue delay and within a period not exceeding (30) days, take necessary steps to provide to the Data Subject information specified in paragraph (1) of this article, in addition to the categories of Personal Data being processed and the source from which the Controller obtained it."
+      },
+      {
+       "paragraph": 4,
+       "text": "Paragraph (3) of this article shall not apply in any of the following conditions if:\na) The information is already available to the Data Subject.\nb) the provision of such information proves impossible or would involve a disproportionate effort.\nc) The Controller collects data to fulfil a legal requirement.\nd) The Controller is a Public Entity and the Collection of Personal Data is for security purposes, or to fulfil judicial requirements, or to achieve a Public Interest.\ne) The Personal Data is subject to an obligation to a professional secrecy regulated by a law."
+      },
+      {
+       "paragraph": 5,
+       "text": "A Controller whose activities require continuous or large scale Processing of Personal Data on individuals lacking full or partial legal capacity or whose parents are unknown, continuous monitoring of Data Subjects, adoption of new technologies, or making automated decisions based on Personal Data, shall take the necessary measures to inform the Data Subject of what is stipulated in paragraph (1) of this Article, in addition to the following:\na) Means and methods of collecting and Processing Sensitive Data, where applicable.\nb) Means and procedures taken to protect Personal Data.\nc) Indicate whether decisions will be made based solely on automated Processing of Personal Data."
+      },
+      {
+       "paragraph": 6,
+       "text": "When the Controller engages in an additional Processing of Personal Data for a purpose other than the one for which it was initially collected for, it shall provide the Data Subject with the necessary information in accordance with the provisions of this article, before conducting such additional Processing."
+      },
+      {
+       "paragraph": 7,
+       "text": "The Controller shall provide the required information in an appropriate language as stipulated in this Article when aware that the Data Subject lacks full or partial legal capacity."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "ma2b52e8d3059",
+   "finding_ref": "CLOUD_SQL_INSTANCE=clean-shop-prod:me-central2:clean-shop-db at .env.example:6",
+   "rank": 1,
+   "citation": {
+    "doc": "IR",
+    "article": 17,
+    "paragraph": 2
+   },
+   "display": "Implementing Regulation, Article 17(2)",
+   "title": "Processor selection",
+   "text": "The Controller shall issue clear instructions to the Processor, and in case of any violation of the Controller's instructions or any applicable laws in the Kingdom, the Processor shall notify the Controller in writing without undue delay.",
+   "lead_in": "",
+   "relevance_score": 0.0312,
+   "found_by": [
+    "Personal Data stored by a Controller or Processor with a cloud service provider in the Kingdom, including duties for secure storage, retention, and Destruction"
+   ],
+   "related": [
+    {
+     "doc": "LAW",
+     "article": 8,
+     "display": "PDPL Law, Article 8",
+     "title": "",
+     "paragraphs": [
+      {
+       "paragraph": null,
+       "text": "Subject to the provisions of this Law and the Regulations regarding the Disclosure of Personal Data, the Controller shall only select Processors providing the necessary guarantees to implement the provisions of this Law and the Regulations. The Controller shall also monitor the compliance of said Processors with the provisions of this Law and the Regulations. This shall not prejudice the Controller's responsibilities towards the Data Subject or the Competent Authority as the case may be. The Regulations shall set out the provisions necessary in this regard, including provisions related to any subsequent contracts conducted by the Processor."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m0e49d6749011",
+   "finding_ref": "CLOUD_SQL_INSTANCE=clean-shop-prod:me-central2:clean-shop-db at .env.example:6",
+   "rank": 2,
+   "citation": {
+    "doc": "LAW",
+    "article": 2,
+    "paragraph": 1
+   },
+   "display": "PDPL Law, Article 2(1)",
+   "title": "",
+   "text": "The Law applies to any Processing of Personal Data related to individuals that takes place in the Kingdom by any means, including the Processing of Personal Data related to individuals residing in the Kingdom by any means from any party outside the Kingdom. This includes the data of the deceased if it would lead to them or a member of their family being identified specifically.",
+   "lead_in": "",
+   "relevance_score": 0.0311,
+   "found_by": [
+    "Personal Data stored by a Controller or Processor with a cloud service provider in the Kingdom, including duties for secure storage, retention, and Destruction"
+   ],
+   "related": [
+    {
+     "doc": "IR",
+     "article": 2,
+     "display": "Implementing Regulation, Article 2",
+     "title": "Personal or family use",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "The provisions of the Law and its Regulations shall not apply to an individual Processing Personal Data for purposes not exceeding personal or family use."
+      },
+      {
+       "paragraph": 2,
+       "text": "Personal or family use, as referred to in Article 2 of the Law, means that an individual Processing Personal Data within their family or limited social circle as part of any social or family activity."
+      },
+      {
+       "paragraph": 3,
+       "text": "The following shall not be considered personal or family use:\na) An individual publishing Personal Data to the public or disclosing it to any person outside the scope specified in paragraph (2) of this article.\nb) Using Personal Data for professional, commercial, or non-profit purposes."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "mac168de12110",
+   "finding_ref": "CLOUD_SQL_INSTANCE=clean-shop-prod:me-central2:clean-shop-db at .env.example:6",
+   "rank": 3,
+   "citation": {
+    "doc": "IR",
+    "article": 17,
+    "paragraph": 1
+   },
+   "display": "Implementing Regulation, Article 17(1)",
+   "title": "Processor selection",
+   "text": "The Controller shall ensure that any Processor selected provides sufficient guarantees to protect Personal Data, and that the agreement with the Processor includes the following:\na) Purpose of the Processing.\nb) Categories of Personal Data being processed.\nc) Duration of the Processing.\nd) Processor's commitment to notify, without undue delay, the Controller in case of a Personal Data Breach occurs, in accordance with the provisions of the Lawthis Regulation.\ne) Clarification of whether the Processor is subject to Regulations in other countries and the impact on their compliance with the Law and its Regulations.\nf) Not requiring the Data Subject's prior consent for mandatory Disclosure of Personal Data under the applicable laws in the Kingdom, provided that the Processor notifies the Controller of such Disclosure.\ng) Identifying any subcontractors contracted by the Processor, or any other party to whom Personal Data will be disclosed.",
+   "lead_in": "",
+   "relevance_score": 0.031,
+   "found_by": [
+    "Personal Data stored by a Controller or Processor with a cloud service provider in the Kingdom, including duties for secure storage, retention, and Destruction"
+   ],
+   "related": []
+  },
+  {
+   "id": "md4661d4d31fd",
+   "finding_ref": "CLOUD_SQL_INSTANCE=clean-shop-prod:me-central2:clean-shop-db at .env.example:6",
+   "rank": 4,
+   "citation": {
+    "doc": "IR",
+    "article": 24,
+    "paragraph": 4
+   },
+   "display": "Implementing Regulation, Article 24(4)",
+   "title": "Notification of Personal Data Breach",
+   "text": "The provisions of this article do not prejudice the obligations of the Controller or Processor to submit any report or notification about Personal Data Breaches according to what is issued by the National Cybersecurity Authority or any laws and Regulations applicable in the Kingdom.",
+   "lead_in": "",
+   "relevance_score": 0.0306,
+   "found_by": [
+    "Personal Data stored by a Controller or Processor with a cloud service provider in the Kingdom, including duties for secure storage, retention, and Destruction"
+   ],
+   "related": [
+    {
+     "doc": "LAW",
+     "article": 20,
+     "display": "PDPL Law, Article 20",
+     "title": "",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "The Controller shall notify the Competent Authority upon knowing of any breach, damage, or illegal access to personal data, in accordance with the Regulations."
+      },
+      {
+       "paragraph": 2,
+       "text": "The Controller shall notify the Data Subject of any breach, damage or illegal access to their Personal Data that would cause damage to their data or cause prejudice to their rights and interests, in accordance with the Regulations."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "mf8886da70405",
+   "finding_ref": "CLOUD_SQL_INSTANCE=clean-shop-prod:me-central2:clean-shop-db at .env.example:6",
+   "rank": 5,
+   "citation": {
+    "doc": "IR",
+    "article": 33,
+    "paragraph": 5
+   },
+   "display": "Implementing Regulation, Article 33(5)",
+   "title": "Records of Personal Data Processing Activities",
+   "text": "The record of Personal Data Processing activities shall include, at a minimum, the following:\na) Controller's name and relevant contact details.\nb) Information about the Data Protection Officer, where required in accordance with Article (32) of this Regulation.\nc) Purposes of the Personal Data processing.\nd) Description of Personal Data categories being processed and Data Subjects categories.\ne) Retention periods for each Personal Data category, where possible.\nf) Categories of recipients to whom the Personal Data is disclosed.\ng) Description of operations of Personal Data Transfer outside the Kingdom, including the legal basis for the Transfer and recipient parties.\nh) Description of the procedures and organizational, administrative, and technical measures in place that ensure the security of Personal Data, where possible.",
+   "lead_in": "",
+   "relevance_score": 0.0305,
+   "found_by": [
+    "Personal Data stored by a Controller or Processor with a cloud service provider in the Kingdom, including duties for secure storage, retention, and Destruction"
+   ],
+   "related": [
+    {
+     "doc": "LAW",
+     "article": 31,
+     "display": "PDPL Law, Article 31",
+     "title": "",
+     "paragraphs": [
+      {
+       "paragraph": null,
+       "text": "Without prejudice to Article (18) herein, the Controller shall maintain records, for such a period as required under the Regulations, of the Personal Data Processing activities, based on the nature of the activity carried out by the Controller. Such records are to be available whenever requested by the Competent Authority. The records shall contain the following information at a minimum:\n1-Contact details of the Controller.\n2-The purpose of the Personal Data Processing.\n3-Description of the categories of Personal Data Subjects.\n4-Any other entity to which Personal Data has been, or will be, disclosed.\n5-Whether the Personal Data has been or will be transferred outside the Kingdom or disclosed to an entity outside the Kingdom.\n6-The expected period for which Personal Data shall be retained."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m8c36bcfcd1fe",
+   "finding_ref": "GCP_REGION=me-central2 at .env.example:7",
+   "rank": 1,
+   "citation": {
+    "doc": "IR",
+    "article": 17,
+    "paragraph": 1
+   },
+   "display": "Implementing Regulation, Article 17(1)",
+   "title": "Processor selection",
+   "text": "The Controller shall ensure that any Processor selected provides sufficient guarantees to protect Personal Data, and that the agreement with the Processor includes the following:\na) Purpose of the Processing.\nb) Categories of Personal Data being processed.\nc) Duration of the Processing.\nd) Processor's commitment to notify, without undue delay, the Controller in case of a Personal Data Breach occurs, in accordance with the provisions of the Lawthis Regulation.\ne) Clarification of whether the Processor is subject to Regulations in other countries and the impact on their compliance with the Law and its Regulations.\nf) Not requiring the Data Subject's prior consent for mandatory Disclosure of Personal Data under the applicable laws in the Kingdom, provided that the Processor notifies the Controller of such Disclosure.\ng) Identifying any subcontractors contracted by the Processor, or any other party to whom Personal Data will be disclosed.",
+   "lead_in": "",
+   "relevance_score": 0.0313,
+   "found_by": [
+    "Controller and Processor storage of Personal Data within the Kingdom, including safeguards for processing and retention of Personal Data and Destruction when the data is no longer needed"
+   ],
+   "related": [
+    {
+     "doc": "LAW",
+     "article": 8,
+     "display": "PDPL Law, Article 8",
+     "title": "",
+     "paragraphs": [
+      {
+       "paragraph": null,
+       "text": "Subject to the provisions of this Law and the Regulations regarding the Disclosure of Personal Data, the Controller shall only select Processors providing the necessary guarantees to implement the provisions of this Law and the Regulations. The Controller shall also monitor the compliance of said Processors with the provisions of this Law and the Regulations. This shall not prejudice the Controller's responsibilities towards the Data Subject or the Competent Authority as the case may be. The Regulations shall set out the provisions necessary in this regard, including provisions related to any subsequent contracts conducted by the Processor."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "mcc6bc2031062",
+   "finding_ref": "GCP_REGION=me-central2 at .env.example:7",
+   "rank": 2,
+   "citation": {
+    "doc": "LAW",
+    "article": 2,
+    "paragraph": 1
+   },
+   "display": "PDPL Law, Article 2(1)",
+   "title": "",
+   "text": "The Law applies to any Processing of Personal Data related to individuals that takes place in the Kingdom by any means, including the Processing of Personal Data related to individuals residing in the Kingdom by any means from any party outside the Kingdom. This includes the data of the deceased if it would lead to them or a member of their family being identified specifically.",
+   "lead_in": "",
+   "relevance_score": 0.0311,
+   "found_by": [
+    "Controller and Processor storage of Personal Data within the Kingdom, including safeguards for processing and retention of Personal Data and Destruction when the data is no longer needed"
+   ],
+   "related": [
+    {
+     "doc": "IR",
+     "article": 2,
+     "display": "Implementing Regulation, Article 2",
+     "title": "Personal or family use",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "The provisions of the Law and its Regulations shall not apply to an individual Processing Personal Data for purposes not exceeding personal or family use."
+      },
+      {
+       "paragraph": 2,
+       "text": "Personal or family use, as referred to in Article 2 of the Law, means that an individual Processing Personal Data within their family or limited social circle as part of any social or family activity."
+      },
+      {
+       "paragraph": 3,
+       "text": "The following shall not be considered personal or family use:\na) An individual publishing Personal Data to the public or disclosing it to any person outside the scope specified in paragraph (2) of this article.\nb) Using Personal Data for professional, commercial, or non-profit purposes."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m73ff3c8d6100",
+   "finding_ref": "GCP_REGION=me-central2 at .env.example:7",
+   "rank": 3,
+   "citation": {
+    "doc": "IR",
+    "article": 33,
+    "paragraph": 5
+   },
+   "display": "Implementing Regulation, Article 33(5)",
+   "title": "Records of Personal Data Processing Activities",
+   "text": "The record of Personal Data Processing activities shall include, at a minimum, the following:\na) Controller's name and relevant contact details.\nb) Information about the Data Protection Officer, where required in accordance with Article (32) of this Regulation.\nc) Purposes of the Personal Data processing.\nd) Description of Personal Data categories being processed and Data Subjects categories.\ne) Retention periods for each Personal Data category, where possible.\nf) Categories of recipients to whom the Personal Data is disclosed.\ng) Description of operations of Personal Data Transfer outside the Kingdom, including the legal basis for the Transfer and recipient parties.\nh) Description of the procedures and organizational, administrative, and technical measures in place that ensure the security of Personal Data, where possible.",
+   "lead_in": "",
+   "relevance_score": 0.0308,
+   "found_by": [
+    "Controller and Processor storage of Personal Data within the Kingdom, including safeguards for processing and retention of Personal Data and Destruction when the data is no longer needed"
+   ],
+   "related": [
+    {
+     "doc": "LAW",
+     "article": 31,
+     "display": "PDPL Law, Article 31",
+     "title": "",
+     "paragraphs": [
+      {
+       "paragraph": null,
+       "text": "Without prejudice to Article (18) herein, the Controller shall maintain records, for such a period as required under the Regulations, of the Personal Data Processing activities, based on the nature of the activity carried out by the Controller. Such records are to be available whenever requested by the Competent Authority. The records shall contain the following information at a minimum:\n1-Contact details of the Controller.\n2-The purpose of the Personal Data Processing.\n3-Description of the categories of Personal Data Subjects.\n4-Any other entity to which Personal Data has been, or will be, disclosed.\n5-Whether the Personal Data has been or will be transferred outside the Kingdom or disclosed to an entity outside the Kingdom.\n6-The expected period for which Personal Data shall be retained."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m3ecd424f8240",
+   "finding_ref": "GCP_REGION=me-central2 at .env.example:7",
+   "rank": 4,
+   "citation": {
+    "doc": "IR",
+    "article": 17,
+    "paragraph": 2
+   },
+   "display": "Implementing Regulation, Article 17(2)",
+   "title": "Processor selection",
+   "text": "The Controller shall issue clear instructions to the Processor, and in case of any violation of the Controller's instructions or any applicable laws in the Kingdom, the Processor shall notify the Controller in writing without undue delay.",
+   "lead_in": "",
+   "relevance_score": 0.0308,
+   "found_by": [
+    "Controller and Processor storage of Personal Data within the Kingdom, including safeguards for processing and retention of Personal Data and Destruction when the data is no longer needed"
+   ],
+   "related": []
+  },
+  {
+   "id": "m7a6a943a5119",
+   "finding_ref": "GCP_REGION=me-central2 at .env.example:7",
+   "rank": 5,
+   "citation": {
+    "doc": "IR",
+    "article": 8,
+    "paragraph": 1
+   },
+   "display": "Implementing Regulation, Article 8(1)",
+   "title": "Right to Request Destruction of Personal Data",
+   "text": "The Controller shall destroy Personal Data in any of the following cases:\na) Upon Data Subject's request.\nb) If the Personal Data are no longer necessary to achieve the purpose for which they were collected.\nc) If the Data Subject withdraws their consent, and consent is the sole legal basis for Processing.\nd) If the Controller becomes aware that the Personal Data have been unlawfully processed.",
+   "lead_in": "",
+   "relevance_score": 0.0288,
+   "found_by": [
+    "Controller and Processor storage of Personal Data within the Kingdom, including safeguards for processing and retention of Personal Data and Destruction when the data is no longer needed"
+   ],
+   "related": [
+    {
+     "doc": "LAW",
+     "article": 18,
+     "display": "PDPL Law, Article 18",
+     "title": "",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "The Controller shall, without undue delay, Destroy the Personal Data when no longer necessary for the purpose for which they were collected. However, the Controller may retain data after the purpose of the Collection ceases to exist; provided that it does not contain anything that may lead to specifically identifying Data Subject pursuant to the controls stipulated in the Regulations."
+      },
+      {
+       "paragraph": 2,
+       "text": "In the following cases, the Controller shall retain the Personal Data after the purpose of the Collection ceases to exist:\na) If there is a legal basis for retaining the Personal Data for a specific period, in which case the Personal Data shall be destroyed upon the lapse of that period or when the purpose of the Collection is satisfied, whichever longer.\nb) If the Personal Data is closely related to a case under consideration before a judicial authority and the retention of the Personal Data is required for that purpose, in which case the Personal Data shall be destroyed once the judicial procedures are concluded."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m9ed24fb7b21e",
+   "finding_ref": "GCS_BUCKET=clean-shop-consent-receipts at .env.example:8",
+   "rank": 1,
+   "citation": {
+    "doc": "IR",
+    "article": 33,
+    "paragraph": 5
+   },
+   "display": "Implementing Regulation, Article 33(5)",
+   "title": "Records of Personal Data Processing Activities",
+   "text": "The record of Personal Data Processing activities shall include, at a minimum, the following:\na) Controller's name and relevant contact details.\nb) Information about the Data Protection Officer, where required in accordance with Article (32) of this Regulation.\nc) Purposes of the Personal Data processing.\nd) Description of Personal Data categories being processed and Data Subjects categories.\ne) Retention periods for each Personal Data category, where possible.\nf) Categories of recipients to whom the Personal Data is disclosed.\ng) Description of operations of Personal Data Transfer outside the Kingdom, including the legal basis for the Transfer and recipient parties.\nh) Description of the procedures and organizational, administrative, and technical measures in place that ensure the security of Personal Data, where possible.",
+   "lead_in": "",
+   "relevance_score": 0.0313,
+   "found_by": [
+    "Controller and Processor storage of Personal Data and Consent records in a cloud storage bucket, including duties for security, retention, and Destruction where the storage location is unspecified"
+   ],
+   "related": [
+    {
+     "doc": "LAW",
+     "article": 31,
+     "display": "PDPL Law, Article 31",
+     "title": "",
+     "paragraphs": [
+      {
+       "paragraph": null,
+       "text": "Without prejudice to Article (18) herein, the Controller shall maintain records, for such a period as required under the Regulations, of the Personal Data Processing activities, based on the nature of the activity carried out by the Controller. Such records are to be available whenever requested by the Competent Authority. The records shall contain the following information at a minimum:\n1-Contact details of the Controller.\n2-The purpose of the Personal Data Processing.\n3-Description of the categories of Personal Data Subjects.\n4-Any other entity to which Personal Data has been, or will be, disclosed.\n5-Whether the Personal Data has been or will be transferred outside the Kingdom or disclosed to an entity outside the Kingdom.\n6-The expected period for which Personal Data shall be retained."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m3a8ac78a805a",
+   "finding_ref": "GCS_BUCKET=clean-shop-consent-receipts at .env.example:8",
+   "rank": 2,
+   "citation": {
+    "doc": "IR",
+    "article": 12,
+    "paragraph": 4
+   },
+   "display": "Implementing Regulation, Article 12(4)",
+   "title": "Consent withdrawal",
+   "text": "When the Data Subject withdraws their consent for Processing their data, the Controller shall take appropriate measures to notify those to whom the Personal Data has been disclosed and request its Destruction through any available means.",
+   "lead_in": "",
+   "relevance_score": 0.0313,
+   "found_by": [
+    "Controller and Processor storage of Personal Data and Consent records in a cloud storage bucket, including duties for security, retention, and Destruction where the storage location is unspecified"
+   ],
+   "related": [
+    {
+     "doc": "LAW",
+     "article": 5,
+     "display": "PDPL Law, Article 5",
+     "title": "",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "Except for the cases stated in this Law, neither Personal Data may be processed nor the purpose of Personal Data Processing may be changed without the consent of the Data Subject. The Regulations Shall set out the conditions of the consent, the cases in which the consent must be explicit, and the terms and conditions related to obtaining the consent of the legal guardian if the Data Subject fully or partially lacks legal capacity."
+      },
+      {
+       "paragraph": 2,
+       "text": "In all cases, Data Subject may withdraw the consent mentioned in Paragraph (1) of this Article at any time; the Regulations determines the necessary controls for such case."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m78f17f8b4d54",
+   "finding_ref": "GCS_BUCKET=clean-shop-consent-receipts at .env.example:8",
+   "rank": 3,
+   "citation": {
+    "doc": "IR",
+    "article": 8,
+    "paragraph": 1
+   },
+   "display": "Implementing Regulation, Article 8(1)",
+   "title": "Right to Request Destruction of Personal Data",
+   "text": "The Controller shall destroy Personal Data in any of the following cases:\na) Upon Data Subject's request.\nb) If the Personal Data are no longer necessary to achieve the purpose for which they were collected.\nc) If the Data Subject withdraws their consent, and consent is the sole legal basis for Processing.\nd) If the Controller becomes aware that the Personal Data have been unlawfully processed.",
+   "lead_in": "",
+   "relevance_score": 0.0308,
+   "found_by": [
+    "Controller and Processor storage of Personal Data and Consent records in a cloud storage bucket, including duties for security, retention, and Destruction where the storage location is unspecified"
+   ],
+   "related": [
+    {
+     "doc": "LAW",
+     "article": 18,
+     "display": "PDPL Law, Article 18",
+     "title": "",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "The Controller shall, without undue delay, Destroy the Personal Data when no longer necessary for the purpose for which they were collected. However, the Controller may retain data after the purpose of the Collection ceases to exist; provided that it does not contain anything that may lead to specifically identifying Data Subject pursuant to the controls stipulated in the Regulations."
+      },
+      {
+       "paragraph": 2,
+       "text": "In the following cases, the Controller shall retain the Personal Data after the purpose of the Collection ceases to exist:\na) If there is a legal basis for retaining the Personal Data for a specific period, in which case the Personal Data shall be destroyed upon the lapse of that period or when the purpose of the Collection is satisfied, whichever longer.\nb) If the Personal Data is closely related to a case under consideration before a judicial authority and the retention of the Personal Data is required for that purpose, in which case the Personal Data shall be destroyed once the judicial procedures are concluded."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m188ccdad1cab",
+   "finding_ref": "GCS_BUCKET=clean-shop-consent-receipts at .env.example:8",
+   "rank": 4,
+   "citation": {
+    "doc": "IR",
+    "article": 8,
+    "paragraph": 2
+   },
+   "display": "Implementing Regulation, Article 8(2)",
+   "title": "Right to Request Destruction of Personal Data",
+   "text": "When destroying Personal Data, the Controller shall take the following steps:\na) Take appropriate measures to notify other parties to whom the Controller has disclosed such Personal Data and request their Destruction.\nb) Take the appropriate measures to notify the individuals to whom the Personal Data have been disclosed by any means and request their Destruction.\nc) Destroy all copies of the Personal Data stored in the Controller's systems, including backups, in accordance with relevant regulatory requirements.",
+   "lead_in": "",
+   "relevance_score": 0.0308,
+   "found_by": [
+    "Controller and Processor storage of Personal Data and Consent records in a cloud storage bucket, including duties for security, retention, and Destruction where the storage location is unspecified"
+   ],
+   "related": []
+  },
+  {
+   "id": "md6487292fd3b",
+   "finding_ref": "GCS_BUCKET=clean-shop-consent-receipts at .env.example:8",
+   "rank": 5,
+   "citation": {
+    "doc": "IR",
+    "article": 20,
+    "paragraph": 6
+   },
+   "display": "Implementing Regulation, Article 20(6)",
+   "title": "Disclosure of Personal Data",
+   "text": "The Controller shall include Disclosure operations in the records of Personal Data Processing activities, document the dates, methods, and purposes of Disclosure.",
+   "lead_in": "",
+   "relevance_score": 0.0306,
+   "found_by": [
+    "Controller and Processor storage of Personal Data and Consent records in a cloud storage bucket, including duties for security, retention, and Destruction where the storage location is unspecified"
+   ],
+   "related": [
+    {
+     "doc": "LAW",
+     "article": 15,
+     "display": "PDPL Law, Article 15",
+     "title": "",
+     "paragraphs": [
+      {
+       "paragraph": null,
+       "text": "The Controller may not Disclose Personal Data except in the following situations:"
+      },
+      {
+       "paragraph": 1,
+       "text": "Data Subject consents to the Disclosure in accordance with the provisions of the Law."
+      },
+      {
+       "paragraph": 2,
+       "text": "Personal Data has been collected from a publicly available source."
+      },
+      {
+       "paragraph": 4,
+       "text": "The Disclosure is necessary to protect public health, public safety, or to protect the lives or health of specific individuals."
+      },
+      {
+       "paragraph": 5,
+       "text": "The Disclosure will only involve subsequent Processing in a form that makes it impossible to directly or indirectly identify the Data Subject."
+      },
+      {
+       "paragraph": 6,
+       "text": "The Disclosure is necessary to achieve legitimate interests of the Controller, without prejudice to the rights and interests of the Data Subject, and provided that no Sensitive Data is to be processed. The Regulations shall set out the provisions, controls and procedures related to what is stated in paragraphs (2) to (6) of this Article."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m37c605211115",
+   "finding_ref": "legal basis answered: consent",
+   "rank": 1,
+   "citation": {
+    "doc": "LAW",
+    "article": 5,
+    "paragraph": 1
+   },
+   "display": "PDPL Law, Article 5(1)",
+   "title": "",
+   "text": "Except for the cases stated in this Law, neither Personal Data may be processed nor the purpose of Personal Data Processing may be changed without the consent of the Data Subject. The Regulations Shall set out the conditions of the consent, the cases in which the consent must be explicit, and the terms and conditions related to obtaining the consent of the legal guardian if the Data Subject fully or partially lacks legal capacity.",
+   "lead_in": "",
+   "relevance_score": null,
+   "found_by": [
+    "curated"
+   ],
+   "related": [
+    {
+     "doc": "IR",
+     "article": 11,
+     "display": "Implementing Regulation, Article 11",
+     "title": "Consent",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "The Controller shall obtain Data Subject's consent to Process their Data in any appropriate form or means, including written or verbal consent or electronic means, subject to the following conditions:\na) Consent shall be given freely and not obtained through misleading methods, and obtaining consent shall comply with the provisions of Article (7) of the Law.\nb) Processing purposes shall be clear, specific, and shall be explained and clarified to the Data Subject before or at the time of requesting consent.\nc) Consent shall be given by a person who has full legal capacity.\nd) Consent shall be documented through means allowing future verification, such as keeping registers recording Data Subjects' consent for Processing operations, specifying time and the mean of Consent.\ne) A separate consent shall be obtained for each Processing purpose."
+      },
+      {
+       "paragraph": 2,
+       "text": "Data Subject's consent shall be explicit in the following cases:\na) When the Processing involves Sensitive Data.\nb) When the Processing involves Credit Data.\nc) When decisions are made solely based on automated Processing of Personal Data."
+      }
+     ],
+     "source": "cross_ref"
+    },
+    {
+     "doc": "IR",
+     "article": 12,
+     "display": "Implementing Regulation, Article 12",
+     "title": "Consent withdrawal",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "A Data Subject shall have the right to withdraw their consent for Processing their Personal Data at any time, and they shall inform the Controller of this through any available mean in accordance with Article (4) of this Regulation."
+      },
+      {
+       "paragraph": 2,
+       "text": "Before requesting consent from the Data Subject, the Controller shall establish procedures that allow for the withdrawal of such consent and take the necessary measures to ensure their implementation, ensuring that consent withdrawal is as or easier than obtaining."
+      },
+      {
+       "paragraph": 3,
+       "text": "In the event of consent withdrawal, the Controller shall cease Processing without undue delay from consent withdrawal request. Consent withdrawal of shall not affect the lawfulness of Processing based on consent before its withdrawal."
+      },
+      {
+       "paragraph": 4,
+       "text": "When the Data Subject withdraws their consent for Processing their data, the Controller shall take appropriate measures to notify those to whom the Personal Data has been disclosed and request its Destruction through any available means."
+      },
+      {
+       "paragraph": 5,
+       "text": "Consent withdrawal shall not affect the Processing of Personal Data that is based on another legal bases."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m58fd6c3da98f",
+   "finding_ref": "legal basis answered: consent",
+   "rank": 2,
+   "citation": {
+    "doc": "IR",
+    "article": 11,
+    "paragraph": 1
+   },
+   "display": "Implementing Regulation, Article 11(1)",
+   "title": "Consent",
+   "text": "The Controller shall obtain Data Subject's consent to Process their Data in any appropriate form or means, including written or verbal consent or electronic means, subject to the following conditions:\na) Consent shall be given freely and not obtained through misleading methods, and obtaining consent shall comply with the provisions of Article (7) of the Law.\nb) Processing purposes shall be clear, specific, and shall be explained and clarified to the Data Subject before or at the time of requesting consent.\nc) Consent shall be given by a person who has full legal capacity.\nd) Consent shall be documented through means allowing future verification, such as keeping registers recording Data Subjects' consent for Processing operations, specifying time and the mean of Consent.\ne) A separate consent shall be obtained for each Processing purpose.",
+   "lead_in": "",
+   "relevance_score": null,
+   "found_by": [
+    "curated"
+   ],
+   "related": [
+    {
+     "doc": "LAW",
+     "article": 5,
+     "display": "PDPL Law, Article 5",
+     "title": "",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "Except for the cases stated in this Law, neither Personal Data may be processed nor the purpose of Personal Data Processing may be changed without the consent of the Data Subject. The Regulations Shall set out the conditions of the consent, the cases in which the consent must be explicit, and the terms and conditions related to obtaining the consent of the legal guardian if the Data Subject fully or partially lacks legal capacity."
+      },
+      {
+       "paragraph": 2,
+       "text": "In all cases, Data Subject may withdraw the consent mentioned in Paragraph (1) of this Article at any time; the Regulations determines the necessary controls for such case."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  }
+ ],
+ "legal_unmatched": [],
+ "legal_definitions": [
+  {
+   "term": "Collection",
+   "doc": "LAW",
+   "definition": "The collection of Personal Data by Controller in accordance with the provisions of this Law, either from the Data Subject directly, a representative of the Data Subject, any legal guardian over the Data Subject or any other party."
+  },
+  {
+   "term": "Competent Authority",
+   "doc": "LAW",
+   "definition": "The authority to be determined by a resolution of the Council of Ministers."
+  },
+  {
+   "term": "Controller",
+   "doc": "LAW",
+   "definition": "Any Public Entity, natural person or private legal person that specifies the purpose and manner of Processing Personal Data, whether the data is processed by that Controller or by the Processor."
+  },
+  {
+   "term": "Data Subject",
+   "doc": "LAW",
+   "definition": "The individual to whom the Personal Data relate."
+  },
+  {
+   "term": "Destruction",
+   "doc": "LAW",
+   "definition": "Any action taken on Personal Data that makes it unreadable and irretrievable, or impossible to identify the related Data Subject."
+  },
+  {
+   "term": "Disclosure",
+   "doc": "LAW",
+   "definition": "Enabling any person - other than the Controller or the Processor, as the case may be - to access, collect or use personal data by any means and for any purpose."
+  },
+  {
+   "term": "Explicit Consent",
+   "doc": "IR",
+   "definition": "Direct and explicit consent given by the Data Subject in any form that clearly indicates the Data Subject's acceptance of the Processing of their Personal Data in a manner that cannot be interpreted otherwise, and whose obtention can be proven."
+  },
+  {
+   "term": "Law",
+   "doc": "LAW",
+   "definition": "The Personal Data Protection Law."
+  },
+  {
+   "term": "Personal Data",
+   "doc": "LAW",
+   "definition": "Any data, regardless of its source or form, that may lead to identifying an individual specifically, or that may directly or indirectly make it possible to identify an individual, including name, personal identification number, addresses, contact numbers, license numbers, records, personal assets, bank and credit card numbers, photos and videos of an individual, and any other data of personal nature."
+  },
+  {
+   "term": "Personal Data Breach",
+   "doc": "IR",
+   "definition": "Any incident that leads to the Disclosure, Destruction, or unauthorized access to Personal Data, whether intentional or accidental, and by any means, whether automated or manual."
+  },
+  {
+   "term": "Processing",
+   "doc": "LAW",
+   "definition": "Any operation carried out on Personal Data by any means, whether manual or automated, including collecting, recording, saving, indexing, organizing, formatting, storing, modifying, updating, consolidating, retrieving, using, disclosing, transmitting, publishing, sharing, linking, blocking, erasing and destroying data."
+  },
+  {
+   "term": "Processor",
+   "doc": "LAW",
+   "definition": "Any Public Entity, natural person or private legal person that processes Personal Data for the benefit and on behalf of the Controller."
+  },
+  {
+   "term": "Public Entity",
+   "doc": "LAW",
+   "definition": "Any ministry, department, public institution or public authority, any independent public entity in the Kingdom, or any affiliated entity therewith."
+  },
+  {
+   "term": "Publishing",
+   "doc": "LAW",
+   "definition": "Transmitting or making available any Personal Data using any written, audio or visual means."
+  },
+  {
+   "term": "Regulation",
+   "doc": "IR",
+   "definition": "The Implementing Regulation of the Law."
+  },
+  {
+   "term": "Regulations",
+   "doc": "LAW",
+   "definition": "The Implementing Regulations of the Law."
+  },
+  {
+   "term": "Transfer",
+   "doc": "LAW",
+   "definition": "The transfer of Personal Data from one place to another for Processing."
+  }
+ ],
+ "legal_retrieval": {
+  "embedding_model": "openai-3-large",
+  "embedding_model_id": "text-embedding-3-large",
+  "dimension": 3072,
+  "index_chunks_hash": "a5efd9ef1699092e94277d5b76247c05ebfe905f52c17891545a1bb0b1f0c14b",
+  "index_built": "2026-09-20T18:19:11+00:00",
+  "document_text": "header+paragraph",
+  "query_model": "gpt-5.6-luna",
+  "query_provider": "openai",
+  "query_settings": {
+   "temperature": 0,
+   "reasoning_effort": "none",
+   "seed": 0
+  },
+  "query_builders": [
+   "curated",
+   "openai"
+  ],
+  "rrf_k": 60,
+  "vector_top_k": 20,
+  "bm25_top_k": 20,
+  "reranker": null,
+  "min_relevance": 0.0165,
+  "top_paragraphs": 5,
+  "cross_border_scope": {
+   "docs": [
+    "TRANSFER"
+   ],
+   "articles": [
+    [
+     "LAW",
+     29
+    ]
+   ],
+   "rule": "excluded when Agent 1's region facts place every region the point names inside the Kingdom"
+  },
+  "authority_scope": {
+   "rule": "always excluded: the Competent Authority's own powers can never apply to a controller, whatever the founder answers",
+   "chunks": [
+    [
+     "LAW",
+     30,
+     1
+    ],
+    [
+     "LAW",
+     30,
+     4
+    ],
+    [
+     "LAW",
+     30,
+     5
+    ],
+    [
+     "LAW",
+     33,
+     1
+    ],
+    [
+     "LAW",
+     33,
+     2
+    ],
+    [
+     "LAW",
+     33,
+     3
+    ],
+    [
+     "LAW",
+     33,
+     4
+    ],
+    [
+     "LAW",
+     35,
+     2
+    ],
+    [
+     "LAW",
+     35,
+     3
+    ],
+    [
+     "LAW",
+     36,
+     2
+    ],
+    [
+     "LAW",
+     37,
+     1
+    ],
+    [
+     "LAW",
+     37,
+     2
+    ],
+    [
+     "LAW",
+     37,
+     3
+    ],
+    [
+     "LAW",
+     42,
+     null
+    ],
+    [
+     "IR",
+     32,
+     4
+    ],
+    [
+     "IR",
+     33,
+     6
+    ],
+    [
+     "IR",
+     34,
+     null
+    ],
+    [
+     "IR",
+     35,
+     null
+    ],
+    [
+     "IR",
+     36,
+     3
+    ],
+    [
+     "IR",
+     37,
+     2
+    ],
+    [
+     "IR",
+     37,
+     3
+    ],
+    [
+     "IR",
+     37,
+     5
+    ],
+    [
+     "IR",
+     37,
+     6
+    ],
+    [
+     "TRANSFER",
+     3,
+     1
+    ],
+    [
+     "TRANSFER",
+     3,
+     2
+    ],
+    [
+     "TRANSFER",
+     3,
+     3
+    ],
+    [
+     "TRANSFER",
+     4,
+     4
+    ],
+    [
+     "TRANSFER",
+     8,
+     null
+    ]
+   ]
+  },
+  "public_entity_scope": {
+   "rule": "excluded when the founder's legal_basis answer is anything but 'public_entity'; kept in scope when it is that, and when it is unanswered",
+   "legal_basis": "consent",
+   "applied": true,
+   "chunks": [
+    [
+     "LAW",
+     6,
+     3
+    ],
+    [
+     "LAW",
+     10,
+     3
+    ],
+    [
+     "LAW",
+     15,
+     3
+    ],
+    [
+     "LAW",
+     39,
+     null
+    ],
+    [
+     "IR",
+     21,
+     null
+    ]
+   ]
+  },
+  "run_date": "2026-09-21T17:59:20+00:00"
+ },
+ "findings": [
+  {
+   "finding_ref": "email at models/user.py:12",
+   "verdict": "unclear",
+   "severity": "medium",
+   "status": "judged",
+   "searched_again": 0,
+   "summary": "Your code stores email as a required unique account field, and you state that consent is the legal basis with retention until account closure. The evidence does not show whether you destroy the email after it is no longer necessary, on withdrawal of consent or a destruction request, or whether any advertising use has the required controls.",
+   "basis": "model",
+   "rule": null,
+   "articles": [
+    {
+     "match_id": "m21988aa2c003",
+     "citation": {
+      "doc": "IR",
+      "article": 8,
+      "paragraph": 1
+     },
+     "display": "Implementing Regulation, Article 8(1)",
+     "why": "This duty binds you as the controller because your stated consent basis and account-retention purpose require destruction when the email is no longer necessary, when you receive a destruction request, or when consent is withdrawn if it is your sole basis.",
+     "text": "The Controller shall destroy Personal Data in any of the following cases:\na) Upon Data Subject's request.\nb) If the Personal Data are no longer necessary to achieve the purpose for which they were collected.\nc) If the Data Subject withdraws their consent, and consent is the sole legal basis for Processing.\nd) If the Controller becomes aware that the Personal Data have been unlawfully processed."
+    },
+    {
+     "match_id": "m02d0458ceb70",
+     "citation": {
+      "doc": "LAW",
+      "article": 25,
+      "paragraph": null
+     },
+     "display": "PDPL Law, Article 25",
+     "why": "This duty binds you if you use the stored email for advertising or awareness messages, requiring the applicable consent and unsubscribe controls; order updates alone are not advertising.",
+     "text": "With the exception of the awareness-raising materials sent by Public Entities, Controller may not use personal means of communication, including the post and email, of the Data Subject to send advertising or awareness-raising materials, unless:"
+    },
+    {
+     "match_id": "mbbdcdf7bfc11",
+     "citation": {
+      "doc": "IR",
+      "article": 8,
+      "paragraph": 3
+     },
+     "display": "Implementing Regulation, Article 8(3)",
+     "why": "This provision applies to your destruction obligations by preserving any applicable requirements under the Law and other competent-authority rules, including the retention exceptions relevant to your controller role.",
+     "text": "The provisions of this article shall not prejudice the requirements specified in Article 18 of the Law and the legal requirements established by the relevant Competent Authorities."
+    },
+    {
+     "match_id": "m4ed8306c4202",
+     "citation": {
+      "doc": "LAW",
+      "article": 18,
+      "paragraph": 2
+     },
+     "display": "PDPL Law, Article 18(2)",
+     "why": "This duty binds you as controller by limiting retention after the account purpose ends to cases with a legal basis for a specific period or a related judicial case.",
+     "text": "In the following cases, the Controller shall retain the Personal Data after the purpose of the Collection ceases to exist:\na) If there is a legal basis for retaining the Personal Data for a specific period, in which case the Personal Data shall be destroyed upon the lapse of that period or when the purpose of the Collection is satisfied, whichever longer.\nb) If the Personal Data is closely related to a case under consideration before a judicial authority and the retention of the Personal Data is required for that purpose, in which case the Personal Data shall be destroyed once the judicial procedures are concluded."
+    }
+   ],
+   "articles_dropped": [
+    {
+     "match_id": "mddde1c25d7a1",
+     "display": "Implementing Regulation, Article 30",
+     "why": "It concerns scientific, research, or statistical processing without consent, whereas your email is collected for customer accounts and order updates."
+    }
+   ],
+   "evidence": [
+    {
+     "key": "personal_data_fields",
+     "index": 0,
+     "source": "models/user.py",
+     "line": 12
+    },
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "purpose_of_processing"
+    },
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "legal_basis"
+    },
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "retention_period"
+    }
+   ],
+   "unclear_because": [
+    "The scan and founder answers do not establish whether your code implements destruction on a data-subject request, consent withdrawal, or when the email is no longer necessary.",
+    "The evidence does not establish whether the email is used for advertising or awareness messages, or whether the required consent and opt-out controls exist if it is."
+   ],
+   "resolve_by": {
+    "kind": "retention_practice",
+    "fact": "the email addresses you store (email) are actually deleted once the reason for holding them ends",
+    "about": {
+     "key": "personal_data_fields",
+     "index": 0,
+     "source": "models/user.py",
+     "line": 12
+    }
+   }
+  },
+  {
+   "finding_ref": "google-cloud-storage at requirements.txt:5",
+   "verdict": "unclear",
+   "severity": "medium",
+   "status": "judged",
+   "searched_again": 0,
+   "summary": "Your code depends on google-cloud-storage in requirements.txt:5, which indicates cloud-storage processing but does not show which provider you selected, what guarantees it offers, or what your processor agreement contains. The evidence therefore does not establish whether your processor-selection duties are met.",
+   "basis": "model",
+   "rule": null,
+   "articles": [
+    {
+     "match_id": "m2aa18fc36461",
+     "citation": {
+      "doc": "LAW",
+      "article": 8,
+      "paragraph": null
+     },
+     "display": "PDPL Law, Article 8",
+     "why": "This binds you as the controller when using a cloud-storage provider as a processor: you must select a processor offering the necessary PDPL guarantees and monitor its compliance.",
+     "text": "Subject to the provisions of this Law and the Regulations regarding the Disclosure of Personal Data, the Controller shall only select Processors providing the necessary guarantees to implement the provisions of this Law and the Regulations. The Controller shall also monitor the compliance of said Processors with the provisions of this Law and the Regulations. This shall not prejudice the Controller's responsibilities towards the Data Subject or the Competent Authority as the case may be. The Regulations shall set out the provisions necessary in this regard, including provisions related to any subsequent contracts conducted by the Processor."
+    },
+    {
+     "match_id": "m78ede0f6ed0b",
+     "citation": {
+      "doc": "IR",
+      "article": 17,
+      "paragraph": 1
+     },
+     "display": "Implementing Regulation, Article 17(1)",
+     "why": "This binds you when selecting a cloud-storage provider as a processor: you must ensure sufficient guarantees and include the specified processing terms in the agreement.",
+     "text": "The Controller shall ensure that any Processor selected provides sufficient guarantees to protect Personal Data, and that the agreement with the Processor includes the following:\na) Purpose of the Processing.\nb) Categories of Personal Data being processed.\nc) Duration of the Processing.\nd) Processor's commitment to notify, without undue delay, the Controller in case of a Personal Data Breach occurs, in accordance with the provisions of the Lawthis Regulation.\ne) Clarification of whether the Processor is subject to Regulations in other countries and the impact on their compliance with the Law and its Regulations.\nf) Not requiring the Data Subject's prior consent for mandatory Disclosure of Personal Data under the applicable laws in the Kingdom, provided that the Processor notifies the Controller of such Disclosure.\ng) Identifying any subcontractors contracted by the Processor, or any other party to whom Personal Data will be disclosed."
+    }
+   ],
+   "articles_dropped": [
+    {
+     "match_id": "m19450f770a86",
+     "display": "Implementing Regulation, Article 8(2)",
+     "why": "This concerns the controller's destruction steps after a data-subject destruction request, not the selection or use of cloud storage shown by this finding."
+    },
+    {
+     "match_id": "mb8ab593d7566",
+     "display": "Implementing Regulation, Article 20(6)",
+     "why": "This requires recording personal-data disclosure operations, but the finding only establishes use of a cloud-storage package and does not establish a disclosure operation."
+    },
+    {
+     "match_id": "m69e53992c9c6",
+     "display": "PDPL Law, Article 12",
+     "why": "This concerns making a privacy policy available before collecting personal data, not the controller's selection and contracting of a cloud-storage processor."
+    }
+   ],
+   "evidence": [
+    {
+     "key": "third_party_sdks",
+     "index": 0,
+     "source": "requirements.txt",
+     "line": 5
+    }
+   ],
+   "unclear_because": [
+    "The scan identifies the google-cloud-storage package but cannot show the actual cloud provider, processor terms, or whether the provider gives the required guarantees.",
+    "The scan does not establish whether a processor agreement contains the required purpose, data categories, duration, breach-notification, regulatory-status, and subcontractor terms."
+   ],
+   "resolve_by": {
+    "kind": "vendor_agreement",
+    "fact": "you have a written agreement with Google Cloud covering the personal data you send it",
+    "about": {
+     "key": "third_party_sdks",
+     "index": 0,
+     "source": "requirements.txt",
+     "line": 5
+    }
+   }
+  },
+  {
+   "finding_ref": "POST /api/signup at app/routes.py:23",
+   "verdict": "unclear",
+   "severity": "medium",
+   "status": "judged",
+   "searched_again": 0,
+   "summary": "Your code stores email through POST /api/signup in app/routes.py:23 and reads a consent field, while your answer says the endpoint is open by design. The scan does not establish whether consent is freely given, properly documented, withdrawable, or accompanied by the required collection notice, and the absence of a recognised auth decorator does not by itself show that the route is unauthenticated.",
+   "basis": "model",
+   "rule": null,
+   "articles": [
+    {
+     "match_id": "me1e1e604f90f",
+     "citation": {
+      "doc": "IR",
+      "article": 11,
+      "paragraph": 1
+     },
+     "display": "Implementing Regulation, Article 11(1)",
+     "why": "This duty binds you as the controller collecting email through signup: consent must be freely given, tied to clear purposes, documented for later verification, and separately obtained for each purpose.",
+     "text": "The Controller shall obtain Data Subject's consent to Process their Data in any appropriate form or means, including written or verbal consent or electronic means, subject to the following conditions:\na) Consent shall be given freely and not obtained through misleading methods, and obtaining consent shall comply with the provisions of Article (7) of the Law.\nb) Processing purposes shall be clear, specific, and shall be explained and clarified to the Data Subject before or at the time of requesting consent.\nc) Consent shall be given by a person who has full legal capacity.\nd) Consent shall be documented through means allowing future verification, such as keeping registers recording Data Subjects' consent for Processing operations, specifying time and the mean of Consent.\ne) A separate consent shall be obtained for each Processing purpose."
+    },
+    {
+     "match_id": "mef1891b7f6f6",
+     "citation": {
+      "doc": "IR",
+      "article": 12,
+      "paragraph": 1
+     },
+     "display": "Implementing Regulation, Article 12(1)",
+     "why": "This duty binds you as the controller processing signup data on consent: you must allow data subjects to withdraw consent through an available means.",
+     "text": "A Data Subject shall have the right to withdraw their consent for Processing their Personal Data at any time, and they shall inform the Controller of this through any available mean in accordance with Article (4) of this Regulation."
+    },
+    {
+     "match_id": "m8948abf2d774",
+     "citation": {
+      "doc": "LAW",
+      "article": 13,
+      "paragraph": null
+     },
+     "display": "PDPL Law, Article 13",
+     "why": "This duty binds you because the signup route collects personal data directly from the data subject and requires notice about the controller, purpose, legal basis, retention, rights, consent withdrawal, and whether collection is mandatory.",
+     "text": "When collecting Personal Data directly from the Data Subject, the Controller shall take appropriate measures to inform the Data Subject of the following upon Collection:"
+    }
+   ],
+   "articles_dropped": [
+    {
+     "match_id": "md78a51cef878",
+     "display": "PDPL Law, Article 25",
+     "why": "This article concerns advertising or awareness messages sent by email or other personal communication channels, not the collection of email and consent at signup."
+    },
+    {
+     "match_id": "m876226282cca",
+     "display": "PDPL Law, Article 24(1)",
+     "why": "This provision concerns explicit-consent verification for credit-data processing and does not apply to the ordinary email collection shown here."
+    }
+   ],
+   "evidence": [
+    {
+     "key": "collection_endpoints",
+     "index": 0,
+     "source": "app/routes.py",
+     "line": 23
+    },
+    {
+     "key": "personal_data_fields",
+     "index": 0,
+     "source": "models/user.py",
+     "line": 12
+    },
+    {
+     "key": "answers",
+     "index": 0,
+     "part_id": "item_1"
+    }
+   ],
+   "unclear_because": [
+    "The scan found a consent request key but does not show whether consent is recorded in a form that permits future verification, as required by the consent duty.",
+    "The scan does not show whether the consent request explains clear, specific purposes or obtains separate consent for each purpose.",
+    "The scan does not show whether users can withdraw consent through an available mechanism.",
+    "The scan does not show whether the signup flow provides the required direct-collection notice, including controller identity, purpose, legal basis, retention, rights, and whether collection is mandatory or optional.",
+    "auth_required was recognised as false because no auth decorator was found under the route decorator; checks in hooks, inside the handler, custom decorators, or a gateway were not ruled out."
+   ],
+   "resolve_by": {
+    "kind": "notice_at_collection",
+    "fact": "people are told at POST /api/signup what their data is used for, who is collecting it and what their rights are",
+    "about": {
+     "key": "collection_endpoints",
+     "index": 0,
+     "source": "app/routes.py",
+     "line": 23
+    }
+   }
+  },
+  {
+   "finding_ref": "POST /api/account/email at app/routes.py:50",
+   "verdict": "unclear",
+   "severity": "medium",
+   "status": "judged",
+   "searched_again": 0,
+   "summary": "Your code collects and stores the user's email at app/routes.py:50 and models/user.py:12, and the route has a recognised authentication decorator. The scan does not establish whether the required privacy notice and collection-time information are actually shown to the user, so this point cannot be confirmed as met or breached.",
+   "basis": "model",
+   "rule": null,
+   "articles": [
+    {
+     "match_id": "m4ffeb2ebb658",
+     "citation": {
+      "doc": "LAW",
+      "article": 12,
+      "paragraph": null
+     },
+     "display": "PDPL Law, Article 12",
+     "why": "This binds you as the controller collecting the user's email and requires a privacy policy to be available before collection, covering the collection purpose, data, methods, storage, destruction, and rights.",
+     "text": "The Controller shall use a privacy policy and make it available to Data Subjects for their information prior to collecting their Personal Data. The policy shall specify the purpose of Collection, Personal Data to be collected, the means used for Collection, Processing, storage and Destruction, and information about the Data Subject rights and how to exercise such rights."
+    },
+    {
+     "match_id": "m43e87a8d232e",
+     "citation": {
+      "doc": "IR",
+      "article": 4,
+      "paragraph": 1
+     },
+     "display": "Implementing Regulation, Article 4(1)",
+     "why": "This binds you as the controller collecting the email directly from the data subject and requires information before or when collection occurs, including your identity, legal basis, purpose, retention period, rights, consent withdrawal, and whether collection is mandatory.",
+     "text": "If the Personal Data is collected directly from the Data Subject, the Controller shall, before or when collecting the Data, take the necessary measures to inform the Data Subject of the following:\na) Controller's identity, its contact details, and any other details related to the channels established by the Controller for the purpose of communicating in relation with Personal Data protection.\nb) Contact details of the data protection officer appointed by the Controller, where applicable.\nc) The legal basis and a specific, clear, and explicit purpose for collecting and Processing Personal Data.\nd) The period for which the Personal Data will be stored, or if that is not possible, the criteria used to determine that period.\ne) Explanation about Data Subject's rights, as stipulated in Article (4) of the Law and the mechanisms for exercising those rights.\nf) Explanation on how to withdraw consent given to process of any Personal Data.\ng) Explaining whether collecting or Processing Personal Data is mandatory or optional."
+    },
+    {
+     "match_id": "m9cef12a0d820",
+     "citation": {
+      "doc": "LAW",
+      "article": 13,
+      "paragraph": 3
+     },
+     "display": "PDPL Law, Article 13(3)",
+     "why": "This is part of the direct-collection information duty binding you as the controller and requires informing the data subject of the collector's identity and representative address where necessary.",
+     "text": "Unless the Collection is for security purposes, the identity of the person collecting the Personal Data and the address of its representative, if necessary."
+    }
+   ],
+   "articles_dropped": [
+    {
+     "match_id": "m9798dc0cfe8c",
+     "display": "Implementing Regulation, Article 8(1)",
+     "why": "This concerns destruction of personal data in specified circumstances, not the collection-time duty identified for this endpoint."
+    },
+    {
+     "match_id": "m634b79f0186e",
+     "display": "PDPL Law, Article 18(2)",
+     "why": "This concerns retaining personal data after the collection purpose ends, not the collection-time duty identified for this endpoint."
+    }
+   ],
+   "evidence": [
+    {
+     "key": "collection_endpoints",
+     "index": 1,
+     "source": "app/routes.py",
+     "line": 50
+    },
+    {
+     "key": "personal_data_fields",
+     "index": 0,
+     "source": "models/user.py",
+     "line": 12
+    }
+   ],
+   "unclear_because": [
+    "The scan found consent signals but does not establish that a privacy policy or the required collection-time information is presented before or when the email is collected."
+   ],
+   "resolve_by": {
+    "kind": "notice_at_collection",
+    "fact": "people are told at POST /api/account/email what their data is used for, who is collecting it and what their rights are",
+    "about": {
+     "key": "collection_endpoints",
+     "index": 1,
+     "source": "app/routes.py",
+     "line": 50
+    }
+   }
+  },
+  {
+   "finding_ref": "CLOUD_SQL_INSTANCE=clean-shop-prod:me-central2:clean-shop-db at .env.example:6",
+   "verdict": "unclear",
+   "severity": "medium",
+   "status": "judged",
+   "searched_again": 0,
+   "summary": "Your data is configured to be stored in Dammam, inside Saudi Arabia. What remains unclear is whether this storage arrangement satisfies the specific PDPL duties relevant to your processing, because this scan shows only the region and not the provider relationship, contractual terms, or other compliance controls.",
+   "basis": "model",
+   "rule": null,
+   "articles": [
+    {
+     "match_id": "m0e49d6749011",
+     "citation": {
+      "doc": "LAW",
+      "article": 2,
+      "paragraph": 1
+     },
+     "display": "PDPL Law, Article 2(1)",
+     "why": "This establishes that the PDPL applies to commercial processing of personal data in Saudi Arabia, which covers your online shop's processing in Dammam.",
+     "text": "The Law applies to any Processing of Personal Data related to individuals that takes place in the Kingdom by any means, including the Processing of Personal Data related to individuals residing in the Kingdom by any means from any party outside the Kingdom. This includes the data of the deceased if it would lead to them or a member of their family being identified specifically."
+    }
+   ],
+   "articles_dropped": [
+    {
+     "match_id": "ma2b52e8d3059",
+     "display": "Implementing Regulation, Article 17(2)",
+     "why": "This concerns instructions and breach notification duties in a controller–processor relationship, while the finding only shows a Cloud SQL location and no processor agreement or violation."
+    },
+    {
+     "match_id": "mac168de12110",
+     "display": "Implementing Regulation, Article 17(1)",
+     "why": "This imposes contractual processor-selection requirements, but the evidence only identifies a storage region and does not establish that Cloud SQL is being used as a processor or show the processor agreement."
+    },
+    {
+     "match_id": "md4661d4d31fd",
+     "display": "Implementing Regulation, Article 24(4)",
+     "why": "This concerns additional personal-data-breach reporting obligations, not whether stored data is located in Saudi Arabia."
+    },
+    {
+     "match_id": "mf8886da70405",
+     "display": "Implementing Regulation, Article 33(5)",
+     "why": "This concerns the contents of records of processing activities, while the finding addresses storage location and provides no evidence about those records."
+    }
+   ],
+   "evidence": [
+    {
+     "key": "storage_hints",
+     "index": 0,
+     "source": ".env.example",
+     "line": 6
+    }
+   ],
+   "unclear_because": [
+    "The evidence is only a storage hint from .env.example:6 and does not show what personal data is stored there or how the storage service is legally structured.",
+    "The scan does not show any Cloud SQL processor agreement, instructions, guarantees, subcontractors, or related controls needed to assess processor obligations."
+   ],
+   "resolve_by": {
+    "kind": "security_controls",
+    "fact": "the measures protecting Google Cloud me-central2 are written down and actually in place",
+    "about": {
+     "key": "storage_hints",
+     "index": 0,
+     "source": ".env.example",
+     "line": 6
+    }
+   }
+  },
+  {
+   "finding_ref": "GCP_REGION=me-central2 at .env.example:7",
+   "verdict": "unclear",
+   "severity": "medium",
+   "status": "judged",
+   "searched_again": 1,
+   "summary": "Your code places the data in Dammam, inside Saudi Arabia. This point is still unclear because the configuration shows a storage region but does not establish what personal data is stored there, whether any data is transferred outside the Kingdom, or whether the applicable storage and transfer duties are otherwise met.",
+   "basis": "model",
+   "rule": null,
+   "articles": [
+    {
+     "match_id": "m1e4d795b0d3e",
+     "citation": {
+      "doc": "LAW",
+      "article": 13,
+      "paragraph": 4
+     },
+     "display": "PDPL Law, Article 13(4)",
+     "why": "Article 13(4) requires you to tell data subjects whether their personal data will be transferred, disclosed, or processed outside Saudi Arabia, which is relevant to this storage-location finding even though the configuration places storage in Dammam.",
+     "text": "The entities to which the Personal Data will be disclosed, the capacity of such entities, and whether the Personal Data will be transferred, disclosed or processed outside the Kingdom."
+    },
+    {
+     "match_id": "mbbca1410d51d",
+     "citation": {
+      "doc": "LAW",
+      "article": 31,
+      "paragraph": null
+     },
+     "display": "PDPL Law, Article 31",
+     "why": "Article 31 requires you to maintain processing-activity records stating whether personal data will be transferred outside Saudi Arabia, so it binds you to document that aspect of this storage arrangement.",
+     "text": "Without prejudice to Article (18) herein, the Controller shall maintain records, for such a period as required under the Regulations, of the Personal Data Processing activities, based on the nature of the activity carried out by the Controller. Such records are to be available whenever requested by the Competent Authority. The records shall contain the following information at a minimum:\n1-Contact details of the Controller.\n2-The purpose of the Personal Data Processing.\n3-Description of the categories of Personal Data Subjects.\n4-Any other entity to which Personal Data has been, or will be, disclosed.\n5-Whether the Personal Data has been or will be transferred outside the Kingdom or disclosed to an entity outside the Kingdom.\n6-The expected period for which Personal Data shall be retained."
+    }
+   ],
+   "articles_dropped": [
+    {
+     "match_id": "m8c36bcfcd1fe",
+     "display": "Implementing Regulation, Article 17(1)",
+     "why": "This concerns selecting and contracting with processors, but the storage-region hint alone does not establish a processor-selection duty or show that such a duty is unmet."
+    },
+    {
+     "match_id": "mcc6bc2031062",
+     "display": "PDPL Law, Article 2(1)",
+     "why": "This only defines the Law's territorial scope and does not impose a storage-location or transfer duty relevant to this finding."
+    },
+    {
+     "match_id": "m73ff3c8d6100",
+     "display": "Implementing Regulation, Article 33(5)",
+     "why": "This concerns the contents of records of processing activities, while the finding only identifies a configured storage region and provides no evidence about those records."
+    },
+    {
+     "match_id": "m3ecd424f8240",
+     "display": "Implementing Regulation, Article 17(2)",
+     "why": "This requires instructions to a processor and processor notification of violations, but the storage hint does not establish that a processor relationship or breach of those duties exists."
+    },
+    {
+     "match_id": "m7a6a943a5119",
+     "display": "Implementing Regulation, Article 8(1)",
+     "why": "This concerns destruction of personal data in specified circumstances, not where data is stored."
+    }
+   ],
+   "evidence": [
+    {
+     "key": "storage_hints",
+     "index": 1,
+     "source": ".env.example",
+     "line": 7
+    }
+   ],
+   "unclear_because": [
+    "The scan found only a storage hint in .env.example:7 and cannot establish the actual data stored, the storage provider's processing arrangements, or the complete data flow.",
+    "The evidence does not show whether any personal data is transferred outside Saudi Arabia or what legal basis and safeguards would apply to such a transfer."
+   ],
+   "resolve_by": {
+    "kind": "notice_at_collection",
+    "fact": "people are told at Google Cloud me-central2 what their data is used for, who is collecting it and what their rights are",
+    "about": {
+     "key": "storage_hints",
+     "index": 1,
+     "source": ".env.example",
+     "line": 7
+    }
+   }
+  },
+  {
+   "finding_ref": "GCS_BUCKET=clean-shop-consent-receipts at .env.example:8",
+   "verdict": "unclear",
+   "severity": "low",
+   "status": "judged",
+   "searched_again": 0,
+   "summary": "Your code identifies a Google Cloud Storage bucket for consent receipts in `.env.example:8`, but it does not show the bucket’s region or whether the required processing and disclosure records exist. The storage hint alone therefore does not establish a PDPL breach or compliance.",
+   "basis": "model",
+   "rule": null,
+   "articles": [
+    {
+     "match_id": "m9ed24fb7b21e",
+     "citation": {
+      "doc": "IR",
+      "article": 33,
+      "paragraph": 5
+     },
+     "display": "Implementing Regulation, Article 33(5)",
+     "why": "This duty binds a controller that processes personal data and requires records to include relevant retention, recipient, transfer, and security information; the bucket hint suggests storage of consent receipts, but the evidence does not show whether the required record exists or is complete.",
+     "text": "The record of Personal Data Processing activities shall include, at a minimum, the following:\na) Controller's name and relevant contact details.\nb) Information about the Data Protection Officer, where required in accordance with Article (32) of this Regulation.\nc) Purposes of the Personal Data processing.\nd) Description of Personal Data categories being processed and Data Subjects categories.\ne) Retention periods for each Personal Data category, where possible.\nf) Categories of recipients to whom the Personal Data is disclosed.\ng) Description of operations of Personal Data Transfer outside the Kingdom, including the legal basis for the Transfer and recipient parties.\nh) Description of the procedures and organizational, administrative, and technical measures in place that ensure the security of Personal Data, where possible."
+    },
+    {
+     "match_id": "md6487292fd3b",
+     "citation": {
+      "doc": "IR",
+      "article": 20,
+      "paragraph": 6
+     },
+     "display": "Implementing Regulation, Article 20(6)",
+     "why": "This duty binds a controller that discloses personal data and requires disclosure operations to be documented in processing records; storing consent receipts in a cloud bucket may involve a recipient or transfer, but the evidence does not establish whether disclosure occurred or was recorded.",
+     "text": "The Controller shall include Disclosure operations in the records of Personal Data Processing activities, document the dates, methods, and purposes of Disclosure."
+    }
+   ],
+   "articles_dropped": [
+    {
+     "match_id": "m3a8ac78a805a",
+     "display": "Implementing Regulation, Article 12(4)",
+     "why": "This concerns measures required after a data subject withdraws consent and does not address the storage configuration or regional location shown here."
+    },
+    {
+     "match_id": "m78f17f8b4d54",
+     "display": "Implementing Regulation, Article 8(1)",
+     "why": "This concerns when a controller must destroy personal data, whereas the finding only identifies a storage bucket and does not establish a destruction request or trigger."
+    },
+    {
+     "match_id": "m188ccdad1cab",
+     "display": "Implementing Regulation, Article 8(2)",
+     "why": "This concerns the steps for destroying personal data, including copies and backups, and is not a duty established by the bucket configuration alone."
+    }
+   ],
+   "evidence": [
+    {
+     "key": "storage_hints",
+     "index": 2,
+     "source": ".env.example",
+     "line": 8
+    }
+   ],
+   "unclear_because": [
+    "The scan found only a bucket name and explicitly could not determine its region, so the location and any transfer outside the Kingdom are unknown.",
+    "The evidence does not show whether the bucket provider or another party receives or accesses the stored personal data, so the relevant disclosure facts are unknown.",
+    "The evidence does not show whether the controller maintains the required processing-activity records or whether those records contain the required storage, recipient, transfer, retention, and security details."
+   ],
+   "resolve_by": {
+    "kind": "record_of_processing",
+    "fact": "your record of processing activities lists GCS_BUCKET, what is in it and how long it is kept",
+    "about": {
+     "key": "storage_hints",
+     "index": 2,
+     "source": ".env.example",
+     "line": 8
+    }
+   }
+  },
+  {
+   "finding_ref": "legal basis answered: consent",
+   "verdict": "unclear",
+   "severity": "medium",
+   "status": "judged",
+   "searched_again": 0,
+   "summary": "You identified consent as your legal basis, but the evidence does not show that your code obtains consent meeting the required conditions. The scan found no unread files, but a founder answer alone does not establish how consent is collected, documented, or tied to each processing purpose.",
+   "basis": "model",
+   "rule": null,
+   "articles": [
+    {
+     "match_id": "m37c605211115",
+     "citation": {
+      "doc": "LAW",
+      "article": 5,
+      "paragraph": 1
+     },
+     "display": "PDPL Law, Article 5(1)",
+     "why": "This duty binds you as the controller because your stated legal basis is consent, and it requires consent before processing personal data or changing its purpose, subject to the Law's exceptions.",
+     "text": "Except for the cases stated in this Law, neither Personal Data may be processed nor the purpose of Personal Data Processing may be changed without the consent of the Data Subject. The Regulations Shall set out the conditions of the consent, the cases in which the consent must be explicit, and the terms and conditions related to obtaining the consent of the legal guardian if the Data Subject fully or partially lacks legal capacity."
+    },
+    {
+     "match_id": "m58fd6c3da98f",
+     "citation": {
+      "doc": "IR",
+      "article": 11,
+      "paragraph": 1
+     },
+     "display": "Implementing Regulation, Article 11(1)",
+     "why": "This duty binds you as the controller because you selected consent as the legal basis, requiring freely given, purpose-specific, appropriately obtained, and verifiable consent for the processing.",
+     "text": "The Controller shall obtain Data Subject's consent to Process their Data in any appropriate form or means, including written or verbal consent or electronic means, subject to the following conditions:\na) Consent shall be given freely and not obtained through misleading methods, and obtaining consent shall comply with the provisions of Article (7) of the Law.\nb) Processing purposes shall be clear, specific, and shall be explained and clarified to the Data Subject before or at the time of requesting consent.\nc) Consent shall be given by a person who has full legal capacity.\nd) Consent shall be documented through means allowing future verification, such as keeping registers recording Data Subjects' consent for Processing operations, specifying time and the mean of Consent.\ne) A separate consent shall be obtained for each Processing purpose."
+    }
+   ],
+   "articles_dropped": [],
+   "evidence": [
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "legal_basis"
+    }
+   ],
+   "unclear_because": [
+    "The evidence records your stated legal basis but does not show whether consent is actually obtained before processing.",
+    "The evidence does not establish whether consent is freely given, purpose-specific, documented for future verification, or separately obtained for each processing purpose."
+   ],
+   "resolve_by": {
+    "kind": "legal_basis_evidence",
+    "fact": "the legal basis you gave covers every use of the data you named",
+    "about": {
+     "key": "answers",
+     "index": 1,
+     "part_id": "legal_basis"
+    }
+   }
+  },
+  {
+   "finding_ref": "cross-border transfer",
+   "verdict": "satisfied",
+   "severity": "none",
+   "status": "judged",
+   "searched_again": 0,
+   "basis": "rule",
+   "rule": "regions_in_kingdom",
+   "summary": "Every region named in your configuration is inside Saudi Arabia (Dammam), so the personal data this code stores does not leave the Kingdom and Article 29 is met. Agent 1 resolved each region from the line itself, in Python.",
+   "articles": [
+    {
+     "match_id": null,
+     "citation": {
+      "doc": "LAW",
+      "article": 29,
+      "paragraph": null
+     },
+     "display": "PDPL Law, Article 29",
+     "why": "Article 29 governs transferring personal data outside the Kingdom. Nothing here is transferred outside it, so its conditions do not arise.",
+     "text": "1- Subject to the provisions of Paragraph (2) of this Article, a Controller may Transfer Personal Data outside the Kingdom or disclose it to a party outside the Kingdom, in order to achieve any of the following purposes:\nA. If this is relating to performing an obligation under an agreement, to which the Kingdom is a party.\nB. If it is to serve the interests of the Kingdom.\nC. If this is to the performance of an obligation to which the Data Subject is a party\nD. If this is to fulfill other purposes as set out in the Regulations.\n2- The conditions that must be met when there is a Transfer or Disclosure of Personal Data, according to what is stated in Paragraph (1) of this Article, are as follows:\nA. The Transfer or Disclosure shall not cause any prejudice to national security or the vital interests of the Kingdom.\nB. There is an adequate level of protection for Personal Data outside the Kingdom. Such level of protection shall be at least equivalent to the level of protection guaranteed by the Law and Regulations, according to the results of an assessment conducted by the Competent Authority in coordination with whomever it deems appropriate from the other relevant authorities.\nC. The Transfer or Disclosure shall be limited to the minimum amount of Personal Data needed.\n3- Paragraph (2) of this Article shall not apply to cases of extreme necessity to preserve the life or vital interests of the Data Subject or to prevent, examine or treat disease.\n4- The Regulations shall set out the provisions, criteria and procedures related to the implementing this Article, including applicable exceptions for Controllers regarding conditions referred to in Subparagraphs (b) and (c) of Paragraph (2) of this Article, as well as controls and procedures for such exemptions."
+    }
+   ],
+   "articles_dropped": [],
+   "evidence": [
+    {
+     "key": "storage_hints",
+     "index": 0,
+     "source": ".env.example",
+     "line": 6
+    },
+    {
+     "key": "storage_hints",
+     "index": 1,
+     "source": ".env.example",
+     "line": 7
+    }
+   ],
+   "unclear_because": [],
+   "resolve_by": null
+  }
+ ],
+ "judge_status": {
+  "points": {
+   "email at models/user.py:12": "judged",
+   "google-cloud-storage at requirements.txt:5": "judged",
+   "POST /api/signup at app/routes.py:23": "judged",
+   "POST /api/account/email at app/routes.py:50": "judged",
+   "CLOUD_SQL_INSTANCE=clean-shop-prod:me-central2:clean-shop-db at .env.example:6": "judged",
+   "GCP_REGION=me-central2 at .env.example:7": "judged",
+   "GCS_BUCKET=clean-shop-consent-receipts at .env.example:8": "judged",
+   "legal basis answered: consent": "judged"
+  },
+  "model": "gpt-5.6-luna",
+  "articles_kept": 20,
+  "articles_dropped": 20,
+  "index_chunks_hash": "a5efd9ef1699092e94277d5b76247c05ebfe905f52c17891545a1bb0b1f0c14b",
+  "searches": {
+   "points_retried": 1,
+   "attempts": 1,
+   "points_rescued": 1
+  }
+ },
+ "judge_searches": [
+  {
+   "finding_ref": "GCP_REGION=me-central2 at .env.example:7",
+   "attempt": 1,
+   "query": "Controller obligations governing the storage and Processing of Personal Data, including whether Personal Data may be stored or Processed outside the Kingdom and the requirements for any Transfer outside the Kingdom, such as an adequate level of protection, a lawful basis, and Consent where required.",
+   "needs": "An article about the Controller’s duty to ensure that Personal Data storage and Processing location comply with requirements for Transfer outside the Kingdom.",
+   "because": [
+    "This concerns selecting and contracting with processors, but the storage-region hint alone does not establish a processor-selection duty or show that such a duty is unmet.",
+    "This only defines the Law's territorial scope and does not impose a storage-location or transfer duty relevant to this finding.",
+    "This concerns the contents of records of processing activities, while the finding only identifies a configured storage region and provides no evidence about those records.",
+    "This requires instructions to a processor and processor notification of violations, but the storage hint does not establish that a processor relationship or breach of those duties exists.",
+    "This concerns destruction of personal data in specified circumstances, not where data is stored."
+   ],
+   "query_model": "gpt-5.6-luna",
+   "scopes_applied": [
+    "authority",
+    "application",
+    "public_entity",
+    "cross_border"
+   ],
+   "index_chunks_hash": "a5efd9ef1699092e94277d5b76247c05ebfe905f52c17891545a1bb0b1f0c14b",
+   "matches": [
+    {
+     "id": "m1e4d795b0d3e",
+     "finding_ref": "GCP_REGION=me-central2 at .env.example:7",
+     "rank": 1,
+     "citation": {
+      "doc": "LAW",
+      "article": 13,
+      "paragraph": 4
+     },
+     "display": "PDPL Law, Article 13(4)",
+     "title": "",
+     "text": "The entities to which the Personal Data will be disclosed, the capacity of such entities, and whether the Personal Data will be transferred, disclosed or processed outside the Kingdom.",
+     "lead_in": "When collecting Personal Data directly from the Data Subject, the Controller shall take appropriate measures to inform the Data Subject of the following upon Collection:",
+     "relevance_score": 0.0323,
+     "found_by": [
+      "Controller obligations governing the storage and Processing of Personal Data, including whether Personal Data may be stored or Processed outside the Kingdom and the requirements for any Transfer outside the Kingdom, such as an adequate level of protection, a lawful basis, and Consent where required."
+     ],
+     "related": [
+      {
+       "doc": "IR",
+       "article": 4,
+       "display": "Implementing Regulation, Article 4",
+       "title": "Right to be informed",
+       "paragraphs": [
+        {
+         "paragraph": 1,
+         "text": "If the Personal Data is collected directly from the Data Subject, the Controller shall, before or when collecting the Data, take the necessary measures to inform the Data Subject of the following:\na) Controller's identity, its contact details, and any other details related to the channels established by the Controller for the purpose of communicating in relation with Personal Data protection.\nb) Contact details of the data protection officer appointed by the Controller, where applicable.\nc) The legal basis and a specific, clear, and explicit purpose for collecting and Processing Personal Data.\nd) The period for which the Personal Data will be stored, or if that is not possible, the criteria used to determine that period.\ne) Explanation about Data Subject's rights, as stipulated in Article (4) of the Law and the mechanisms for exercising those rights.\nf) Explanation on how to withdraw consent given to process of any Personal Data.\ng) Explaining whether collecting or Processing Personal Data is mandatory or optional."
+        },
+        {
+         "paragraph": 2,
+         "text": "Paragraph (1) of this article shall not apply if the information specified in sub-paragraphs (a) to (g) is already available to the Data Subject, or if providing such information conflicts with any of the existing laws in the Kingdom."
+        },
+        {
+         "paragraph": 3,
+         "text": "If Personal Data is collected from a party other than the Data Subject, the Controller shall, without undue delay and within a period not exceeding (30) days, take necessary steps to provide to the Data Subject information specified in paragraph (1) of this article, in addition to the categories of Personal Data being processed and the source from which the Controller obtained it."
+        },
+        {
+         "paragraph": 4,
+         "text": "Paragraph (3) of this article shall not apply in any of the following conditions if:\na) The information is already available to the Data Subject.\nb) the provision of such information proves impossible or would involve a disproportionate effort.\nc) The Controller collects data to fulfil a legal requirement.\nd) The Controller is a Public Entity and the Collection of Personal Data is for security purposes, or to fulfil judicial requirements, or to achieve a Public Interest.\ne) The Personal Data is subject to an obligation to a professional secrecy regulated by a law."
+        },
+        {
+         "paragraph": 5,
+         "text": "A Controller whose activities require continuous or large scale Processing of Personal Data on individuals lacking full or partial legal capacity or whose parents are unknown, continuous monitoring of Data Subjects, adoption of new technologies, or making automated decisions based on Personal Data, shall take the necessary measures to inform the Data Subject of what is stipulated in paragraph (1) of this Article, in addition to the following:\na) Means and methods of collecting and Processing Sensitive Data, where applicable.\nb) Means and procedures taken to protect Personal Data.\nc) Indicate whether decisions will be made based solely on automated Processing of Personal Data."
+        },
+        {
+         "paragraph": 6,
+         "text": "When the Controller engages in an additional Processing of Personal Data for a purpose other than the one for which it was initially collected for, it shall provide the Data Subject with the necessary information in accordance with the provisions of this article, before conducting such additional Processing."
+        },
+        {
+         "paragraph": 7,
+         "text": "The Controller shall provide the required information in an appropriate language as stipulated in this Article when aware that the Data Subject lacks full or partial legal capacity."
+        }
+       ],
+       "source": "cross_ref"
+      }
+     ]
+    },
+    {
+     "id": "mbbca1410d51d",
+     "finding_ref": "GCP_REGION=me-central2 at .env.example:7",
+     "rank": 3,
+     "citation": {
+      "doc": "LAW",
+      "article": 31,
+      "paragraph": null
+     },
+     "display": "PDPL Law, Article 31",
+     "title": "",
+     "text": "Without prejudice to Article (18) herein, the Controller shall maintain records, for such a period as required under the Regulations, of the Personal Data Processing activities, based on the nature of the activity carried out by the Controller. Such records are to be available whenever requested by the Competent Authority. The records shall contain the following information at a minimum:\n1-Contact details of the Controller.\n2-The purpose of the Personal Data Processing.\n3-Description of the categories of Personal Data Subjects.\n4-Any other entity to which Personal Data has been, or will be, disclosed.\n5-Whether the Personal Data has been or will be transferred outside the Kingdom or disclosed to an entity outside the Kingdom.\n6-The expected period for which Personal Data shall be retained.",
+     "lead_in": "",
+     "relevance_score": 0.031,
+     "found_by": [
+      "Controller obligations governing the storage and Processing of Personal Data, including whether Personal Data may be stored or Processed outside the Kingdom and the requirements for any Transfer outside the Kingdom, such as an adequate level of protection, a lawful basis, and Consent where required."
+     ],
+     "related": [
+      {
+       "doc": "IR",
+       "article": 33,
+       "display": "Implementing Regulation, Article 33",
+       "title": "Records of Personal Data Processing Activities",
+       "paragraphs": [
+        {
+         "paragraph": 1,
+         "text": "The Controller shall keep a record of Personal Data Processing activities during all the period Personal Data is being processed, and till to five years after the date of end of any Personal Data Processing activity."
+        },
+        {
+         "paragraph": 2,
+         "text": "Records of Personal Data Processing activities shall be written."
+        },
+        {
+         "paragraph": 3,
+         "text": "Controller shall ensure that the records of Personal Data Processing activities are accurate and up to date."
+        },
+        {
+         "paragraph": 4,
+         "text": "Controller shall provide access to the records of Personal Data Processing activities to the Competent Authority upon request."
+        },
+        {
+         "paragraph": 5,
+         "text": "The record of Personal Data Processing activities shall include, at a minimum, the following:\na) Controller's name and relevant contact details.\nb) Information about the Data Protection Officer, where required in accordance with Article (32) of this Regulation.\nc) Purposes of the Personal Data processing.\nd) Description of Personal Data categories being processed and Data Subjects categories.\ne) Retention periods for each Personal Data category, where possible.\nf) Categories of recipients to whom the Personal Data is disclosed.\ng) Description of operations of Personal Data Transfer outside the Kingdom, including the legal basis for the Transfer and recipient parties.\nh) Description of the procedures and organizational, administrative, and technical measures in place that ensure the security of Personal Data, where possible."
+        }
+       ],
+       "source": "cross_ref"
+      }
+     ]
+    },
+    {
+     "id": "m5ea0cf6ac23e",
+     "finding_ref": "GCP_REGION=me-central2 at .env.example:7",
+     "rank": 5,
+     "citation": {
+      "doc": "IR",
+      "article": 24,
+      "paragraph": 4
+     },
+     "display": "Implementing Regulation, Article 24(4)",
+     "title": "Notification of Personal Data Breach",
+     "text": "The provisions of this article do not prejudice the obligations of the Controller or Processor to submit any report or notification about Personal Data Breaches according to what is issued by the National Cybersecurity Authority or any laws and Regulations applicable in the Kingdom.",
+     "lead_in": "",
+     "relevance_score": 0.029,
+     "found_by": [
+      "Controller obligations governing the storage and Processing of Personal Data, including whether Personal Data may be stored or Processed outside the Kingdom and the requirements for any Transfer outside the Kingdom, such as an adequate level of protection, a lawful basis, and Consent where required."
+     ],
+     "related": [
+      {
+       "doc": "LAW",
+       "article": 20,
+       "display": "PDPL Law, Article 20",
+       "title": "",
+       "paragraphs": [
+        {
+         "paragraph": 1,
+         "text": "The Controller shall notify the Competent Authority upon knowing of any breach, damage, or illegal access to personal data, in accordance with the Regulations."
+        },
+        {
+         "paragraph": 2,
+         "text": "The Controller shall notify the Data Subject of any breach, damage or illegal access to their Personal Data that would cause damage to their data or cause prejudice to their rights and interests, in accordance with the Regulations."
+        }
+       ],
+       "source": "cross_ref"
+      }
+     ]
+    }
+   ],
+   "repeated": [
+    "m73ff3c8d6100",
+    "m8c36bcfcd1fe"
+   ],
+   "kept": [
+    "m1e4d795b0d3e",
+    "mbbca1410d51d"
+   ],
+   "dropped": [
+    {
+     "match_id": "m5ea0cf6ac23e",
+     "display": "Implementing Regulation, Article 24(4)",
+     "why": "This provision concerns reporting personal-data breaches and does not impose a duty about the configured storage region or cross-border storage."
+    }
+   ],
+   "refused": "",
+   "verdict_offered": "unclear"
+  }
+ ],
+ "action_plan": [
+  {
+   "rank": 1,
+   "kind": "confirm",
+   "title": "Check your legal basis covers every use",
+   "severity": "medium",
+   "effort": "small",
+   "what_to_change": "Write down which basis covers each use of the data. If one use has no basis, either stop that use or find a basis for it.\nConfirm the legal basis you gave covers every use of the data you named.",
+   "where": [],
+   "finding_refs": [
+    "legal basis answered: consent"
+   ],
+   "articles": [
+    "PDPL Law, Article 5(1)",
+    "Implementing Regulation, Article 11(1)"
+   ]
+  },
+  {
+   "rank": 2,
+   "kind": "confirm",
+   "title": "Delete personal data once the reason for holding it ends",
+   "severity": "medium",
+   "effort": "medium",
+   "what_to_change": "Set a retention period, and make the deletion actually happen -- a scheduled job, or a documented step someone owns.\nConfirm the email addresses you store (email) are actually deleted once the reason for holding them ends.",
+   "where": [
+    {
+     "source": "models/user.py",
+     "line": 12
+    }
+   ],
+   "finding_refs": [
+    "email at models/user.py:12"
+   ],
+   "articles": [
+    "Implementing Regulation, Article 8(1)",
+    "PDPL Law, Article 25",
+    "Implementing Regulation, Article 8(3)",
+    "PDPL Law, Article 18(2)"
+   ]
+  },
+  {
+   "rank": 3,
+   "kind": "confirm",
+   "title": "Tell people what you collect and why, where you collect it",
+   "severity": "medium",
+   "effort": "medium",
+   "what_to_change": "Your data is held in Dammam, inside Saudi Arabia, which is confirmed from your own configuration. What is still open here:\nPut a privacy notice where people hand you their data, saying what it is for, who is collecting it, how long you keep it and what rights they have.\nConfirm people are told at POST /api/signup what their data is used for, who is collecting it and what their rights are.\nConfirm people are told at POST /api/account/email what their data is used for, who is collecting it and what their rights are.\nConfirm people are told at Google Cloud me-central2 what their data is used for, who is collecting it and what their rights are.",
+   "where": [
+    {
+     "source": "app/routes.py",
+     "line": 23
+    },
+    {
+     "source": "app/routes.py",
+     "line": 50
+    },
+    {
+     "source": ".env.example",
+     "line": 7
+    }
+   ],
+   "finding_refs": [
+    "POST /api/signup at app/routes.py:23",
+    "POST /api/account/email at app/routes.py:50",
+    "GCP_REGION=me-central2 at .env.example:7"
+   ],
+   "articles": [
+    "Implementing Regulation, Article 11(1)",
+    "Implementing Regulation, Article 12(1)",
+    "PDPL Law, Article 13",
+    "PDPL Law, Article 12",
+    "Implementing Regulation, Article 4(1)",
+    "PDPL Law, Article 13(3)",
+    "PDPL Law, Article 13(4)",
+    "PDPL Law, Article 31"
+   ]
+  },
+  {
+   "rank": 4,
+   "kind": "confirm",
+   "title": "Write down the measures that protect your data",
+   "severity": "medium",
+   "effort": "medium",
+   "what_to_change": "Your data is held in Dammam, inside Saudi Arabia, which is confirmed from your own configuration. What is still open here:\nWrite down the controls protecting this data -- access, encryption, backups -- and check they are actually in place.\nConfirm the measures protecting Google Cloud me-central2 are written down and actually in place.",
+   "where": [
+    {
+     "source": ".env.example",
+     "line": 6
+    }
+   ],
+   "finding_refs": [
+    "CLOUD_SQL_INSTANCE=clean-shop-prod:me-central2:clean-shop-db at .env.example:6"
+   ],
+   "articles": [
+    "PDPL Law, Article 2(1)"
+   ]
+  },
+  {
+   "rank": 5,
+   "kind": "confirm",
+   "title": "Put written agreements in place with the services that hold your data",
+   "severity": "medium",
+   "effort": "large",
+   "what_to_change": "Sign a written agreement with each service that processes personal data for you, covering what they may do with it and what happens when you stop using them.\nConfirm you have a written agreement with Google Cloud covering the personal data you send it.",
+   "where": [
+    {
+     "source": "requirements.txt",
+     "line": 5
+    }
+   ],
+   "finding_refs": [
+    "google-cloud-storage at requirements.txt:5"
+   ],
+   "articles": [
+    "PDPL Law, Article 8",
+    "Implementing Regulation, Article 17(1)"
+   ]
+  },
+  {
+   "rank": 6,
+   "kind": "confirm",
+   "title": "Keep a record of your processing activities",
+   "severity": "low",
+   "effort": "small",
+   "what_to_change": "Keep a record of what personal data you process, why, where it is kept and how long for. It is a document, not a change to the code.\nConfirm your record of processing activities lists GCS_BUCKET, what is in it and how long it is kept.",
+   "where": [
+    {
+     "source": ".env.example",
+     "line": 8
+    }
+   ],
+   "finding_refs": [
+    "GCS_BUCKET=clean-shop-consent-receipts at .env.example:8"
+   ],
+   "articles": [
+    "Implementing Regulation, Article 33(5)",
+    "Implementing Regulation, Article 20(6)"
+   ]
+  }
+ ],
+ "verdict": "No major issues found",
+ "verdict_reason": "Nothing we can call a violation, and nothing serious left open. 8 things to confirm; one duty we could see evidence for.",
+ "disclaimer": "This is advisory output, not legal advice. It is produced by reading your code and the answers you gave, and it cannot see everything: a duty shown here as satisfied means we found evidence that it is met, never that you comply. Nothing here is a finding by a regulator. Have a qualified adviser review anything that matters before you launch."
+}

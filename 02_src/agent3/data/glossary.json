@@ -1,0 +1,676 @@
+{
+  "law": {
+    "term": "Law",
+    "aliases": [],
+    "definitions": [
+      {
+        "doc": "LAW",
+        "article": 1,
+        "paragraph": 1,
+        "text": "The Personal Data Protection Law."
+      },
+      {
+        "doc": "IR",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued by Royal Decree No. (M/19) dated 9/2/1443H and amended by Royal Decree No. (M/148) dated 5/9/1444 AH.",
+        "refers_to": "LAW"
+      },
+      {
+        "doc": "TRANSFER",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued pursuant to Royal Decree No. (M/19) dated 9/2/1443 AH and its amendments.",
+        "refers_to": "LAW"
+      }
+    ]
+  },
+  "regulations": {
+    "term": "Regulations",
+    "aliases": [],
+    "definitions": [
+      {
+        "doc": "LAW",
+        "article": 1,
+        "paragraph": 2,
+        "text": "The Implementing Regulations of the Law."
+      },
+      {
+        "doc": "IR",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued by Royal Decree No. (M/19) dated 9/2/1443H and amended by Royal Decree No. (M/148) dated 5/9/1444 AH.",
+        "refers_to": "LAW"
+      },
+      {
+        "doc": "TRANSFER",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued pursuant to Royal Decree No. (M/19) dated 9/2/1443 AH and its amendments.",
+        "refers_to": "LAW"
+      }
+    ]
+  },
+  "competent authority": {
+    "term": "Competent Authority",
+    "aliases": [],
+    "definitions": [
+      {
+        "doc": "LAW",
+        "article": 1,
+        "paragraph": 3,
+        "text": "The authority to be determined by a resolution of the Council of Ministers."
+      },
+      {
+        "doc": "IR",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued by Royal Decree No. (M/19) dated 9/2/1443H and amended by Royal Decree No. (M/148) dated 5/9/1444 AH.",
+        "refers_to": "LAW"
+      },
+      {
+        "doc": "TRANSFER",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued pursuant to Royal Decree No. (M/19) dated 9/2/1443 AH and its amendments.",
+        "refers_to": "LAW"
+      }
+    ]
+  },
+  "personal data": {
+    "term": "Personal Data",
+    "aliases": [],
+    "definitions": [
+      {
+        "doc": "LAW",
+        "article": 1,
+        "paragraph": 4,
+        "text": "Any data, regardless of its source or form, that may lead to identifying an individual specifically, or that may directly or indirectly make it possible to identify an individual, including name, personal identification number, addresses, contact numbers, license numbers, records, personal assets, bank and credit card numbers, photos and videos of an individual, and any other data of personal nature."
+      },
+      {
+        "doc": "IR",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued by Royal Decree No. (M/19) dated 9/2/1443H and amended by Royal Decree No. (M/148) dated 5/9/1444 AH.",
+        "refers_to": "LAW"
+      },
+      {
+        "doc": "TRANSFER",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued pursuant to Royal Decree No. (M/19) dated 9/2/1443 AH and its amendments.",
+        "refers_to": "LAW"
+      }
+    ]
+  },
+  "processing": {
+    "term": "Processing",
+    "aliases": [],
+    "definitions": [
+      {
+        "doc": "LAW",
+        "article": 1,
+        "paragraph": 5,
+        "text": "Any operation carried out on Personal Data by any means, whether manual or automated, including collecting, recording, saving, indexing, organizing, formatting, storing, modifying, updating, consolidating, retrieving, using, disclosing, transmitting, publishing, sharing, linking, blocking, erasing and destroying data."
+      },
+      {
+        "doc": "IR",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued by Royal Decree No. (M/19) dated 9/2/1443H and amended by Royal Decree No. (M/148) dated 5/9/1444 AH.",
+        "refers_to": "LAW"
+      },
+      {
+        "doc": "TRANSFER",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued pursuant to Royal Decree No. (M/19) dated 9/2/1443 AH and its amendments.",
+        "refers_to": "LAW"
+      }
+    ]
+  },
+  "collection": {
+    "term": "Collection",
+    "aliases": [],
+    "definitions": [
+      {
+        "doc": "LAW",
+        "article": 1,
+        "paragraph": 6,
+        "text": "The collection of Personal Data by Controller in accordance with the provisions of this Law, either from the Data Subject directly, a representative of the Data Subject, any legal guardian over the Data Subject or any other party."
+      },
+      {
+        "doc": "IR",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued by Royal Decree No. (M/19) dated 9/2/1443H and amended by Royal Decree No. (M/148) dated 5/9/1444 AH.",
+        "refers_to": "LAW"
+      },
+      {
+        "doc": "TRANSFER",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued pursuant to Royal Decree No. (M/19) dated 9/2/1443 AH and its amendments.",
+        "refers_to": "LAW"
+      }
+    ]
+  },
+  "destruction": {
+    "term": "Destruction",
+    "aliases": [],
+    "definitions": [
+      {
+        "doc": "LAW",
+        "article": 1,
+        "paragraph": 7,
+        "text": "Any action taken on Personal Data that makes it unreadable and irretrievable, or impossible to identify the related Data Subject."
+      },
+      {
+        "doc": "IR",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued by Royal Decree No. (M/19) dated 9/2/1443H and amended by Royal Decree No. (M/148) dated 5/9/1444 AH.",
+        "refers_to": "LAW"
+      },
+      {
+        "doc": "TRANSFER",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued pursuant to Royal Decree No. (M/19) dated 9/2/1443 AH and its amendments.",
+        "refers_to": "LAW"
+      }
+    ]
+  },
+  "disclosure": {
+    "term": "Disclosure",
+    "aliases": [],
+    "definitions": [
+      {
+        "doc": "LAW",
+        "article": 1,
+        "paragraph": 8,
+        "text": "Enabling any person - other than the Controller or the Processor, as the case may be - to access, collect or use personal data by any means and for any purpose."
+      },
+      {
+        "doc": "IR",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued by Royal Decree No. (M/19) dated 9/2/1443H and amended by Royal Decree No. (M/148) dated 5/9/1444 AH.",
+        "refers_to": "LAW"
+      },
+      {
+        "doc": "TRANSFER",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued pursuant to Royal Decree No. (M/19) dated 9/2/1443 AH and its amendments.",
+        "refers_to": "LAW"
+      }
+    ]
+  },
+  "transfer": {
+    "term": "Transfer",
+    "aliases": [
+      "transfers"
+    ],
+    "definitions": [
+      {
+        "doc": "LAW",
+        "article": 1,
+        "paragraph": 9,
+        "text": "The transfer of Personal Data from one place to another for Processing."
+      },
+      {
+        "doc": "IR",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued by Royal Decree No. (M/19) dated 9/2/1443H and amended by Royal Decree No. (M/148) dated 5/9/1444 AH.",
+        "refers_to": "LAW"
+      },
+      {
+        "doc": "TRANSFER",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued pursuant to Royal Decree No. (M/19) dated 9/2/1443 AH and its amendments.",
+        "refers_to": "LAW"
+      }
+    ]
+  },
+  "publishing": {
+    "term": "Publishing",
+    "aliases": [],
+    "definitions": [
+      {
+        "doc": "LAW",
+        "article": 1,
+        "paragraph": 10,
+        "text": "Transmitting or making available any Personal Data using any written, audio or visual means."
+      },
+      {
+        "doc": "IR",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued by Royal Decree No. (M/19) dated 9/2/1443H and amended by Royal Decree No. (M/148) dated 5/9/1444 AH.",
+        "refers_to": "LAW"
+      },
+      {
+        "doc": "TRANSFER",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued pursuant to Royal Decree No. (M/19) dated 9/2/1443 AH and its amendments.",
+        "refers_to": "LAW"
+      }
+    ]
+  },
+  "sensitive data": {
+    "term": "Sensitive Data",
+    "aliases": [],
+    "definitions": [
+      {
+        "doc": "LAW",
+        "article": 1,
+        "paragraph": 11,
+        "text": "Personal Data revealing racial or ethnic origin, or religious, intellectual or political belief, data relating to security criminal convictions and offenses, biometric or Genetic Data for the purpose of identifying the person, Health Data, and data that indicates that one or both of the individual's parents are unknown."
+      },
+      {
+        "doc": "IR",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued by Royal Decree No. (M/19) dated 9/2/1443H and amended by Royal Decree No. (M/148) dated 5/9/1444 AH.",
+        "refers_to": "LAW"
+      },
+      {
+        "doc": "TRANSFER",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued pursuant to Royal Decree No. (M/19) dated 9/2/1443 AH and its amendments.",
+        "refers_to": "LAW"
+      }
+    ]
+  },
+  "genetic data": {
+    "term": "Genetic Data",
+    "aliases": [],
+    "definitions": [
+      {
+        "doc": "LAW",
+        "article": 1,
+        "paragraph": 12,
+        "text": "Any Personal Data related to the hereditary or acquired characteristics of a natural person that uniquely identifies the physiological or health characteristics of that person, and derived from biological sample analysis of that person, such as DNA or any other testing that leads to generating Genetic Data."
+      },
+      {
+        "doc": "IR",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued by Royal Decree No. (M/19) dated 9/2/1443H and amended by Royal Decree No. (M/148) dated 5/9/1444 AH.",
+        "refers_to": "LAW"
+      },
+      {
+        "doc": "TRANSFER",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued pursuant to Royal Decree No. (M/19) dated 9/2/1443 AH and its amendments.",
+        "refers_to": "LAW"
+      }
+    ]
+  },
+  "health data": {
+    "term": "Health Data",
+    "aliases": [],
+    "definitions": [
+      {
+        "doc": "LAW",
+        "article": 1,
+        "paragraph": 13,
+        "text": "Any Personal Data related to an individual's health condition, whether their physical, mental or psychological conditions, or related to Health Services received by that individual."
+      },
+      {
+        "doc": "IR",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued by Royal Decree No. (M/19) dated 9/2/1443H and amended by Royal Decree No. (M/148) dated 5/9/1444 AH.",
+        "refers_to": "LAW"
+      },
+      {
+        "doc": "TRANSFER",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued pursuant to Royal Decree No. (M/19) dated 9/2/1443 AH and its amendments.",
+        "refers_to": "LAW"
+      }
+    ]
+  },
+  "health services": {
+    "term": "Health Services",
+    "aliases": [],
+    "definitions": [
+      {
+        "doc": "LAW",
+        "article": 1,
+        "paragraph": 14,
+        "text": "Services related to the health of an individual, including preventive, curative, rehabilitative and hospitalizing services, as well as the provision of medications."
+      },
+      {
+        "doc": "IR",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued by Royal Decree No. (M/19) dated 9/2/1443H and amended by Royal Decree No. (M/148) dated 5/9/1444 AH.",
+        "refers_to": "LAW"
+      },
+      {
+        "doc": "TRANSFER",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued pursuant to Royal Decree No. (M/19) dated 9/2/1443 AH and its amendments.",
+        "refers_to": "LAW"
+      }
+    ]
+  },
+  "credit data": {
+    "term": "Credit Data",
+    "aliases": [],
+    "definitions": [
+      {
+        "doc": "LAW",
+        "article": 1,
+        "paragraph": 15,
+        "text": "Any Personal Data related to an individual's request for, or obtaining of, financing from a financing entity, whether for a personal or family purpose, including any data relating to that individual's ability to obtain and repay debts, and the credit history of that person."
+      },
+      {
+        "doc": "IR",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued by Royal Decree No. (M/19) dated 9/2/1443H and amended by Royal Decree No. (M/148) dated 5/9/1444 AH.",
+        "refers_to": "LAW"
+      },
+      {
+        "doc": "TRANSFER",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued pursuant to Royal Decree No. (M/19) dated 9/2/1443 AH and its amendments.",
+        "refers_to": "LAW"
+      }
+    ]
+  },
+  "data subject": {
+    "term": "Data Subject",
+    "aliases": [
+      "data subjects"
+    ],
+    "definitions": [
+      {
+        "doc": "LAW",
+        "article": 1,
+        "paragraph": 16,
+        "text": "The individual to whom the Personal Data relate."
+      },
+      {
+        "doc": "IR",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued by Royal Decree No. (M/19) dated 9/2/1443H and amended by Royal Decree No. (M/148) dated 5/9/1444 AH.",
+        "refers_to": "LAW"
+      },
+      {
+        "doc": "TRANSFER",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued pursuant to Royal Decree No. (M/19) dated 9/2/1443 AH and its amendments.",
+        "refers_to": "LAW"
+      }
+    ]
+  },
+  "public entity": {
+    "term": "Public Entity",
+    "aliases": [
+      "public entities"
+    ],
+    "definitions": [
+      {
+        "doc": "LAW",
+        "article": 1,
+        "paragraph": 17,
+        "text": "Any ministry, department, public institution or public authority, any independent public entity in the Kingdom, or any affiliated entity therewith."
+      },
+      {
+        "doc": "IR",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued by Royal Decree No. (M/19) dated 9/2/1443H and amended by Royal Decree No. (M/148) dated 5/9/1444 AH.",
+        "refers_to": "LAW"
+      },
+      {
+        "doc": "TRANSFER",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued pursuant to Royal Decree No. (M/19) dated 9/2/1443 AH and its amendments.",
+        "refers_to": "LAW"
+      }
+    ]
+  },
+  "controller": {
+    "term": "Controller",
+    "aliases": [
+      "controllers"
+    ],
+    "definitions": [
+      {
+        "doc": "LAW",
+        "article": 1,
+        "paragraph": 18,
+        "text": "Any Public Entity, natural person or private legal person that specifies the purpose and manner of Processing Personal Data, whether the data is processed by that Controller or by the Processor."
+      },
+      {
+        "doc": "IR",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued by Royal Decree No. (M/19) dated 9/2/1443H and amended by Royal Decree No. (M/148) dated 5/9/1444 AH.",
+        "refers_to": "LAW"
+      },
+      {
+        "doc": "TRANSFER",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued pursuant to Royal Decree No. (M/19) dated 9/2/1443 AH and its amendments.",
+        "refers_to": "LAW"
+      }
+    ]
+  },
+  "processor": {
+    "term": "Processor",
+    "aliases": [
+      "processors"
+    ],
+    "definitions": [
+      {
+        "doc": "LAW",
+        "article": 1,
+        "paragraph": 19,
+        "text": "Any Public Entity, natural person or private legal person that processes Personal Data for the benefit and on behalf of the Controller."
+      },
+      {
+        "doc": "IR",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued by Royal Decree No. (M/19) dated 9/2/1443H and amended by Royal Decree No. (M/148) dated 5/9/1444 AH.",
+        "refers_to": "LAW"
+      },
+      {
+        "doc": "TRANSFER",
+        "article": 1,
+        "paragraph": null,
+        "text": "The terms and phrases used in this Regulation shall have the meanings assigned to them in Article (1) of the Personal Data Protection Law issued pursuant to Royal Decree No. (M/19) dated 9/2/1443 AH and its amendments.",
+        "refers_to": "LAW"
+      }
+    ]
+  },
+  "regulation": {
+    "term": "Regulation",
+    "aliases": [],
+    "definitions": [
+      {
+        "doc": "IR",
+        "article": 1,
+        "paragraph": 1,
+        "text": "The Implementing Regulation of the Law."
+      },
+      {
+        "doc": "TRANSFER",
+        "article": 1,
+        "paragraph": 1,
+        "text": "The implementing Regulation for Personal Data Transfer outside the Kingdom."
+      }
+    ]
+  },
+  "direct marketing": {
+    "term": "Direct Marketing",
+    "aliases": [],
+    "definitions": [
+      {
+        "doc": "IR",
+        "article": 1,
+        "paragraph": 2,
+        "text": "Communicate with the Data Subject by any direct physical or electronic means with the aim of directing marketing material, this includes but is not limited to advertisements or promotions."
+      }
+    ]
+  },
+  "personal data breach": {
+    "term": "Personal Data Breach",
+    "aliases": [
+      "personal data breaches"
+    ],
+    "definitions": [
+      {
+        "doc": "IR",
+        "article": 1,
+        "paragraph": 3,
+        "text": "Any incident that leads to the Disclosure, Destruction, or unauthorized access to Personal Data, whether intentional or accidental, and by any means, whether automated or manual."
+      }
+    ]
+  },
+  "vital interest": {
+    "term": "Vital Interest",
+    "aliases": [],
+    "definitions": [
+      {
+        "doc": "IR",
+        "article": 1,
+        "paragraph": 4,
+        "text": "Any interest necessary to preserve the life of a Data Subject."
+      }
+    ]
+  },
+  "actual interest": {
+    "term": "Actual Interest",
+    "aliases": [
+      "actual interests"
+    ],
+    "definitions": [
+      {
+        "doc": "IR",
+        "article": 1,
+        "paragraph": 5,
+        "text": "refers to any moral or material interest of the Data Subject that is directly linked to the purpose of Processing Personal Data, and the Processing is necessary to achieve that interest."
+      }
+    ]
+  },
+  "legitimate interest": {
+    "term": "Legitimate Interest",
+    "aliases": [
+      "legitimate interests"
+    ],
+    "definitions": [
+      {
+        "doc": "IR",
+        "article": 1,
+        "paragraph": 6,
+        "text": "refers to any necessary interest of the Controller that requires the Processing of Personal Data for a specific purpose, provided it does not adversely affect the rights and interests of the data subject."
+      }
+    ]
+  },
+  "pseudonymisation": {
+    "term": "Pseudonymisation",
+    "aliases": [],
+    "definitions": [
+      {
+        "doc": "IR",
+        "article": 1,
+        "paragraph": 7,
+        "text": "Conversion of the main identifiers that indicate the identity of the Data Subject into codes that make it difficult to directly identify them without using additional data or information. Such additional data or information should be kept separately, and appropriate technical and administrative controls should be implemented to ensure that they are not specifically linked to data subject's identity."
+      }
+    ]
+  },
+  "anonymization": {
+    "term": "Anonymization",
+    "aliases": [
+      "anonymisation"
+    ],
+    "definitions": [
+      {
+        "doc": "IR",
+        "article": 1,
+        "paragraph": 8,
+        "text": "Removal of direct and indirect identifiers that indicate the identity of the Data Subject in a way that permanently makes it impossible to identify the Data Subject."
+      }
+    ]
+  },
+  "explicit consent": {
+    "term": "Explicit Consent",
+    "aliases": [],
+    "definitions": [
+      {
+        "doc": "IR",
+        "article": 1,
+        "paragraph": 9,
+        "text": "Direct and explicit consent given by the Data Subject in any form that clearly indicates the Data Subject's acceptance of the Processing of their Personal Data in a manner that cannot be interpreted otherwise, and whose obtention can be proven."
+      }
+    ]
+  },
+  "appropriate safeguards": {
+    "term": "Appropriate Safeguards",
+    "aliases": [],
+    "definitions": [
+      {
+        "doc": "TRANSFER",
+        "article": 1,
+        "paragraph": 2,
+        "text": "The requirements imposed by the competent authority on controllers, which include adherence to the Law and Regulations when transferring or disclosing personal data to entities outside the Kingdom. This applies in cases where exemptions are granted from the conditions for providing an appropriate or minimum level of personal data protection, to ensure appropriate level of protection when transferring personal data outside the Kingdom that meets at least the standards prescribed by the Law and Regulations."
+      }
+    ]
+  },
+  "operational processes": {
+    "term": "Operational Processes",
+    "aliases": [],
+    "definitions": [
+      {
+        "doc": "TRANSFER",
+        "article": 1,
+        "paragraph": 3,
+        "text": "A set of procedures related to the operational processes essential for the controller's activities, including human resources operations, billing, accounting, and other workflow-related procedures."
+      }
+    ]
+  },
+  "standard contractual clauses": {
+    "term": "Standard Contractual Clauses",
+    "aliases": [],
+    "definitions": [
+      {
+        "doc": "TRANSFER",
+        "article": 1,
+        "paragraph": 4,
+        "text": "Mandatory provisions governing the transfer of personal data outside the Kingdom that ensure appropriate level of protection for such data not less than the standard prescribed by the Law and Regulations. These provisions are in accordance with a standard form issued by the competent authority."
+      }
+    ]
+  },
+  "binding common rules": {
+    "term": "Binding Common Rules",
+    "aliases": [],
+    "definitions": [
+      {
+        "doc": "TRANSFER",
+        "article": 1,
+        "paragraph": 5,
+        "text": "Rules established by the controller, applicable to each controller and processing party within a group of multinational entities, ensure appropriate protection for personal data transferred outside the Kingdom at a level not less than that prescribed by the Law and Regulations."
+      }
+    ]
+  }
+}

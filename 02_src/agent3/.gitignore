@@ -1,0 +1,18 @@
+# Python cache files, created automatically when code runs
+__pycache__/
+*.py[cod]
+
+# pytest cache
+.pytest_cache/
+
+# API keys: never commit
+.env
+
+# Embedding cache, rebuilt by rag/embeddings.py (reruns reuse it instead of paying again)
+embeddings/
+
+# FAISS indexes, rebuilt from the embedding cache by rag/store.py
+index/
+
+# Agent 3's scoring reports are in evaluation/agent3/reports/, and the rule that keeps all but four of them out of
+# git is the repo-root .gitignore's.

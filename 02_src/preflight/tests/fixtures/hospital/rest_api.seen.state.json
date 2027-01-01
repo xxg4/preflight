@@ -1,0 +1,370 @@
+{
+ "repo": {
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\preflight_clone_k4aznm17\\REST-API",
+  "commit_sha": "f72d70cb21eccbc505f78989289a24d682722f59",
+  "languages": [
+   "Python"
+  ],
+  "files_scanned": 5
+ },
+ "scan_status": {
+  "tools": {
+   "collect_files": "partial",
+   "personal_data_fields": "ok",
+   "third_party_sdks": "ok",
+   "collection_endpoints": "partial",
+   "consent_signals": "ok",
+   "storage_hints": "ok",
+   "interpret": "ok"
+  },
+  "skipped": [
+   {
+    "tool": "collect_files",
+    "source": "instance/database.db",
+    "reason": "unreadable: skipped, binary content that may hold data the scanner can't read"
+   },
+   {
+    "tool": "collection_endpoints",
+    "source": "app.py",
+    "reason": "unreadable: routes registered by add_resource() on lines 418, 419, 420, 421, 422, 423, 424, 425, 426, 427 aren't read"
+   }
+  ]
+ },
+ "label_basis": {
+  "third_party_sdks.data_leaves_country": "model_judgment"
+ },
+ "personal_data_fields": [
+  {
+   "field": "name",
+   "source": "database_schema.py",
+   "line": 17,
+   "snippet": "name = db.Column(db.String(100), nullable=False)",
+   "category": "identifier",
+   "confidence": "low"
+  },
+  {
+   "field": "age",
+   "source": "database_schema.py",
+   "line": 18,
+   "snippet": "age = db.Column(db.Integer, nullable=False)",
+   "category": "identifier",
+   "confidence": "low"
+  },
+  {
+   "field": "gender",
+   "source": "database_schema.py",
+   "line": 21,
+   "snippet": "gender = db.Column(db.String(10), nullable=False)",
+   "category": "other",
+   "confidence": "low"
+  },
+  {
+   "field": "disease",
+   "source": "database_schema.py",
+   "line": 22,
+   "snippet": "disease = db.Column(db.String(50), nullable=False)",
+   "category": "health",
+   "confidence": "high"
+  }
+ ],
+ "third_party_sdks": [],
+ "collection_endpoints": [],
+ "consent_signals": {
+  "found": false,
+  "evidence": [],
+  "searched_for": [
+   "consent",
+   "opt_in",
+   "agree",
+   "tos_accepted",
+   "privacy_policy",
+   "terms",
+   "أوافق",
+   "سياسة الخصوصية",
+   "الشروط والأحكام",
+   "شروط وأحكام",
+   "شروط الاستخدام"
+  ]
+ },
+ "storage_hints": [],
+ "unknowns": [
+  "purpose_of_processing",
+  "legal_basis",
+  "retention_period",
+  "consent_mechanism"
+ ],
+ "questions": [
+  {
+   "id": "consent_mechanism",
+   "text": "We couldn't find consent code in this repo, and your app stores name (database_schema.py:17), age (database_schema.py:18), gender (database_schema.py:21) and disease (database_schema.py:22). Where are people asked for consent, where is that consent checked on the server, and where is the record stored?",
+   "why_asked": {
+    "reason": "The scan couldn't read every file consent code could be in.",
+    "evidence": [
+     {
+      "key": "personal_data_fields",
+      "index": 0,
+      "source": "database_schema.py",
+      "line": 17
+     },
+     {
+      "key": "personal_data_fields",
+      "index": 1,
+      "source": "database_schema.py",
+      "line": 18
+     },
+     {
+      "key": "personal_data_fields",
+      "index": 2,
+      "source": "database_schema.py",
+      "line": 21
+     },
+     {
+      "key": "personal_data_fields",
+      "index": 3,
+      "source": "database_schema.py",
+      "line": 22
+     }
+    ]
+   },
+   "parts": [
+    {
+     "id": "ui_prompt",
+     "about": null,
+     "prompt": "Where are people asked for consent?",
+     "type": "choice",
+     "options": [
+      {
+       "value": "in_code",
+       "label": "In our app or website",
+       "detail": "Which file?"
+      },
+      {
+       "value": "elsewhere",
+       "label": "Somewhere else",
+       "detail": "Where?"
+      },
+      {
+       "value": "not_yet",
+       "label": "People aren't asked yet",
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "id": "server_check",
+     "about": null,
+     "prompt": "Where is that consent checked on the server?",
+     "type": "choice",
+     "options": [
+      {
+       "value": "in_code",
+       "label": "In our server code",
+       "detail": "Which file or function?"
+      },
+      {
+       "value": "elsewhere",
+       "label": "Outside this codebase",
+       "detail": "Where, for example a gateway or a consent platform?"
+      },
+      {
+       "value": "not_yet",
+       "label": "It isn't checked yet",
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "id": "storage",
+     "about": null,
+     "prompt": "Where is the record stored?",
+     "type": "choice",
+     "options": [
+      {
+       "value": "in_code",
+       "label": "In our database or storage",
+       "detail": "Which table, file or bucket?"
+      },
+      {
+       "value": "elsewhere",
+       "label": "Outside this codebase",
+       "detail": "Where, for example a consent platform?"
+      },
+      {
+       "value": "not_yet",
+       "label": "It isn't stored yet",
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "processing_basics",
+   "text": "Your app stores name (database_schema.py:17), age (database_schema.py:18), gender (database_schema.py:21) and disease (database_schema.py:22). Code can't show what this data is used for, the legal basis for processing it, or how long it's kept.",
+   "why_asked": {
+    "reason": "No code can show these, so the scan always leaves them to you.",
+    "evidence": [
+     {
+      "key": "personal_data_fields",
+      "index": 0,
+      "source": "database_schema.py",
+      "line": 17
+     },
+     {
+      "key": "personal_data_fields",
+      "index": 1,
+      "source": "database_schema.py",
+      "line": 18
+     },
+     {
+      "key": "personal_data_fields",
+      "index": 2,
+      "source": "database_schema.py",
+      "line": 21
+     },
+     {
+      "key": "personal_data_fields",
+      "index": 3,
+      "source": "database_schema.py",
+      "line": 22
+     }
+    ]
+   },
+   "parts": [
+    {
+     "id": "purpose_of_processing",
+     "about": null,
+     "prompt": "What is it used for? Name each use.",
+     "type": "text",
+     "options": []
+    },
+    {
+     "id": "legal_basis",
+     "about": null,
+     "prompt": "Which legal basis do you rely on to process it?",
+     "type": "choice",
+     "options": [
+      {
+       "value": "consent",
+       "label": "We asked for and got the user's explicit consent",
+       "detail": ""
+      },
+      {
+       "value": "contract_or_law",
+       "label": "It's necessary to fulfil a contract with the user, or required by another law",
+       "detail": ""
+      },
+      {
+       "value": "users_interest",
+       "label": "It serves the user's own interest and we couldn't reasonably reach them to ask first",
+       "detail": "What evidence do you keep that it served the user's interest and that they couldn't be reached?"
+      },
+      {
+       "value": "legitimate_interest",
+       "label": "It's a legitimate business interest of ours",
+       "detail": ""
+      },
+      {
+       "value": "public_entity",
+       "label": "We're a public entity acting for security or judicial reasons",
+       "detail": ""
+      },
+      {
+       "value": "none_apply",
+       "label": "None of these apply",
+       "detail": ""
+      },
+      {
+       "value": "not_sure",
+       "label": "We're not sure",
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "id": "retention_period",
+     "about": null,
+     "prompt": "How long do you keep it?",
+     "type": "choice",
+     "options": [
+      {
+       "value": "until_account_closed",
+       "label": "Until the person closes their account",
+       "detail": "How soon after that is it deleted?"
+      },
+      {
+       "value": "fixed_period",
+       "label": "For a fixed period",
+       "detail": "How long, counted from when?"
+      },
+      {
+       "value": "another_law",
+       "label": "As long as another law requires",
+       "detail": "Which law?"
+      },
+      {
+       "value": "not_set",
+       "label": "No period is set yet",
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "question_status": {
+  "national_id_verification": "not_triggered",
+  "consent_mechanism": "asked",
+  "endpoint_auth": "not_triggered",
+  "vendor_data_location": "not_triggered",
+  "processing_basics": "asked"
+ },
+ "answers": [
+  {
+   "question_id": "consent_mechanism",
+   "parts": [
+    {
+     "part_id": "ui_prompt",
+     "status": "answered",
+     "choice": "elsewhere",
+     "text": "Patients sign a paper consent form at the reception desk"
+    },
+    {
+     "part_id": "server_check",
+     "status": "answered",
+     "choice": "not_yet",
+     "text": ""
+    },
+    {
+     "part_id": "storage",
+     "status": "answered",
+     "choice": "elsewhere",
+     "text": "The signed forms are kept in the patient's paper file"
+    }
+   ]
+  },
+  {
+   "question_id": "processing_basics",
+   "parts": [
+    {
+     "part_id": "purpose_of_processing",
+     "status": "answered",
+     "choice": "",
+     "text": "Keeping patient records for a clinic: each patient's contact details and their heart disease, lung infection and blood pressure test results, and billing for their treatment."
+    },
+    {
+     "part_id": "legal_basis",
+     "status": "answered",
+     "choice": "legitimate_interest",
+     "text": ""
+    },
+    {
+     "part_id": "retention_period",
+     "status": "answered",
+     "choice": "not_set",
+     "text": ""
+    }
+   ]
+  }
+ ]
+}

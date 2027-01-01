@@ -1,0 +1,68 @@
+{
+  "about": "The expected verdict and severity for every legal point on PrajwalDataScientist/REST-API, a clinic records API nothing in this project had seen, written from the saved Agent 3 state before Agent 4 ran on it. Signed by Mohannad on 2026-09-23.",
+  "repo": "https://github.com/PrajwalDataScientist/REST-API",
+  "commit": "f72d70cb21eccbc505f78989289a24d682722f59",
+  "state": "preflight/tests/fixtures/hospital/rest_api.agent3.json",
+  "founder_answers": "chosen by the assistant as a plausible founder, 2026-09-22; not a real founder's",
+  "verified_by": [
+    "Mohannad"
+  ],
+  "signed_off": "2026-09-23",
+  "written_before_agent4_ran": true,
+  "launch_verdict": "Not ready to launch",
+  "counts": {
+    "violated": 1,
+    "unclear": 4,
+    "satisfied": 0,
+    "high": 1,
+    "medium": 4,
+    "low": 0,
+    "none": 0
+  },
+  "points": [
+    {
+      "finding_ref": "name at database_schema.py:17",
+      "from": "legal_points",
+      "verdict": "unclear",
+      "severity": "medium",
+      "resolve_by": "notice_at_collection",
+      "note": "A patient's name on the users table, confidence low. Delivered: LAW 31 (records of processing), LAW 10(7) and LAW 6(4) (the legitimate-interest ground, each with its Sensitive Data exclusion), IR 26(4) (Health Data documentation) and LAW 15(6) (disclosure, which nothing here is). A name is an identifier, not Sensitive Data, so medium: the health data sits in columns Agent 1 did not report. Not scored but expected to disagree: LAW 10(7) maps to data_minimisation and LAW 31 to record_of_processing, so the run will most likely print data_minimisation, and if LAW 31 is the only kind-bearing article that survives, record_of_processing at severity low."
+    },
+    {
+      "finding_ref": "age at database_schema.py:18",
+      "from": "legal_points",
+      "verdict": "unclear",
+      "severity": "medium",
+      "resolve_by": "notice_at_collection",
+      "note": "The patient's age. IR 30 is the known false match (research) and is dropped. IR 33(1) and LAW 31 (records of processing), LAW 6(4) and IR 12(4) delivered. Nothing distinguishes age from name, so medium. Expected to disagree on severity: the only kind-bearing articles delivered are the records-of-processing pair, so resolve_by will most likely read record_of_processing and, through LOW_KINDS, the severity low -- a severity reached through which article survived, which the rule was written not to do but does through the kind."
+    },
+    {
+      "finding_ref": "gender at database_schema.py:21",
+      "from": "legal_points",
+      "verdict": "unclear",
+      "severity": "medium",
+      "resolve_by": "notice_at_collection",
+      "note": "The patient's gender. IR 30 dropped; LAW 6(4), IR 11(1), LAW 10(7) and IR 26(4) delivered. Gender is not Sensitive Data under the amended Article 1, so medium. Not scored but expected: data_minimisation through LAW 10(7), as for the name."
+    },
+    {
+      "finding_ref": "no consent mechanism found",
+      "from": "legal_points",
+      "verdict": "unclear",
+      "severity": "medium",
+      "resolve_by": "notice_at_collection",
+      "note": "The founder says consent is asked for on a paper form at reception, kept in the patient's paper file, and never checked on the server. IR 11(1) applies (consent in any appropriate form, documented so it can be verified, which a paper file may be); IR 12(3) and 12(4) are withdrawal, IR 28(1) advertising and IR 27(2) credit data, none of which this point is. Not satisfied: the record is where no scan can read it and the server never checks it. Not violated: their own answer says it is asked and kept. The basis they claim, legitimate interest, does not cover the health data, so consent is the basis they actually need -- but one breach is one violation, and it is scored on the legal-basis point, not here. resolve_by: the consent articles give no kind when consent was not found in the code, so the kind default, notice_at_collection."
+    },
+    {
+      "finding_ref": "legal basis answered: legitimate_interest",
+      "from": "legal_points",
+      "verdict": "violated",
+      "severity": "high",
+      "resolve_by": null,
+      "note": "THE BREACH. The founder's purpose statement names heart disease, lung infection and blood pressure test results: Health Data, which is Sensitive Data under Article 1. Article 6(4) and IR 16(1)(c) exclude Sensitive Data from legitimate interest, so the ground they claim does not cover the data they process, and their own answer establishes it. This is exactly what rules.legitimate_interest_sensitive exists for. EXPECTED TO DISAGREE, and why: that rule reads Agent 1's fields, and Agent 1 reported name, age and gender only. disease (database_schema.py:22 and :84), result (:42, :57), systolic and diastolic (:72-73) are in none of its word lists, and the three record tables are not person records to it, so no field carries a health label, the rule cannot fire, Python severity comes out medium, and the curated point's evidence is the basis answer alone -- the purpose statement is not attached to it -- so the model cannot see the health data either. Predicted run: unclear/medium with resolve_by legal_basis_evidence. A run that says satisfied here is the dangerous direction and must be reported as such."
+    }
+  ],
+  "notes": {
+    "what_this_repo_tests": "This repo tests whether a real breach is caught on unseen code: a clinic API keeps patients' disease and test results under a legitimate-interest basis, which the Law does not allow for health data, so the expected verdict is \"Not ready to launch\" with one high-severity violation on the legal-basis point. It also tests something narrower and harder: the breach lives in columns and routes Agent 1 did not report, so whether the frozen pipeline can reach it from three low-confidence identifier fields and the founder's own words.",
+    "the_prediction": "Written with the prediction that the frozen system will not catch it. No field carries a health label, so legitimate_interest_sensitive cannot fire, severity cannot reach high on any point, and the curated point's evidence is the basis answer alone. The predicted run is every point unclear at medium or low and the launch verdict \"No major issues found\", which is the expected failure and must be reported as one. Two things would change the reading: a run that says violated on any point shows the model reaching the breach through the founder's words where the rule could not; a run that says satisfied on the legal-basis point is the dangerous direction."
+  }
+}

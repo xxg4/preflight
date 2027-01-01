@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Create your Clean Shop account</title>
+</head>
+<body>
+  <h1>Create your account</h1>
+  <form method="post" action="/api/signup">
+    <label for="email">Email <span lang="ar" dir="rtl">البريد الإلكتروني</span></label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+
+    <label>
+      <input type="checkbox" name="consent" value="yes" required>
+      I agree to the <a href="/privacy">Privacy Policy</a> and consent to Clean Shop processing my email address to run my account.
+      <span lang="ar" dir="rtl">أوافق على سياسة الخصوصية وعلى معالجة بريدي الإلكتروني لإدارة حسابي.</span>
+    </label>
+
+    <button type="submit">Create account</button>
+  </form>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# Scan output, never source.
+#
+# run_questions.py saves the whole state, the founder's answers included, as
+# <repo>.preflight.json (or whatever --out names). Those answers describe a
+# founder's own compliance posture, so the file is evidence produced by a run,
+# not part of this repo, and it must never be committed by accident.
+*.preflight.json
+# The one exception: Agent 3's test fixtures, the saved states of the three fixture repos with the answers the
+# answer key records, which Agent 3's suite reads. They are test input, not a founder's run, and a fresh clone needs
+# them.
+!agent3/tests/fixtures/states/*.preflight.json
+
+# Python's bytecode caches, rewritten whenever the code runs.
+__pycache__/
+*.py[co]
+
+# Agent 3's scoring runs pile up in evaluation/agent3/reports/, where evaluation/agent3/scripts/score.py writes
+# them. The ones in the repo are the evidence for the figures in preflight/STATUS.md and
+# evaluation/agent3/SUMMARY.md; the rest are a local working record. 20260921T192022Z is broken_shop, the dev repo.
+# 20260922T083038Z is the two test repos, scored against the signed labels with every ablation.
+evaluation/agent3/reports/*
+!evaluation/agent3/reports/20260921T192022Z.json
+!evaluation/agent3/reports/20260921T192022Z.md
+!evaluation/agent3/reports/20260922T083038Z.json
+!evaluation/agent3/reports/20260922T083038Z.md
+
+# The project's venv, which the setup in README.md builds.
+preflight/.venv/

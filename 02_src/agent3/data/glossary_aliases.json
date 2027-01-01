@@ -1,0 +1,29 @@
+{
+  "data subject": [
+    "data subjects"
+  ],
+  "controller": [
+    "controllers"
+  ],
+  "processor": [
+    "processors"
+  ],
+  "public entity": [
+    "public entities"
+  ],
+  "transfer": [
+    "transfers"
+  ],
+  "personal data breach": [
+    "personal data breaches"
+  ],
+  "legitimate interest": [
+    "legitimate interests"
+  ],
+  "actual interest": [
+    "actual interests"
+  ],
+  "anonymization": [
+    "anonymisation"
+  ]
+}

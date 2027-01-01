@@ -1,0 +1,494 @@
+{
+  "about": "Points to label. Written from a state Agents 1 and 2 produced, with nothing Agent 3 returned. Fill in 'right' and 'defensible' per eval/MARKING_GUIDE.md, giving a reason for every entry. Do not add an article because a system returned it: that is the mistake this replaces.",
+  "repo": "broken_shop",
+  "split": "",
+  "state": "",
+  "verified_by": [],
+  "signed_off": "",
+  "points": [
+    {
+      "finding_ref": "email at models/user.py:10",
+      "kind": "personal_data_field",
+      "topic": "identifier",
+      "evidence": [
+        {
+          "pointer": {
+            "key": "personal_data_fields",
+            "index": 0,
+            "source": "models/user.py",
+            "line": 10
+          },
+          "what": "email",
+          "where": "models/user.py:10",
+          "snippet": "email = db.Column(db.String(255), unique=True, nullable=False)",
+          "category": "identifier",
+          "regions": []
+        }
+      ],
+      "founder_answers": [
+        {
+          "question": "Where are people asked for consent?",
+          "answer": "People aren't asked yet",
+          "value": "not_yet"
+        },
+        {
+          "question": "Where is that consent checked on the server?",
+          "answer": "It isn't checked yet",
+          "value": "not_yet"
+        },
+        {
+          "question": "Where is the record stored?",
+          "answer": "It isn't stored yet",
+          "value": "not_yet"
+        },
+        {
+          "question": "What is it used for? Name each use.",
+          "answer": "Creating customer accounts, checking identity before an order ships, and product analytics.",
+          "value": ""
+        },
+        {
+          "question": "Which legal basis do you rely on to process it?",
+          "answer": "It's necessary to fulfil a contract with the user, or required by another law",
+          "value": "contract_or_law"
+        }
+      ],
+      "right": [],
+      "defensible": [],
+      "notes": ""
+    },
+    {
+      "finding_ref": "phone at models/user.py:11",
+      "kind": "personal_data_field",
+      "topic": "identifier",
+      "evidence": [
+        {
+          "pointer": {
+            "key": "personal_data_fields",
+            "index": 1,
+            "source": "models/user.py",
+            "line": 11
+          },
+          "what": "phone",
+          "where": "models/user.py:11",
+          "snippet": "phone = db.Column(db.String(20), nullable=False)",
+          "category": "identifier",
+          "regions": []
+        }
+      ],
+      "founder_answers": [
+        {
+          "question": "Where are people asked for consent?",
+          "answer": "People aren't asked yet",
+          "value": "not_yet"
+        },
+        {
+          "question": "Where is that consent checked on the server?",
+          "answer": "It isn't checked yet",
+          "value": "not_yet"
+        },
+        {
+          "question": "Where is the record stored?",
+          "answer": "It isn't stored yet",
+          "value": "not_yet"
+        },
+        {
+          "question": "What is it used for? Name each use.",
+          "answer": "Creating customer accounts, checking identity before an order ships, and product analytics.",
+          "value": ""
+        },
+        {
+          "question": "Which legal basis do you rely on to process it?",
+          "answer": "It's necessary to fulfil a contract with the user, or required by another law",
+          "value": "contract_or_law"
+        }
+      ],
+      "right": [],
+      "defensible": [],
+      "notes": ""
+    },
+    {
+      "finding_ref": "national_id at models/user.py:12",
+      "kind": "personal_data_field",
+      "topic": "sensitive_identifier",
+      "evidence": [
+        {
+          "pointer": {
+            "key": "personal_data_fields",
+            "index": 2,
+            "source": "models/user.py",
+            "line": 12
+          },
+          "what": "national_id",
+          "where": "models/user.py:12",
+          "snippet": "national_id = db.Column(db.String(10), unique=True, nullable=False)",
+          "category": "sensitive_identifier",
+          "regions": []
+        }
+      ],
+      "founder_answers": [
+        {
+          "question": "You collect national ID or Iqama numbers at models/user.py:12 and app/routes.py:19. Do you verify them with Nafath, Yakeen, Absher or a KYC provider?",
+          "answer": "We don't verify them",
+          "value": "not_verified"
+        },
+        {
+          "question": "Where are people asked for consent?",
+          "answer": "People aren't asked yet",
+          "value": "not_yet"
+        },
+        {
+          "question": "Where is that consent checked on the server?",
+          "answer": "It isn't checked yet",
+          "value": "not_yet"
+        },
+        {
+          "question": "Where is the record stored?",
+          "answer": "It isn't stored yet",
+          "value": "not_yet"
+        },
+        {
+          "question": "What is it used for? Name each use.",
+          "answer": "Creating customer accounts, checking identity before an order ships, and product analytics.",
+          "value": ""
+        },
+        {
+          "question": "Which legal basis do you rely on to process it?",
+          "answer": "It's necessary to fulfil a contract with the user, or required by another law",
+          "value": "contract_or_law"
+        }
+      ],
+      "right": [],
+      "defensible": [],
+      "notes": ""
+    },
+    {
+      "finding_ref": "date_of_birth at models/user.py:13",
+      "kind": "personal_data_field",
+      "topic": "identifier",
+      "evidence": [
+        {
+          "pointer": {
+            "key": "personal_data_fields",
+            "index": 3,
+            "source": "models/user.py",
+            "line": 13
+          },
+          "what": "date_of_birth",
+          "where": "models/user.py:13",
+          "snippet": "date_of_birth = db.Column(db.Date, nullable=False)",
+          "category": "identifier",
+          "regions": []
+        }
+      ],
+      "founder_answers": [
+        {
+          "question": "Where are people asked for consent?",
+          "answer": "People aren't asked yet",
+          "value": "not_yet"
+        },
+        {
+          "question": "Where is that consent checked on the server?",
+          "answer": "It isn't checked yet",
+          "value": "not_yet"
+        },
+        {
+          "question": "Where is the record stored?",
+          "answer": "It isn't stored yet",
+          "value": "not_yet"
+        },
+        {
+          "question": "What is it used for? Name each use.",
+          "answer": "Creating customer accounts, checking identity before an order ships, and product analytics.",
+          "value": ""
+        },
+        {
+          "question": "Which legal basis do you rely on to process it?",
+          "answer": "It's necessary to fulfil a contract with the user, or required by another law",
+          "value": "contract_or_law"
+        }
+      ],
+      "right": [],
+      "defensible": [],
+      "notes": ""
+    },
+    {
+      "finding_ref": "mixpanel at requirements.txt:4",
+      "kind": "third_party_sdk",
+      "topic": "analytics",
+      "evidence": [
+        {
+          "pointer": {
+            "key": "third_party_sdks",
+            "index": 0,
+            "source": "requirements.txt",
+            "line": 4
+          },
+          "what": "mixpanel",
+          "where": "requirements.txt:4",
+          "snippet": "",
+          "category": "",
+          "regions": []
+        }
+      ],
+      "founder_answers": [
+        {
+          "question": "mixpanel (requirements.txt:4)",
+          "answer": "Outside Saudi Arabia (United States, Mixpanel's default)",
+          "value": "outside_saudi_arabia"
+        }
+      ],
+      "right": [],
+      "defensible": [],
+      "notes": ""
+    },
+    {
+      "finding_ref": "boto3 at requirements.txt:5",
+      "kind": "third_party_sdk",
+      "topic": "cloud_storage",
+      "evidence": [
+        {
+          "pointer": {
+            "key": "third_party_sdks",
+            "index": 1,
+            "source": "requirements.txt",
+            "line": 5
+          },
+          "what": "boto3",
+          "where": "requirements.txt:5",
+          "snippet": "",
+          "category": "",
+          "regions": []
+        }
+      ],
+      "founder_answers": [],
+      "right": [],
+      "defensible": [],
+      "notes": ""
+    },
+    {
+      "finding_ref": "POST /api/v1/signup at app/routes.py:19",
+      "kind": "collection_endpoint",
+      "topic": "collection_endpoint",
+      "evidence": [
+        {
+          "pointer": {
+            "key": "collection_endpoints",
+            "index": 0,
+            "source": "app/routes.py",
+            "line": 19
+          },
+          "what": "POST /api/v1/signup",
+          "where": "app/routes.py:19",
+          "snippet": "",
+          "category": "",
+          "regions": []
+        },
+        {
+          "pointer": {
+            "key": "personal_data_fields",
+            "index": 0,
+            "source": "models/user.py",
+            "line": 10
+          },
+          "what": "email",
+          "where": "models/user.py:10",
+          "snippet": "email = db.Column(db.String(255), unique=True, nullable=False)",
+          "category": "identifier",
+          "regions": []
+        },
+        {
+          "pointer": {
+            "key": "personal_data_fields",
+            "index": 1,
+            "source": "models/user.py",
+            "line": 11
+          },
+          "what": "phone",
+          "where": "models/user.py:11",
+          "snippet": "phone = db.Column(db.String(20), nullable=False)",
+          "category": "identifier",
+          "regions": []
+        },
+        {
+          "pointer": {
+            "key": "personal_data_fields",
+            "index": 2,
+            "source": "models/user.py",
+            "line": 12
+          },
+          "what": "national_id",
+          "where": "models/user.py:12",
+          "snippet": "national_id = db.Column(db.String(10), unique=True, nullable=False)",
+          "category": "sensitive_identifier",
+          "regions": []
+        },
+        {
+          "pointer": {
+            "key": "personal_data_fields",
+            "index": 3,
+            "source": "models/user.py",
+            "line": 13
+          },
+          "what": "date_of_birth",
+          "where": "models/user.py:13",
+          "snippet": "date_of_birth = db.Column(db.Date, nullable=False)",
+          "category": "identifier",
+          "regions": []
+        }
+      ],
+      "founder_answers": [
+        {
+          "question": "You collect national ID or Iqama numbers at models/user.py:12 and app/routes.py:19. Do you verify them with Nafath, Yakeen, Absher or a KYC provider?",
+          "answer": "We don't verify them",
+          "value": "not_verified"
+        },
+        {
+          "question": "POST /api/v1/signup (app/routes.py:19)",
+          "answer": "Open by design",
+          "value": "open_by_design"
+        }
+      ],
+      "right": [],
+      "defensible": [],
+      "notes": ""
+    },
+    {
+      "finding_ref": "DATABASE_URL=postgresql://[REDACTED]@broken-shop-db.cx7kq2m9p4ab.eu-west-1.rds.amazonaws.com:5432/shop at .env.example:4",
+      "kind": "storage_hint",
+      "topic": "cross_border",
+      "evidence": [
+        {
+          "pointer": {
+            "key": "storage_hints",
+            "index": 0,
+            "source": ".env.example",
+            "line": 4
+          },
+          "what": "DATABASE_URL=postgresql://[REDACTED]@broken-shop-db.cx7kq2m9p4ab.eu-west-1.rds.amazonaws.com:5432/shop",
+          "where": ".env.example:4",
+          "snippet": "",
+          "category": "",
+          "regions": [
+            {
+              "region": "eu-west-1",
+              "provider": "aws",
+              "status": "not_in_kingdom",
+              "detail": null
+            }
+          ]
+        }
+      ],
+      "founder_answers": [],
+      "right": [],
+      "defensible": [],
+      "notes": ""
+    },
+    {
+      "finding_ref": "AWS_REGION=eu-west-1 at .env.example:5",
+      "kind": "storage_hint",
+      "topic": "cross_border",
+      "evidence": [
+        {
+          "pointer": {
+            "key": "storage_hints",
+            "index": 1,
+            "source": ".env.example",
+            "line": 5
+          },
+          "what": "AWS_REGION=eu-west-1",
+          "where": ".env.example:5",
+          "snippet": "",
+          "category": "",
+          "regions": [
+            {
+              "region": "eu-west-1",
+              "provider": "aws",
+              "status": "not_in_kingdom",
+              "detail": null
+            }
+          ]
+        }
+      ],
+      "founder_answers": [],
+      "right": [],
+      "defensible": [],
+      "notes": ""
+    },
+    {
+      "finding_ref": "S3_BUCKET=broken-shop-signups at .env.example:6",
+      "kind": "storage_hint",
+      "topic": "storage",
+      "evidence": [
+        {
+          "pointer": {
+            "key": "storage_hints",
+            "index": 2,
+            "source": ".env.example",
+            "line": 6
+          },
+          "what": "S3_BUCKET=broken-shop-signups",
+          "where": ".env.example:6",
+          "snippet": "",
+          "category": "",
+          "regions": []
+        }
+      ],
+      "founder_answers": [],
+      "right": [],
+      "defensible": [],
+      "notes": ""
+    },
+    {
+      "finding_ref": "s3 = boto3.client(\"s3\", region_name=os.environ.get(\"AWS_REGION\", \"eu-west-1\"), aws_access_key_id=\"[REDACTED]\", aws_secret_access_key=\"[REDACTED]\") at app/routes.py:15",
+      "kind": "storage_hint",
+      "topic": "cross_border",
+      "evidence": [
+        {
+          "pointer": {
+            "key": "storage_hints",
+            "index": 3,
+            "source": "app/routes.py",
+            "line": 15
+          },
+          "what": "s3 = boto3.client(\"s3\", region_name=os.environ.get(\"AWS_REGION\", \"eu-west-1\"), aws_access_key_id=\"[REDACTED]\", aws_secret_access_key=\"[REDACTED]\")",
+          "where": "app/routes.py:15",
+          "snippet": "",
+          "category": "",
+          "regions": [
+            {
+              "region": "eu-west-1",
+              "provider": "aws",
+              "status": "not_in_kingdom",
+              "detail": null
+            }
+          ]
+        }
+      ],
+      "founder_answers": [],
+      "right": [],
+      "defensible": [],
+      "notes": ""
+    },
+    {
+      "finding_ref": "no consent mechanism found",
+      "kind": "consent_signal",
+      "topic": "consent",
+      "evidence": [
+        {
+          "pointer": {
+            "key": "consent_signals"
+          },
+          "what": "",
+          "where": "",
+          "snippet": "",
+          "category": "",
+          "regions": []
+        }
+      ],
+      "founder_answers": [],
+      "right": [],
+      "defensible": [],
+      "notes": ""
+    }
+  ]
+}

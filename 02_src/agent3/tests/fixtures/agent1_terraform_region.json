@@ -1,0 +1,77 @@
+{
+  "repo": {
+    "path": "terraform_region",
+    "commit_sha": null,
+    "languages": [
+      "Python",
+      "Terraform"
+    ],
+    "files_scanned": 2
+  },
+  "scan_status": {
+    "tools": {
+      "collect_files": "ok",
+      "personal_data_fields": "ok",
+      "third_party_sdks": "ok",
+      "collection_endpoints": "ok",
+      "consent_signals": "ok",
+      "storage_hints": "ok",
+      "interpret": "failed"
+    },
+    "skipped": []
+  },
+  "label_basis": {
+    "third_party_sdks.data_leaves_country": "model_judgment"
+  },
+  "personal_data_fields": [
+    {
+      "field": "email",
+      "source": "models/user.py",
+      "line": 2,
+      "snippet": "email = db.Column(db.String(255))",
+      "category": "",
+      "confidence": "high"
+    }
+  ],
+  "third_party_sdks": [],
+  "collection_endpoints": [],
+  "consent_signals": {
+    "found": false,
+    "evidence": [],
+    "searched_for": [
+      "consent",
+      "opt_in",
+      "agree",
+      "tos_accepted",
+      "privacy_policy",
+      "terms",
+      "أوافق",
+      "سياسة الخصوصية",
+      "الشروط والأحكام",
+      "شروط وأحكام",
+      "شروط الاستخدام"
+    ]
+  },
+  "storage_hints": [
+    {
+      "signal": "region = \"me-central-1\"",
+      "source": "main.tf",
+      "line": 2,
+      "implication": "",
+      "regions": [
+        {
+          "region": "me-central-1",
+          "provider": "alibaba",
+          "status": "in_kingdom",
+          "detail": "Riyadh"
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "purpose_of_processing",
+    "legal_basis",
+    "retention_period",
+    "consent_mechanism"
+  ]
+}

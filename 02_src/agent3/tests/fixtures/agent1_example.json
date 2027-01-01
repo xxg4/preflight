@@ -1,0 +1,70 @@
+{
+  "repo": {
+    "url": "github.com/example/shopapp",
+    "commit_sha": "a3f9c21",
+    "files_scanned": 47
+  },
+  "personal_data_fields": [
+    {
+      "field": "national_id",
+      "source": "models/user.py",
+      "line": 14,
+      "snippet": "national_id = db.Column(db.String(10))",
+      "category": "sensitive_identifier",
+      "confidence": "high"
+    }
+  ],
+  "third_party_sdks": [
+    {
+      "package": "mixpanel",
+      "source": "requirements.txt",
+      "line": 8,
+      "purpose_guess": "analytics",
+      "data_leaves_country": "likely"
+    }
+  ],
+  "collection_endpoints": [
+    {
+      "route": "POST /api/signup",
+      "source": "app/routes.py",
+      "line": 33,
+      "fields_accepted": [
+        "email",
+        "phone",
+        "national_id"
+      ],
+      "auth_required": false
+    }
+  ],
+  "consent_signals": {
+    "found": false,
+    "evidence": [],
+    "searched_for": [
+      "consent",
+      "opt_in",
+      "tos_accepted"
+    ]
+  },
+  "storage_hints": [
+    {
+      "signal": "AWS_REGION=eu-west-1",
+      "source": ".env.example",
+      "line": 3,
+      "implication": "The data is held outside Saudi Arabia in AWS region eu-west-1.",
+      "regions": [
+        {
+          "region": "eu-west-1",
+          "provider": "aws",
+          "status": "not_in_kingdom",
+          "detail": null
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "purpose_of_processing",
+    "legal_basis",
+    "retention_period",
+    "consent_mechanism"
+  ]
+}

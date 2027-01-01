@@ -1,0 +1,3 @@
+Seeded with the index chunks_hash, so the same corpus and output always draw the same 20 rows.
+chunks_hash: a5efd9ef1699092e94277d5b76247c05ebfe905f52c17891545a1bb0b1f0c14b
+rows: 20

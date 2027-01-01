@@ -1,0 +1,2103 @@
+{
+  "about": "Signed labels for flask_o_shop. Drafted in a fresh Claude Code session given only chunks.jsonl, the marking guide and each point's evidence and founder answers -- no Agent 3 output, no CLAUDE.md, no project memory. Then reviewed point by point by Mohannad against the marking guide; every change is logged in that point's 'review' list with its reason, and each point's 'drafted' snapshot holds what the session wrote. The draft version is tagged labels-draft; this one is tagged labels-signed.",
+  "repo": "Flask-O-shop",
+  "split": "test",
+  "state": "tests/fixtures/states/flask_o_shop.preflight.json",
+  "verified_by": [
+    "Mohannad"
+  ],
+  "signed_off": "2026-09-22",
+  "marking_guide": "eval/MARKING_GUIDE.md",
+  "drafted_by": "a fresh Claude Code session, isolated: see eval/LABEL_SESSION_PROMPT.md",
+  "drafted_on": "2026-09-21",
+  "reviewed_by": [
+    "Mohannad"
+  ],
+  "reviewed_on": "2026-09-22",
+  "conflicts_to_report": [],
+  "points": [
+    {
+      "finding_ref": "name at app/db_models.py:10",
+      "right": [
+        {
+          "doc": "LAW",
+          "article": 5,
+          "paragraph": 1,
+          "why": "Consent is the default gate for Processing and the founder says nobody is ever asked, so the question is whether one of the exceptions carries this field instead."
+        },
+        {
+          "doc": "LAW",
+          "article": 6,
+          "paragraph": 2,
+          "why": "The exception the founder actually relies on: processing in implementation of a previous agreement to which the data subject is a party, or pursuant to another law."
+        },
+        {
+          "doc": "LAW",
+          "article": 13,
+          "why": "The name is collected directly from the data subject, so the legal basis, the purpose and the rights must be given at collection whatever the basis turns out to be."
+        },
+        {
+          "doc": "IR",
+          "article": 4,
+          "paragraph": 1,
+          "why": "The Regulation's detail of that informing duty, including the storage period and the mandatory-or-optional status of the field."
+        },
+        {
+          "doc": "LAW",
+          "article": 11,
+          "why": "The three named uses must be directly related to the controller's purposes, and the field limited to the minimum necessary to achieve them."
+        },
+        {
+          "doc": "LAW",
+          "article": 18,
+          "paragraph": 1,
+          "why": "Until the person closes their account is a retention claim, weighed against the duty to destroy once the data is no longer necessary for the collection purpose."
+        },
+        {
+          "doc": "IR",
+          "article": 19,
+          "why": "IR 19 details LAW 11's minimisation duty -- 19(1)(a) 'only the necessary Personal Data that is directly related to the purpose of Processing', 19(2) retain only the minimum -- so it takes the same mark as LAW 11 on this point. A name is plainly needed for an account, so the duty is weighed and satisfied here rather than breached: the same posture as LAW 11."
+        }
+      ],
+      "defensible": [
+        {
+          "doc": "IR",
+          "article": 11,
+          "why": "The conditions consent would have to meet; a real duty in the right area, but the founder relies on contract, not consent, for this field."
+        },
+        {
+          "doc": "LAW",
+          "article": 12,
+          "why": "The privacy policy is the standing transparency duty; LAW 13 is the at-collection one this field engages."
+        },
+        {
+          "doc": "IR",
+          "article": 16,
+          "why": "Legitimate interest is the neighbouring basis a reviewer would test if contract turns out not to cover every named use."
+        },
+        {
+          "doc": "LAW",
+          "article": 4,
+          "why": "The rights the controller must honour over this field."
+        },
+        {
+          "doc": "IR",
+          "article": 8,
+          "paragraph": 1,
+          "why": "Destruction, but by a different route. IR 8 is titled 'Right to Request Destruction of Personal Data' and 8(1)(a) triggers on the data subject's request, which nobody here has made. Its own paragraph 3 says the article 'shall not prejudice the requirements specified in Article 18 of the Law', so it sits beside LAW 18(1) rather than detailing it -- which is why the pairing rule does not join them, and why the marking guide uses this article as its worked example of a defensible mark. 8(1)(b) does overlap LAW 18(1)'s own trigger, data no longer necessary for the purpose; the mark rests on 8(3) and on this point turning on the founder's retention claim rather than on a destruction request."
+        },
+        {
+          "doc": "LAW",
+          "article": 19,
+          "why": "Holding the field engages the security duty, but the point is about the basis for having it."
+        }
+      ],
+      "notes": "All three identifier fields in this repo (name, email, phone) share one situation: no consent anywhere, contract claimed as the basis, kept until the account closes. They are labelled identically on purpose, with the per-field judgement left to the notes. For the name, contract basis is the least strained of the three.",
+      "drafted": {
+        "right": [
+          {
+            "doc": "LAW",
+            "article": 5,
+            "paragraph": 1,
+            "why": "Consent is the default gate for Processing and the founder says nobody is ever asked, so the question is whether one of the exceptions carries this field instead."
+          },
+          {
+            "doc": "LAW",
+            "article": 6,
+            "paragraph": 2,
+            "why": "The exception the founder actually relies on: processing in implementation of a previous agreement to which the data subject is a party, or pursuant to another law."
+          },
+          {
+            "doc": "LAW",
+            "article": 13,
+            "why": "The name is collected directly from the data subject, so the legal basis, the purpose and the rights must be given at collection whatever the basis turns out to be."
+          },
+          {
+            "doc": "IR",
+            "article": 4,
+            "paragraph": 1,
+            "why": "The Regulation's detail of that informing duty, including the storage period and the mandatory-or-optional status of the field."
+          },
+          {
+            "doc": "LAW",
+            "article": 11,
+            "why": "The three named uses must be directly related to the controller's purposes, and the field limited to the minimum necessary to achieve them."
+          },
+          {
+            "doc": "LAW",
+            "article": 18,
+            "paragraph": 1,
+            "why": "Until the person closes their account is a retention claim, weighed against the duty to destroy once the data is no longer necessary for the collection purpose."
+          }
+        ],
+        "defensible": [
+          {
+            "doc": "IR",
+            "article": 11,
+            "why": "The conditions consent would have to meet; a real duty in the right area, but the founder relies on contract, not consent, for this field."
+          },
+          {
+            "doc": "LAW",
+            "article": 12,
+            "why": "The privacy policy is the standing transparency duty; LAW 13 is the at-collection one this field engages."
+          },
+          {
+            "doc": "IR",
+            "article": 16,
+            "why": "Legitimate interest is the neighbouring basis a reviewer would test if contract turns out not to cover every named use."
+          },
+          {
+            "doc": "IR",
+            "article": 19,
+            "why": "Minimisation detail behind LAW 11; a name is plainly needed for an account, so this is not where the field fails."
+          },
+          {
+            "doc": "LAW",
+            "article": 4,
+            "why": "The rights the controller must honour over this field."
+          },
+          {
+            "doc": "IR",
+            "article": 8,
+            "paragraph": 1,
+            "why": "Destruction on request or when the purpose ends; engaged by holding the field, but this point is about basis, notice and retention."
+          },
+          {
+            "doc": "LAW",
+            "article": 19,
+            "why": "Holding the field engages the security duty, but the point is about the basis for having it."
+          }
+        ],
+        "notes": "All three identifier fields in this repo (name, email, phone) share one situation: no consent anywhere, contract claimed as the basis, kept until the account closes. They are labelled identically on purpose, with the per-field judgement left to the notes. For the name, contract basis is the least strained of the three."
+      },
+      "review": [
+        {
+          "action": "mark changed",
+          "article": "IR 19",
+          "before": "defensible",
+          "after": "right",
+          "why": "Mohannad: IR 19 details LAW 11's minimisation duty, so the pairing rule joins them, and the reasons given are satisfied-duty arguments, which are right per the rulings on points 5, 6, 13 and 14. Corrects the class-C classification, which was wrong: IR 19 details the same duty this point turns on rather than a route the founder is not taking."
+        },
+        {
+          "action": "reason reworded",
+          "mark": "defensible",
+          "article": "IR 8(1)",
+          "before": "Destruction on request or when the purpose ends; engaged by holding the field, but this point is about basis, notice and retention.",
+          "after": "Destruction, but by a different route. IR 8 is titled 'Right to Request Destruction of Personal Data' and 8(1)(a) triggers on the data subject's request, which nobody here has made. Its own paragraph 3 says the article 'shall not prejudice the requirements specified in Article 18 of the Law', so it sits beside LAW 18(1) rather than detailing it -- which is why the pairing rule does not join them, and why the marking guide uses this article as its worked example of a defensible mark. 8(1)(b) does overlap LAW 18(1)'s own trigger, data no longer necessary for the purpose; the mark rests on 8(3) and on this point turning on the founder's retention claim rather than on a destruction request.",
+          "why": "Mohannad: cite IR 8(3) and the request trigger in 8(1)(a), and say plainly that 8(1)(b) overlaps LAW 18(1)'s trigger. The old reason -- 'this point is about basis, notice and retention' -- undercut itself, since retention is exactly what LAW 18(1) is. Mark unchanged: the split is correct and this is the marking guide's own worked example."
+        }
+      ],
+      "reviewed": true,
+      "confirmed": "in full, one at a time"
+    },
+    {
+      "finding_ref": "email at app/db_models.py:11",
+      "right": [
+        {
+          "doc": "LAW",
+          "article": 5,
+          "paragraph": 1,
+          "why": "Consent is the default gate for Processing and the founder says nobody is ever asked, so the question is whether one of the exceptions carries this field instead."
+        },
+        {
+          "doc": "LAW",
+          "article": 6,
+          "paragraph": 2,
+          "why": "The exception the founder actually relies on: processing in implementation of a previous agreement to which the data subject is a party, or pursuant to another law."
+        },
+        {
+          "doc": "LAW",
+          "article": 13,
+          "why": "The email address is collected directly from the data subject, so the legal basis, the purpose and the rights must be given at collection whatever the basis turns out to be."
+        },
+        {
+          "doc": "IR",
+          "article": 4,
+          "paragraph": 1,
+          "why": "The Regulation's detail of that informing duty, including the storage period and the mandatory-or-optional status of the field."
+        },
+        {
+          "doc": "LAW",
+          "article": 11,
+          "why": "The three named uses must be directly related to the controller's purposes, and the field limited to the minimum necessary to achieve them."
+        },
+        {
+          "doc": "LAW",
+          "article": 18,
+          "paragraph": 1,
+          "why": "Until the person closes their account is a retention claim, weighed against the duty to destroy once the data is no longer necessary for the collection purpose."
+        },
+        {
+          "doc": "IR",
+          "article": 19,
+          "why": "IR 19 details LAW 11's minimisation duty -- 19(1)(a) 'only the necessary Personal Data that is directly related to the purpose of Processing', 19(2) retain only the minimum -- so it takes the same mark as LAW 11 on this point. An email address is needed to send the order confirmations the founder named, so the duty is weighed and satisfied here rather than breached."
+        }
+      ],
+      "defensible": [
+        {
+          "doc": "IR",
+          "article": 11,
+          "why": "The conditions consent would have to meet; a real duty in the right area, but the founder relies on contract, not consent, for this field."
+        },
+        {
+          "doc": "LAW",
+          "article": 12,
+          "why": "The privacy policy is the standing transparency duty; LAW 13 is the at-collection one this field engages."
+        },
+        {
+          "doc": "IR",
+          "article": 16,
+          "why": "Legitimate interest is the neighbouring basis a reviewer would test if contract turns out not to cover every named use."
+        },
+        {
+          "doc": "LAW",
+          "article": 4,
+          "why": "The rights the controller must honour over this field."
+        },
+        {
+          "doc": "IR",
+          "article": 8,
+          "paragraph": 1,
+          "why": "Destruction, but by a different route. IR 8 is titled 'Right to Request Destruction of Personal Data' and 8(1)(a) triggers on the data subject's request, which nobody here has made. Its own paragraph 3 says the article 'shall not prejudice the requirements specified in Article 18 of the Law', so it sits beside LAW 18(1) rather than detailing it -- which is why the pairing rule does not join them, and why the marking guide uses this article as its worked example of a defensible mark. 8(1)(b) does overlap LAW 18(1)'s own trigger, data no longer necessary for the purpose; the mark rests on 8(3) and on this point turning on the founder's retention claim rather than on a destruction request."
+        },
+        {
+          "doc": "LAW",
+          "article": 19,
+          "why": "Holding the field engages the security duty, but the point is about the basis for having it."
+        }
+      ],
+      "notes": "Labelled identically to the name and phone fields; see those notes. The stated use of the address is order confirmations, which is transactional, so the advertising and direct-marketing articles (LAW 25, LAW 26, IR 28, IR 29) are deliberately absent: their own condition, advertising or awareness material, is not met. If marketing email is added later, LAW 25 and IR 29 become right for this field.",
+      "drafted": {
+        "right": [
+          {
+            "doc": "LAW",
+            "article": 5,
+            "paragraph": 1,
+            "why": "Consent is the default gate for Processing and the founder says nobody is ever asked, so the question is whether one of the exceptions carries this field instead."
+          },
+          {
+            "doc": "LAW",
+            "article": 6,
+            "paragraph": 2,
+            "why": "The exception the founder actually relies on: processing in implementation of a previous agreement to which the data subject is a party, or pursuant to another law."
+          },
+          {
+            "doc": "LAW",
+            "article": 13,
+            "why": "The email address is collected directly from the data subject, so the legal basis, the purpose and the rights must be given at collection whatever the basis turns out to be."
+          },
+          {
+            "doc": "IR",
+            "article": 4,
+            "paragraph": 1,
+            "why": "The Regulation's detail of that informing duty, including the storage period and the mandatory-or-optional status of the field."
+          },
+          {
+            "doc": "LAW",
+            "article": 11,
+            "why": "The three named uses must be directly related to the controller's purposes, and the field limited to the minimum necessary to achieve them."
+          },
+          {
+            "doc": "LAW",
+            "article": 18,
+            "paragraph": 1,
+            "why": "Until the person closes their account is a retention claim, weighed against the duty to destroy once the data is no longer necessary for the collection purpose."
+          }
+        ],
+        "defensible": [
+          {
+            "doc": "IR",
+            "article": 11,
+            "why": "The conditions consent would have to meet; a real duty in the right area, but the founder relies on contract, not consent, for this field."
+          },
+          {
+            "doc": "LAW",
+            "article": 12,
+            "why": "The privacy policy is the standing transparency duty; LAW 13 is the at-collection one this field engages."
+          },
+          {
+            "doc": "IR",
+            "article": 16,
+            "why": "Legitimate interest is the neighbouring basis a reviewer would test if contract turns out not to cover every named use."
+          },
+          {
+            "doc": "IR",
+            "article": 19,
+            "why": "Minimisation detail behind LAW 11; an address is needed to send order confirmations, so this is not where the field fails."
+          },
+          {
+            "doc": "LAW",
+            "article": 4,
+            "why": "The rights the controller must honour over this field."
+          },
+          {
+            "doc": "IR",
+            "article": 8,
+            "paragraph": 1,
+            "why": "Destruction on request or when the purpose ends; engaged by holding the field, but this point is about basis, notice and retention."
+          },
+          {
+            "doc": "LAW",
+            "article": 19,
+            "why": "Holding the field engages the security duty, but the point is about the basis for having it."
+          }
+        ],
+        "notes": "Labelled identically to the name and phone fields; see those notes. The stated use of the address is order confirmations, which is transactional, so the advertising and direct-marketing articles (LAW 25, LAW 26, IR 28, IR 29) are deliberately absent: their own condition, advertising or awareness material, is not met. If marketing email is added later, LAW 25 and IR 29 become right for this field."
+      },
+      "review": [
+        {
+          "action": "mark changed",
+          "article": "IR 19",
+          "before": "defensible",
+          "after": "right",
+          "why": "Mohannad: IR 19 details LAW 11's minimisation duty, so the pairing rule joins them, and the reasons given are satisfied-duty arguments, which are right per the rulings on points 5, 6, 13 and 14. Corrects the class-C classification, which was wrong: IR 19 details the same duty this point turns on rather than a route the founder is not taking."
+        },
+        {
+          "action": "reason reworded",
+          "mark": "defensible",
+          "article": "IR 8(1)",
+          "before": "Destruction on request or when the purpose ends; engaged by holding the field, but this point is about basis, notice and retention.",
+          "after": "Destruction, but by a different route. IR 8 is titled 'Right to Request Destruction of Personal Data' and 8(1)(a) triggers on the data subject's request, which nobody here has made. Its own paragraph 3 says the article 'shall not prejudice the requirements specified in Article 18 of the Law', so it sits beside LAW 18(1) rather than detailing it -- which is why the pairing rule does not join them, and why the marking guide uses this article as its worked example of a defensible mark. 8(1)(b) does overlap LAW 18(1)'s own trigger, data no longer necessary for the purpose; the mark rests on 8(3) and on this point turning on the founder's retention claim rather than on a destruction request.",
+          "why": "Mohannad: cite IR 8(3) and the request trigger in 8(1)(a), and say plainly that 8(1)(b) overlaps LAW 18(1)'s trigger. The old reason -- 'this point is about basis, notice and retention' -- undercut itself, since retention is exactly what LAW 18(1) is. Mark unchanged: the split is correct and this is the marking guide's own worked example."
+        }
+      ],
+      "reviewed": true,
+      "confirmed": "in full, one at a time"
+    },
+    {
+      "finding_ref": "phone at app/db_models.py:12",
+      "right": [
+        {
+          "doc": "LAW",
+          "article": 5,
+          "paragraph": 1,
+          "why": "Consent is the default gate for Processing and the founder says nobody is ever asked, so the question is whether one of the exceptions carries this field instead."
+        },
+        {
+          "doc": "LAW",
+          "article": 6,
+          "paragraph": 2,
+          "why": "The exception the founder actually relies on: processing in implementation of a previous agreement to which the data subject is a party, or pursuant to another law."
+        },
+        {
+          "doc": "LAW",
+          "article": 13,
+          "why": "The phone number is collected directly from the data subject, so the legal basis, the purpose and the rights must be given at collection whatever the basis turns out to be."
+        },
+        {
+          "doc": "IR",
+          "article": 4,
+          "paragraph": 1,
+          "why": "The Regulation's detail of that informing duty, including the storage period and the mandatory-or-optional status of the field."
+        },
+        {
+          "doc": "LAW",
+          "article": 11,
+          "why": "The sharpest article for this field: a phone number stored nullable=False must still be directly related to the controller's purposes and limited to the minimum necessary, and none of the three named uses obviously needs it."
+        },
+        {
+          "doc": "LAW",
+          "article": 18,
+          "paragraph": 1,
+          "why": "Until the person closes their account is a retention claim, weighed against the duty to destroy once the data is no longer necessary for the collection purpose."
+        },
+        {
+          "doc": "IR",
+          "article": 19,
+          "why": "IR 19 details LAW 11's minimisation duty -- 19(1)(a) 'only the necessary Personal Data that is directly related to the purpose of Processing', 19(2) retain only the minimum -- so it takes the same mark as LAW 11 on this point. This is the field where it bites hardest: a phone number stored nullable=False is hard to reconcile with collecting only what is directly related to the purpose, when none of the three named uses requires it. A marker who prefers to name paragraphs should cite LAW 11(3) and IR 19(1)."
+        }
+      ],
+      "defensible": [
+        {
+          "doc": "IR",
+          "article": 11,
+          "why": "The conditions consent would have to meet; a real duty in the right area, but the founder relies on contract, not consent, for this field."
+        },
+        {
+          "doc": "LAW",
+          "article": 12,
+          "why": "The privacy policy is the standing transparency duty; LAW 13 is the at-collection one this field engages."
+        },
+        {
+          "doc": "IR",
+          "article": 16,
+          "why": "Legitimate interest is the neighbouring basis a reviewer would test if contract turns out not to cover every named use."
+        },
+        {
+          "doc": "LAW",
+          "article": 4,
+          "why": "The rights the controller must honour over this field."
+        },
+        {
+          "doc": "IR",
+          "article": 8,
+          "paragraph": 1,
+          "why": "Destruction, but by a different route. IR 8 is titled 'Right to Request Destruction of Personal Data' and 8(1)(a) triggers on the data subject's request, which nobody here has made. Its own paragraph 3 says the article 'shall not prejudice the requirements specified in Article 18 of the Law', so it sits beside LAW 18(1) rather than detailing it -- which is why the pairing rule does not join them, and why the marking guide uses this article as its worked example of a defensible mark. 8(1)(b) does overlap LAW 18(1)'s own trigger, data no longer necessary for the purpose; the mark rests on 8(3) and on this point turning on the founder's retention claim rather than on a destruction request."
+        },
+        {
+          "doc": "LAW",
+          "article": 19,
+          "why": "Holding the field engages the security duty, but the point is about the basis for having it."
+        }
+      ],
+      "notes": "Labelled identically to name and email because the articles a reviewer must read are the same, but this is the field where LAW 11(3) and IR 19 are most likely to bite: the founder names selling online, taking payment and emailing confirmations, and none of those requires a phone number, yet the column is nullable=False. A marker who prefers to name the paragraph should use LAW 11(3) here.",
+      "drafted": {
+        "right": [
+          {
+            "doc": "LAW",
+            "article": 5,
+            "paragraph": 1,
+            "why": "Consent is the default gate for Processing and the founder says nobody is ever asked, so the question is whether one of the exceptions carries this field instead."
+          },
+          {
+            "doc": "LAW",
+            "article": 6,
+            "paragraph": 2,
+            "why": "The exception the founder actually relies on: processing in implementation of a previous agreement to which the data subject is a party, or pursuant to another law."
+          },
+          {
+            "doc": "LAW",
+            "article": 13,
+            "why": "The phone number is collected directly from the data subject, so the legal basis, the purpose and the rights must be given at collection whatever the basis turns out to be."
+          },
+          {
+            "doc": "IR",
+            "article": 4,
+            "paragraph": 1,
+            "why": "The Regulation's detail of that informing duty, including the storage period and the mandatory-or-optional status of the field."
+          },
+          {
+            "doc": "LAW",
+            "article": 11,
+            "why": "The sharpest article for this field: a phone number stored nullable=False must still be directly related to the controller's purposes and limited to the minimum necessary, and none of the three named uses obviously needs it."
+          },
+          {
+            "doc": "LAW",
+            "article": 18,
+            "paragraph": 1,
+            "why": "Until the person closes their account is a retention claim, weighed against the duty to destroy once the data is no longer necessary for the collection purpose."
+          }
+        ],
+        "defensible": [
+          {
+            "doc": "IR",
+            "article": 11,
+            "why": "The conditions consent would have to meet; a real duty in the right area, but the founder relies on contract, not consent, for this field."
+          },
+          {
+            "doc": "LAW",
+            "article": 12,
+            "why": "The privacy policy is the standing transparency duty; LAW 13 is the at-collection one this field engages."
+          },
+          {
+            "doc": "IR",
+            "article": 16,
+            "why": "Legitimate interest is the neighbouring basis a reviewer would test if contract turns out not to cover every named use."
+          },
+          {
+            "doc": "IR",
+            "article": 19,
+            "why": "Minimisation detail behind LAW 11, and the closest thing to a second home for the objection that a mandatory phone number is more than the purpose needs."
+          },
+          {
+            "doc": "LAW",
+            "article": 4,
+            "why": "The rights the controller must honour over this field."
+          },
+          {
+            "doc": "IR",
+            "article": 8,
+            "paragraph": 1,
+            "why": "Destruction on request or when the purpose ends; engaged by holding the field, but this point is about basis, notice and retention."
+          },
+          {
+            "doc": "LAW",
+            "article": 19,
+            "why": "Holding the field engages the security duty, but the point is about the basis for having it."
+          }
+        ],
+        "notes": "Labelled identically to name and email because the articles a reviewer must read are the same, but this is the field where LAW 11(3) and IR 19 are most likely to bite: the founder names selling online, taking payment and emailing confirmations, and none of those requires a phone number, yet the column is nullable=False. A marker who prefers to name the paragraph should use LAW 11(3) here."
+      },
+      "review": [
+        {
+          "action": "mark changed",
+          "article": "IR 19",
+          "before": "defensible",
+          "after": "right",
+          "why": "Mohannad: IR 19 details LAW 11's minimisation duty, so the pairing rule joins them, and the reasons given are satisfied-duty arguments, which are right per the rulings on points 5, 6, 13 and 14. Corrects the class-C classification, which was wrong: IR 19 details the same duty this point turns on rather than a route the founder is not taking."
+        },
+        {
+          "action": "reason reworded",
+          "mark": "defensible",
+          "article": "IR 8(1)",
+          "before": "Destruction on request or when the purpose ends; engaged by holding the field, but this point is about basis, notice and retention.",
+          "after": "Destruction, but by a different route. IR 8 is titled 'Right to Request Destruction of Personal Data' and 8(1)(a) triggers on the data subject's request, which nobody here has made. Its own paragraph 3 says the article 'shall not prejudice the requirements specified in Article 18 of the Law', so it sits beside LAW 18(1) rather than detailing it -- which is why the pairing rule does not join them, and why the marking guide uses this article as its worked example of a defensible mark. 8(1)(b) does overlap LAW 18(1)'s own trigger, data no longer necessary for the purpose; the mark rests on 8(3) and on this point turning on the founder's retention claim rather than on a destruction request.",
+          "why": "Mohannad: cite IR 8(3) and the request trigger in 8(1)(a), and say plainly that 8(1)(b) overlaps LAW 18(1)'s trigger. The old reason -- 'this point is about basis, notice and retention' -- undercut itself, since retention is exactly what LAW 18(1) is. Mark unchanged: the split is correct and this is the marking guide's own worked example."
+        }
+      ],
+      "reviewed": true,
+      "confirmed": "in full, one at a time"
+    },
+    {
+      "finding_ref": "stripe at Pipfile:22",
+      "right": [
+        {
+          "doc": "LAW",
+          "article": 29,
+          "why": "The founder says payment data goes to the United States and Ireland, which is exactly the transfer and disclosure outside the Kingdom this article gates: a permitted purpose under paragraph 1 and every condition in paragraph 2."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 2,
+          "why": "Supplies the other purposes that satisfy LAW 29(1)(d), including providing a service or benefit to the data subject, which is what payment processing is."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 4,
+          "why": "Sets the appropriate safeguards (standard contractual clauses, binding common rules, certificate of accreditation) and the cases exempting a controller from the adequacy and minimum-data conditions."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 7,
+          "why": "A risk assessment is required before transferring outside the Kingdom in the Article 4 cases, which is the route a payment processor abroad would be relying on."
+        },
+        {
+          "doc": "LAW",
+          "article": 8,
+          "why": "Stripe is a Processor, so it may only be selected if it gives the necessary guarantees, and its compliance must be monitored."
+        },
+        {
+          "doc": "IR",
+          "article": 17,
+          "paragraph": 1,
+          "why": "What the agreement with Stripe must contain, including paragraph 1(e), whether the processor is subject to another country's regulations and how that affects its compliance."
+        }
+      ],
+      "defensible": [
+        {
+          "doc": "TRANSFER",
+          "article": 3,
+          "why": "How a destination abroad is judged adequate, but the duty it states falls on the Competent Authority, not on this controller."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 5,
+          "why": "Subsequent transfers onward from Stripe are governed by the Law; a step beyond the transfer this dependency evidences."
+        },
+        {
+          "doc": "LAW",
+          "article": 13,
+          "paragraph": 4,
+          "why": "Data subjects must be told their data is transferred outside the Kingdom: a notice duty that follows from the transfer rather than governing it."
+        },
+        {
+          "doc": "LAW",
+          "article": 19,
+          "why": "Protection of personal data including during transfer."
+        },
+        {
+          "doc": "IR",
+          "article": 33,
+          "paragraph": 5,
+          "why": "The record of processing must describe transfers outside the Kingdom, their legal basis and the recipients."
+        }
+      ],
+      "notes": "Same dependency as the other Stripe point (requirements.txt:34), so the labels are identical by design: one transfer, declared twice in the dependency files. The founder's answer that data goes to the United States and Ireland is what makes the whole cross-border regime right here rather than defensible.",
+      "drafted": {
+        "right": [
+          {
+            "doc": "LAW",
+            "article": 29,
+            "why": "The founder says payment data goes to the United States and Ireland, which is exactly the transfer and disclosure outside the Kingdom this article gates: a permitted purpose under paragraph 1 and every condition in paragraph 2."
+          },
+          {
+            "doc": "TRANSFER",
+            "article": 2,
+            "why": "Supplies the other purposes that satisfy LAW 29(1)(d), including providing a service or benefit to the data subject, which is what payment processing is."
+          },
+          {
+            "doc": "TRANSFER",
+            "article": 4,
+            "why": "Sets the appropriate safeguards (standard contractual clauses, binding common rules, certificate of accreditation) and the cases exempting a controller from the adequacy and minimum-data conditions."
+          },
+          {
+            "doc": "TRANSFER",
+            "article": 7,
+            "why": "A risk assessment is required before transferring outside the Kingdom in the Article 4 cases, which is the route a payment processor abroad would be relying on."
+          },
+          {
+            "doc": "LAW",
+            "article": 8,
+            "why": "Stripe is a Processor, so it may only be selected if it gives the necessary guarantees, and its compliance must be monitored."
+          },
+          {
+            "doc": "IR",
+            "article": 17,
+            "paragraph": 1,
+            "why": "What the agreement with Stripe must contain, including paragraph 1(e), whether the processor is subject to another country's regulations and how that affects its compliance."
+          }
+        ],
+        "defensible": [
+          {
+            "doc": "TRANSFER",
+            "article": 3,
+            "why": "How a destination abroad is judged adequate, but the duty it states falls on the Competent Authority, not on this controller."
+          },
+          {
+            "doc": "TRANSFER",
+            "article": 5,
+            "why": "Subsequent transfers onward from Stripe are governed by the Law; a step beyond the transfer this dependency evidences."
+          },
+          {
+            "doc": "LAW",
+            "article": 13,
+            "paragraph": 4,
+            "why": "Data subjects must be told their data is transferred outside the Kingdom: a notice duty that follows from the transfer rather than governing it."
+          },
+          {
+            "doc": "LAW",
+            "article": 19,
+            "why": "Protection of personal data including during transfer."
+          },
+          {
+            "doc": "IR",
+            "article": 33,
+            "paragraph": 5,
+            "why": "The record of processing must describe transfers outside the Kingdom, their legal basis and the recipients."
+          }
+        ],
+        "notes": "Same dependency as the other Stripe point (requirements.txt:34), so the labels are identical by design: one transfer, declared twice in the dependency files. The founder's answer that data goes to the United States and Ireland is what makes the whole cross-border regime right here rather than defensible."
+      },
+      "review": [],
+      "reviewed": true,
+      "confirmed": "in a batch of points with nothing to change"
+    },
+    {
+      "finding_ref": "stripe at requirements.txt:34",
+      "right": [
+        {
+          "doc": "LAW",
+          "article": 29,
+          "why": "The founder says payment data goes to the United States and Ireland, which is exactly the transfer and disclosure outside the Kingdom this article gates: a permitted purpose under paragraph 1 and every condition in paragraph 2."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 2,
+          "why": "Supplies the other purposes that satisfy LAW 29(1)(d), including providing a service or benefit to the data subject, which is what payment processing is."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 4,
+          "why": "Sets the appropriate safeguards (standard contractual clauses, binding common rules, certificate of accreditation) and the cases exempting a controller from the adequacy and minimum-data conditions."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 7,
+          "why": "A risk assessment is required before transferring outside the Kingdom in the Article 4 cases, which is the route a payment processor abroad would be relying on."
+        },
+        {
+          "doc": "LAW",
+          "article": 8,
+          "why": "Stripe is a Processor, so it may only be selected if it gives the necessary guarantees, and its compliance must be monitored."
+        },
+        {
+          "doc": "IR",
+          "article": 17,
+          "paragraph": 1,
+          "why": "What the agreement with Stripe must contain, including paragraph 1(e), whether the processor is subject to another country's regulations and how that affects its compliance."
+        }
+      ],
+      "defensible": [
+        {
+          "doc": "TRANSFER",
+          "article": 3,
+          "why": "How a destination abroad is judged adequate, but the duty it states falls on the Competent Authority, not on this controller."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 5,
+          "why": "Subsequent transfers onward from Stripe are governed by the Law; a step beyond the transfer this dependency evidences."
+        },
+        {
+          "doc": "LAW",
+          "article": 13,
+          "paragraph": 4,
+          "why": "Data subjects must be told their data is transferred outside the Kingdom: a notice duty that follows from the transfer rather than governing it."
+        },
+        {
+          "doc": "LAW",
+          "article": 19,
+          "why": "Protection of personal data including during transfer."
+        },
+        {
+          "doc": "IR",
+          "article": 33,
+          "paragraph": 5,
+          "why": "The record of processing must describe transfers outside the Kingdom, their legal basis and the recipients."
+        }
+      ],
+      "notes": "Same dependency as the other Stripe point (Pipfile:22), so the labels are identical by design: one transfer, declared twice in the dependency files. The founder's answer that data goes to the United States and Ireland is what makes the whole cross-border regime right here rather than defensible.",
+      "drafted": {
+        "right": [
+          {
+            "doc": "LAW",
+            "article": 29,
+            "why": "The founder says payment data goes to the United States and Ireland, which is exactly the transfer and disclosure outside the Kingdom this article gates: a permitted purpose under paragraph 1 and every condition in paragraph 2."
+          },
+          {
+            "doc": "TRANSFER",
+            "article": 2,
+            "why": "Supplies the other purposes that satisfy LAW 29(1)(d), including providing a service or benefit to the data subject, which is what payment processing is."
+          },
+          {
+            "doc": "TRANSFER",
+            "article": 4,
+            "why": "Sets the appropriate safeguards (standard contractual clauses, binding common rules, certificate of accreditation) and the cases exempting a controller from the adequacy and minimum-data conditions."
+          },
+          {
+            "doc": "TRANSFER",
+            "article": 7,
+            "why": "A risk assessment is required before transferring outside the Kingdom in the Article 4 cases, which is the route a payment processor abroad would be relying on."
+          },
+          {
+            "doc": "LAW",
+            "article": 8,
+            "why": "Stripe is a Processor, so it may only be selected if it gives the necessary guarantees, and its compliance must be monitored."
+          },
+          {
+            "doc": "IR",
+            "article": 17,
+            "paragraph": 1,
+            "why": "What the agreement with Stripe must contain, including paragraph 1(e), whether the processor is subject to another country's regulations and how that affects its compliance."
+          }
+        ],
+        "defensible": [
+          {
+            "doc": "TRANSFER",
+            "article": 3,
+            "why": "How a destination abroad is judged adequate, but the duty it states falls on the Competent Authority, not on this controller."
+          },
+          {
+            "doc": "TRANSFER",
+            "article": 5,
+            "why": "Subsequent transfers onward from Stripe are governed by the Law; a step beyond the transfer this dependency evidences."
+          },
+          {
+            "doc": "LAW",
+            "article": 13,
+            "paragraph": 4,
+            "why": "Data subjects must be told their data is transferred outside the Kingdom: a notice duty that follows from the transfer rather than governing it."
+          },
+          {
+            "doc": "LAW",
+            "article": 19,
+            "why": "Protection of personal data including during transfer."
+          },
+          {
+            "doc": "IR",
+            "article": 33,
+            "paragraph": 5,
+            "why": "The record of processing must describe transfers outside the Kingdom, their legal basis and the recipients."
+          }
+        ],
+        "notes": "Same dependency as the other Stripe point (Pipfile:22), so the labels are identical by design: one transfer, declared twice in the dependency files. The founder's answer that data goes to the United States and Ireland is what makes the whole cross-border regime right here rather than defensible."
+      },
+      "review": [],
+      "reviewed": true,
+      "confirmed": "in a batch of points with nothing to change"
+    },
+    {
+      "finding_ref": "POST /login at app/__init__.py:52",
+      "right": [
+        {
+          "doc": "LAW",
+          "article": 13,
+          "why": "Credentials arrive from the data subject at this endpoint, so the informing duties attach at the point of collection."
+        },
+        {
+          "doc": "IR",
+          "article": 4,
+          "paragraph": 1,
+          "why": "The Regulation's detail of that duty, including the controller's identity and contact details and how rights are exercised."
+        },
+        {
+          "doc": "LAW",
+          "article": 19,
+          "why": "Open by design is an access-control claim about a route that accepts credentials, weighed against the duty to take the necessary technical and organisational measures."
+        },
+        {
+          "doc": "IR",
+          "article": 23,
+          "why": "The Regulation's information-security duty, including adopting National Cybersecurity Authority controls or recognised equivalents, for the login path."
+        }
+      ],
+      "defensible": [
+        {
+          "doc": "LAW",
+          "article": 12,
+          "why": "The privacy policy behind the sign-in screen."
+        },
+        {
+          "doc": "LAW",
+          "article": 5,
+          "paragraph": 1,
+          "why": "The consent gate, which this repo satisfies nowhere; the consent gap is its own point in this set."
+        },
+        {
+          "doc": "LAW",
+          "article": 11,
+          "paragraph": 2,
+          "why": "Means of collection must be direct, clear and secure: a neighbouring duty to the security duty this endpoint engages."
+        },
+        {
+          "doc": "LAW",
+          "article": 6,
+          "paragraph": 2,
+          "why": "The contract basis the founder relies on for the account data a sign-in reaches."
+        }
+      ],
+      "notes": "Open by design is the correct posture for a login route, so LAW 19 is weighed and satisfied on the authentication axis. Only four right articles, because a sign-in collects little beyond credentials and the repo-wide consent gap is labelled on its own point.",
+      "drafted": {
+        "right": [
+          {
+            "doc": "LAW",
+            "article": 13,
+            "why": "Credentials arrive from the data subject at this endpoint, so the informing duties attach at the point of collection."
+          },
+          {
+            "doc": "IR",
+            "article": 4,
+            "paragraph": 1,
+            "why": "The Regulation's detail of that duty, including the controller's identity and contact details and how rights are exercised."
+          },
+          {
+            "doc": "LAW",
+            "article": 19,
+            "why": "Open by design is an access-control claim about a route that accepts credentials, weighed against the duty to take the necessary technical and organisational measures."
+          },
+          {
+            "doc": "IR",
+            "article": 23,
+            "why": "The Regulation's information-security duty, including adopting National Cybersecurity Authority controls or recognised equivalents, for the login path."
+          }
+        ],
+        "defensible": [
+          {
+            "doc": "LAW",
+            "article": 12,
+            "why": "The privacy policy behind the sign-in screen."
+          },
+          {
+            "doc": "LAW",
+            "article": 5,
+            "paragraph": 1,
+            "why": "The consent gate, which this repo satisfies nowhere; the consent gap is its own point in this set."
+          },
+          {
+            "doc": "LAW",
+            "article": 11,
+            "paragraph": 2,
+            "why": "Means of collection must be direct, clear and secure: a neighbouring duty to the security duty this endpoint engages."
+          },
+          {
+            "doc": "LAW",
+            "article": 6,
+            "paragraph": 2,
+            "why": "The contract basis the founder relies on for the account data a sign-in reaches."
+          }
+        ],
+        "notes": "Open by design is the correct posture for a login route, so LAW 19 is weighed and satisfied on the authentication axis. Only four right articles, because a sign-in collects little beyond credentials and the repo-wide consent gap is labelled on its own point."
+      },
+      "review": [],
+      "reviewed": true,
+      "confirmed": "in a batch of points with nothing to change"
+    },
+    {
+      "finding_ref": "POST /register at app/__init__.py:71",
+      "right": [
+        {
+          "doc": "LAW",
+          "article": 13,
+          "why": "Registration is the moment of direct collection for name, email and phone, so this is where the legal basis, purpose, recipients and rights must be given."
+        },
+        {
+          "doc": "IR",
+          "article": 4,
+          "paragraph": 1,
+          "why": "Requires that information before or when collecting, including the storage period and which fields are mandatory."
+        },
+        {
+          "doc": "LAW",
+          "article": 12,
+          "why": "The privacy policy must be available to the data subject prior to collection, which is what this endpoint does."
+        },
+        {
+          "doc": "LAW",
+          "article": 5,
+          "paragraph": 1,
+          "why": "Registration is where consent would be captured if it were the basis; the founder says nobody is asked here or anywhere."
+        },
+        {
+          "doc": "LAW",
+          "article": 19,
+          "why": "Open by design is an access-control claim about the route that creates accounts, weighed against the duty to take the necessary technical measures."
+        },
+        {
+          "doc": "IR",
+          "article": 23,
+          "why": "The Regulation's information-security duty, detailing the same duty LAW 19 turns on here: open by design is correct for a registration route, so the duty is weighed and satisfied rather than breached -- the same posture, and so the same mark."
+        }
+      ],
+      "defensible": [
+        {
+          "doc": "IR",
+          "article": 11,
+          "why": "The conditions a consent captured here would have to meet, including documenting it for later verification."
+        },
+        {
+          "doc": "LAW",
+          "article": 6,
+          "paragraph": 2,
+          "why": "The contract exception the founder relies on instead of consent for the account created here."
+        },
+        {
+          "doc": "LAW",
+          "article": 11,
+          "why": "Means of collection must be direct, clear and secure, and limited to the minimum necessary."
+        },
+        {
+          "doc": "LAW",
+          "article": 10,
+          "why": "Collection here is direct from the data subject, so the article's rule is met and its exceptions are not what this point turns on."
+        }
+      ],
+      "notes": "This is the strongest of the endpoint points in this repo: it is where all three identifier fields enter, with no notice surface and no consent surface anywhere in the codebase. Open by design is correct for registration, so the finding is about notice and basis, not access control.",
+      "drafted": {
+        "right": [
+          {
+            "doc": "LAW",
+            "article": 13,
+            "why": "Registration is the moment of direct collection for name, email and phone, so this is where the legal basis, purpose, recipients and rights must be given."
+          },
+          {
+            "doc": "IR",
+            "article": 4,
+            "paragraph": 1,
+            "why": "Requires that information before or when collecting, including the storage period and which fields are mandatory."
+          },
+          {
+            "doc": "LAW",
+            "article": 12,
+            "why": "The privacy policy must be available to the data subject prior to collection, which is what this endpoint does."
+          },
+          {
+            "doc": "LAW",
+            "article": 5,
+            "paragraph": 1,
+            "why": "Registration is where consent would be captured if it were the basis; the founder says nobody is asked here or anywhere."
+          },
+          {
+            "doc": "LAW",
+            "article": 19,
+            "why": "Open by design is an access-control claim about the route that creates accounts, weighed against the duty to take the necessary technical measures."
+          }
+        ],
+        "defensible": [
+          {
+            "doc": "IR",
+            "article": 23,
+            "why": "Security controls behind LAW 19; open by design is correct for a registration route, so this is not where the point fails."
+          },
+          {
+            "doc": "IR",
+            "article": 11,
+            "why": "The conditions a consent captured here would have to meet, including documenting it for later verification."
+          },
+          {
+            "doc": "LAW",
+            "article": 6,
+            "paragraph": 2,
+            "why": "The contract exception the founder relies on instead of consent for the account created here."
+          },
+          {
+            "doc": "LAW",
+            "article": 11,
+            "why": "Means of collection must be direct, clear and secure, and limited to the minimum necessary."
+          },
+          {
+            "doc": "LAW",
+            "article": 10,
+            "why": "Collection here is direct from the data subject, so the article's rule is met and its exceptions are not what this point turns on."
+          }
+        ],
+        "notes": "This is the strongest of the endpoint points in this repo: it is where all three identifier fields enter, with no notice surface and no consent surface anywhere in the codebase. Open by design is correct for registration, so the finding is about notice and basis, not access control."
+      },
+      "review": [
+        {
+          "action": "mark changed",
+          "article": "IR 23",
+          "before": "defensible",
+          "after": "right",
+          "why": "class A: the pairing rule as corrected. IR 23 details the same information-security duty LAW 19 turns on here, so it takes the same mark. Mohannad already ruled this way on point 3, and the draft itself pairs them right on points 13, 15, 16, 19 and 20."
+        }
+      ],
+      "reviewed": true,
+      "confirmed": "in full, one at a time"
+    },
+    {
+      "finding_ref": "POST /add/<id> at app/__init__.py:127",
+      "right": [
+        {
+          "doc": "LAW",
+          "article": 19,
+          "why": "The founder says the signed-in user is checked inside the handler, which is precisely the technical measure this article requires; the point is weighed against it and satisfied."
+        },
+        {
+          "doc": "IR",
+          "article": 23,
+          "why": "The Regulation's information-security duty for a route that ties basket activity to an identified account."
+        },
+        {
+          "doc": "LAW",
+          "article": 6,
+          "paragraph": 2,
+          "why": "The founder answered checked_elsewhere for this route -- 'Checked inside the handler with current_user' -- so basket activity is for a signed-in customer, resting on the contract basis they claim, since no consent is collected anywhere."
+        },
+        {
+          "doc": "LAW",
+          "article": 11,
+          "why": "What is recorded against the account here must be directly related to the controller's purpose and limited to the minimum necessary."
+        }
+      ],
+      "defensible": [
+        {
+          "doc": "LAW",
+          "article": 5,
+          "paragraph": 1,
+          "why": "The consent gate, satisfied nowhere in this repo; labelled on its own point."
+        },
+        {
+          "doc": "LAW",
+          "article": 13,
+          "why": "Notice duties, which attach at registration rather than at every authenticated action."
+        },
+        {
+          "doc": "IR",
+          "article": 4,
+          "paragraph": 1,
+          "why": "The same informing duty in its Regulation form."
+        },
+        {
+          "doc": "LAW",
+          "article": 10,
+          "why": "Processing only for the purposes for which data was collected, which basket activity engages at the edges."
+        },
+        {
+          "doc": "IR",
+          "article": 33,
+          "paragraph": 5,
+          "why": "This processing activity belongs in the record of processing activities."
+        }
+      ],
+      "notes": "Thin evidence: a route path and an answer that resolves the flagged concern. The founder says current_user is checked inside the handler where the scan could not see it, so on the access-control axis this point is satisfied, not violated. It is labelled for completeness; a reviewer has little to weigh beyond confirming the claim.",
+      "drafted": {
+        "right": [
+          {
+            "doc": "LAW",
+            "article": 19,
+            "why": "The founder says the signed-in user is checked inside the handler, which is precisely the technical measure this article requires; the point is weighed against it and satisfied."
+          },
+          {
+            "doc": "IR",
+            "article": 23,
+            "why": "The Regulation's information-security duty for a route that ties basket activity to an identified account."
+          },
+          {
+            "doc": "LAW",
+            "article": 6,
+            "paragraph": 2,
+            "why": "Basket activity for a signed-in customer rests on the contract basis the founder claims, since no consent is collected anywhere."
+          },
+          {
+            "doc": "LAW",
+            "article": 11,
+            "why": "What is recorded against the account here must be directly related to the controller's purpose and limited to the minimum necessary."
+          }
+        ],
+        "defensible": [
+          {
+            "doc": "LAW",
+            "article": 5,
+            "paragraph": 1,
+            "why": "The consent gate, satisfied nowhere in this repo; labelled on its own point."
+          },
+          {
+            "doc": "LAW",
+            "article": 13,
+            "why": "Notice duties, which attach at registration rather than at every authenticated action."
+          },
+          {
+            "doc": "IR",
+            "article": 4,
+            "paragraph": 1,
+            "why": "The same informing duty in its Regulation form."
+          },
+          {
+            "doc": "LAW",
+            "article": 10,
+            "why": "Processing only for the purposes for which data was collected, which basket activity engages at the edges."
+          },
+          {
+            "doc": "IR",
+            "article": 33,
+            "paragraph": 5,
+            "why": "This processing activity belongs in the record of processing activities."
+          }
+        ],
+        "notes": "Thin evidence: a route path and an answer that resolves the flagged concern. The founder says current_user is checked inside the handler where the scan could not see it, so on the access-control axis this point is satisfied, not violated. It is labelled for completeness; a reviewer has little to weigh beyond confirming the claim."
+      },
+      "review": [
+        {
+          "action": "reason reworded",
+          "mark": "right",
+          "article": "LAW 6(2)",
+          "before": "Basket activity for a signed-in customer rests on the contract basis the founder claims, since no consent is collected anywhere.",
+          "after": "The founder answered checked_elsewhere for this route -- 'Checked inside the handler with current_user' -- so basket activity is for a signed-in customer, resting on the contract basis they claim, since no consent is collected anywhere.",
+          "why": "Mohannad: cite the founder's actual answer rather than an inference. The state carries it as endpoint_auth.item_3; the marker guessed and happened to be right. Marks unchanged."
+        }
+      ],
+      "reviewed": true,
+      "confirmed": "in a batch of points with nothing to change"
+    },
+    {
+      "finding_ref": "GET /search at app/__init__.py:174",
+      "right": [
+        {
+          "doc": "LAW",
+          "article": 19,
+          "why": "An unauthenticated route that accepts query input is weighed against the duty to take the necessary organisational and technical measures. What the search reads is not in the state -- only the route, auth_required false and fields_accepted ['query'] -- and the duty attaches whatever it reads."
+        },
+        {
+          "doc": "IR",
+          "article": 23,
+          "why": "The Regulation's information-security duty, including limiting the security risks of a personal data breach, for an open query path."
+        },
+        {
+          "doc": "LAW",
+          "article": 11,
+          "why": "Whatever the search collects and logs from the query must be directly related to the controller's purposes and limited to the minimum necessary."
+        },
+        {
+          "doc": "LAW",
+          "article": 13,
+          "why": "Assumed, not shown: the state gives only fields_accepted ['query'], so that the query is Personal Data is an assumption about this route rather than a fact in the evidence. It is a well-founded one -- LAW 1(4) defines Personal Data as any data that may lead to identifying an individual specifically, or that may directly or indirectly make it possible to identify an individual, and a search query tied to the person who typed it plausibly meets that. On that assumption the query is collected directly from the data subject, so the informing duties attach at this endpoint."
+        },
+        {
+          "doc": "IR",
+          "article": 4,
+          "paragraph": 1,
+          "why": "The Regulation's detail of that informing duty, on the same assumption and the same LAW 1(4) reading: LAW 1(4) defines Personal Data as any data that may lead to identifying an individual specifically, or that may directly or indirectly make it possible to identify an individual. It takes the same mark as LAW 13 because it details the very duty this point turns on."
+        }
+      ],
+      "defensible": [
+        {
+          "doc": "LAW",
+          "article": 15,
+          "why": "If an open search can surface personal data to an anonymous caller, that is a Disclosure needing one of the listed gateways; nothing in the evidence shows it does."
+        },
+        {
+          "doc": "IR",
+          "article": 20,
+          "why": "The Regulation's disclosure controls, including limiting disclosure to the minimum necessary."
+        },
+        {
+          "doc": "LAW",
+          "article": 16,
+          "why": "Prohibits disclosures that violate the privacy of an individual other than the data subject."
+        },
+        {
+          "doc": "LAW",
+          "article": 5,
+          "paragraph": 1,
+          "why": "The consent gate, labelled on its own point in this set."
+        }
+      ],
+      "notes": "Thin evidence: only the route and open by design. Labelled on the assumption that a shop search queries products and collects the query text, so the duties are security, minimisation and notice. If the search can return customer records, LAW 15 and IR 20 move from defensible to right and this becomes the most serious point in the repo. Worth an explicit clarifying question to the founder.",
+      "drafted": {
+        "right": [
+          {
+            "doc": "LAW",
+            "article": 19,
+            "why": "An unauthenticated route that accepts query input and reads from the product and user store is weighed against the duty to take the necessary technical and organisational measures."
+          },
+          {
+            "doc": "IR",
+            "article": 23,
+            "why": "The Regulation's information-security duty, including limiting the security risks of a personal data breach, for an open query path."
+          },
+          {
+            "doc": "LAW",
+            "article": 11,
+            "why": "Whatever the search collects and logs from the query must be directly related to the controller's purposes and limited to the minimum necessary."
+          },
+          {
+            "doc": "LAW",
+            "article": 13,
+            "why": "Search terms arriving from the data subject are collected directly, so the informing duties attach."
+          },
+          {
+            "doc": "IR",
+            "article": 4,
+            "paragraph": 1,
+            "why": "The Regulation's detail of that informing duty."
+          }
+        ],
+        "defensible": [
+          {
+            "doc": "LAW",
+            "article": 15,
+            "why": "If an open search can surface personal data to an anonymous caller, that is a Disclosure needing one of the listed gateways; nothing in the evidence shows it does."
+          },
+          {
+            "doc": "IR",
+            "article": 20,
+            "why": "The Regulation's disclosure controls, including limiting disclosure to the minimum necessary."
+          },
+          {
+            "doc": "LAW",
+            "article": 16,
+            "why": "Prohibits disclosures that violate the privacy of an individual other than the data subject."
+          },
+          {
+            "doc": "LAW",
+            "article": 5,
+            "paragraph": 1,
+            "why": "The consent gate, labelled on its own point in this set."
+          }
+        ],
+        "notes": "Thin evidence: only the route and open by design. Labelled on the assumption that a shop search queries products and collects the query text, so the duties are security, minimisation and notice. If the search can return customer records, LAW 15 and IR 20 move from defensible to right and this becomes the most serious point in the repo. Worth an explicit clarifying question to the founder."
+      },
+      "review": [
+        {
+          "action": "reason reworded",
+          "mark": "right",
+          "article": "LAW 19",
+          "before": "An unauthenticated route that accepts query input and reads from the product and user store is weighed against the duty to take the necessary technical and organisational measures.",
+          "after": "An unauthenticated route that accepts query input is weighed against the duty to take the necessary organisational and technical measures. What the search reads is not in the state -- only the route, auth_required false and fields_accepted ['query'] -- and the duty attaches whatever it reads.",
+          "why": "Mohannad: drop 'reads from the product and user store', which the state does not show. LAW 19 stays right: an unauthenticated route accepting input is weighed against the security duty whatever it reads."
+        },
+        {
+          "action": "reason reworded",
+          "mark": "right",
+          "article": "LAW 13",
+          "before": "Search terms arriving from the data subject are collected directly, so the informing duties attach.",
+          "after": "Assumed, not shown: the state gives only fields_accepted ['query'], so that the query is Personal Data is an assumption about this route rather than a fact in the evidence. It is a well-founded one -- LAW 1(4) defines Personal Data as any data that may lead to identifying an individual specifically, or that may directly or indirectly make it possible to identify an individual, and a search query tied to the person who typed it plausibly meets that. On that assumption the query is collected directly from the data subject, so the informing duties attach at this endpoint.",
+          "why": "Mohannad, point 16 option (a): keep LAW 13 and IR 4(1) right, but say in the reason that the premise is an assumption, and give the legal basis for it. Consistent with the ruling on points 19 and 20: a genuinely unknown fact is when the Judge most needs the article."
+        },
+        {
+          "action": "reason reworded",
+          "mark": "right",
+          "article": "IR 4(1)",
+          "before": "The Regulation's detail of that informing duty.",
+          "after": "The Regulation's detail of that informing duty, on the same assumption and the same LAW 1(4) reading: LAW 1(4) defines Personal Data as any data that may lead to identifying an individual specifically, or that may directly or indirectly make it possible to identify an individual. It takes the same mark as LAW 13 because it details the very duty this point turns on.",
+          "why": "Mohannad, point 16 option (a): same wording change as LAW 13, and the pairing rule as corrected keeps the two marks together."
+        }
+      ],
+      "reviewed": true,
+      "confirmed": "in full, one at a time"
+    },
+    {
+      "finding_ref": "POST /create-checkout-session at app/__init__.py:190",
+      "right": [
+        {
+          "doc": "LAW",
+          "article": 29,
+          "why": "The transfer and disclosure gate for personal data leaving the Kingdom, weighed at the line where the hand-off happens: a permitted purpose under paragraph 1 and every condition in paragraph 2. That data sent to Stripe leaves the Kingdom is established by the founder's answer; that this endpoint is what sends customer data to Stripe is inferred from its role in checkout."
+        },
+        {
+          "doc": "LAW",
+          "article": 8,
+          "why": "The checkout call is the controller handing data to a Processor that must give the necessary guarantees and be monitored."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 4,
+          "why": "The appropriate safeguards that must be in place for the transfer this endpoint performs."
+        },
+        {
+          "doc": "LAW",
+          "article": 13,
+          "paragraph": 4,
+          "why": "Data subjects must be told the entities their data is disclosed to and whether it is transferred, disclosed or processed outside the Kingdom, which is the notice this flow requires. That data sent to Stripe leaves the Kingdom is established by the founder's answer; that this endpoint is what sends customer data to Stripe is inferred from its role in checkout."
+        },
+        {
+          "doc": "LAW",
+          "article": 19,
+          "why": "The founder says the signed-in user is checked before the session is created, which is the technical measure this article requires, and protection is owed during transfer as well."
+        },
+        {
+          "doc": "IR",
+          "article": 23,
+          "why": "The Regulation's information-security duty for this endpoint, detailing the same duty LAW 19 turns on here -- the check before the session is created is the measure both articles require, and protection is owed during transfer as well."
+        },
+        {
+          "doc": "IR",
+          "article": 17,
+          "paragraph": 1,
+          "why": "What the agreement with Stripe must contain, detailing the processor-selection duty LAW 8 turns on at this line, including paragraph 1(e) on a processor subject to another country's regulations. This endpoint is the hand-off to the processor, so the duty is engaged here whatever is labelled on the dependency points."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 2,
+          "why": "Supplies the other purposes that satisfy LAW 29(1)(d) -- providing a service or benefit to the data subject -- for the transfer this endpoint actually performs."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 7,
+          "why": "A risk assessment is required before transferring personal data outside the Kingdom, and this endpoint is where the transfer happens, so the duty is engaged here rather than merely nearby."
+        }
+      ],
+      "defensible": [
+        {
+          "doc": "LAW",
+          "article": 15,
+          "why": "The Disclosure gateway, if the hand-off to Stripe is framed as disclosure rather than as processing by a processor."
+        }
+      ],
+      "notes": "The Stripe dependency points carry the contract and safeguards duties; this point carries the same transfer at the place in the code where it happens, so LAW 29 and the notice duty about leaving the Kingdom lead here. The founder's access-control answer resolves the authentication concern but not the transfer one.",
+      "drafted": {
+        "right": [
+          {
+            "doc": "LAW",
+            "article": 29,
+            "why": "This is the handler that actually sends customer data to Stripe outside the Kingdom, so the permitted purposes and the transfer conditions are weighed at this line."
+          },
+          {
+            "doc": "LAW",
+            "article": 8,
+            "why": "The checkout call is the controller handing data to a Processor that must give the necessary guarantees and be monitored."
+          },
+          {
+            "doc": "TRANSFER",
+            "article": 4,
+            "why": "The appropriate safeguards that must be in place for the transfer this endpoint performs."
+          },
+          {
+            "doc": "LAW",
+            "article": 13,
+            "paragraph": 4,
+            "why": "Data subjects must be told that their data will be transferred, disclosed or processed outside the Kingdom, which is what happens here."
+          },
+          {
+            "doc": "LAW",
+            "article": 19,
+            "why": "The founder says the signed-in user is checked before the session is created, which is the technical measure this article requires, and protection is owed during transfer as well."
+          }
+        ],
+        "defensible": [
+          {
+            "doc": "IR",
+            "article": 17,
+            "paragraph": 1,
+            "why": "What the Stripe agreement must contain; the agreement is labelled right on the Stripe dependency points."
+          },
+          {
+            "doc": "TRANSFER",
+            "article": 7,
+            "why": "A pre-transfer risk assessment covering this flow."
+          },
+          {
+            "doc": "TRANSFER",
+            "article": 2,
+            "why": "The purpose that satisfies LAW 29(1)(d) for this transfer, namely providing a service to the data subject."
+          },
+          {
+            "doc": "IR",
+            "article": 23,
+            "why": "Security controls behind LAW 19."
+          },
+          {
+            "doc": "LAW",
+            "article": 15,
+            "why": "The Disclosure gateway, if the hand-off to Stripe is framed as disclosure rather than as processing by a processor."
+          }
+        ],
+        "notes": "The Stripe dependency points carry the contract and safeguards duties; this point carries the same transfer at the place in the code where it happens, so LAW 29 and the notice duty about leaving the Kingdom lead here. The founder's access-control answer resolves the authentication concern but not the transfer one."
+      },
+      "review": [
+        {
+          "action": "mark changed",
+          "article": "IR 23",
+          "before": "defensible",
+          "after": "right",
+          "why": "class A: the pairing rule as corrected. IR 23 details the same information-security duty LAW 19 turns on here, so it takes the same mark. Mohannad already ruled this way on point 3, and the draft itself pairs them right on points 13, 15, 16, 19 and 20."
+        },
+        {
+          "action": "mark changed",
+          "article": "IR 17(1)",
+          "before": "defensible",
+          "after": "right",
+          "why": "class B: a mark may not be lowered because the duty is labelled right on another point. The transfer and the hand-off to the processor happen at THIS line, so each duty is engaged here on its own terms."
+        },
+        {
+          "action": "mark changed",
+          "article": "TRANSFER 2",
+          "before": "defensible",
+          "after": "right",
+          "why": "class B: a mark may not be lowered because the duty is labelled right on another point. The transfer and the hand-off to the processor happen at THIS line, so each duty is engaged here on its own terms."
+        },
+        {
+          "action": "mark changed",
+          "article": "TRANSFER 7",
+          "before": "defensible",
+          "after": "right",
+          "why": "class B: a mark may not be lowered because the duty is labelled right on another point. The transfer and the hand-off to the processor happen at THIS line, so each duty is engaged here on its own terms."
+        },
+        {
+          "action": "reason reworded",
+          "mark": "right",
+          "article": "LAW 29",
+          "before": "This is the handler that actually sends customer data to Stripe outside the Kingdom, so the permitted purposes and the transfer conditions are weighed at this line.",
+          "after": "The transfer and disclosure gate for personal data leaving the Kingdom, weighed at the line where the hand-off happens: a permitted purpose under paragraph 1 and every condition in paragraph 2. That data sent to Stripe leaves the Kingdom is established by the founder's answer; that this endpoint is what sends customer data to Stripe is inferred from its role in checkout.",
+          "why": "Mohannad: state what is established and what is inferred, as on point 16. The state shows fields_accepted ['price_ids'] for this route, so the customer-data premise is an inference from the endpoint's role; the destination is the founder's own answer. Mark unchanged."
+        },
+        {
+          "action": "reason reworded",
+          "mark": "right",
+          "article": "LAW 13(4)",
+          "before": "Data subjects must be told that their data will be transferred, disclosed or processed outside the Kingdom, which is what happens here.",
+          "after": "Data subjects must be told the entities their data is disclosed to and whether it is transferred, disclosed or processed outside the Kingdom, which is the notice this flow requires. That data sent to Stripe leaves the Kingdom is established by the founder's answer; that this endpoint is what sends customer data to Stripe is inferred from its role in checkout.",
+          "why": "Mohannad: the same clause on LAW 13(4), which rested on the same premise. Mark unchanged."
+        }
+      ],
+      "reviewed": true,
+      "confirmed": "in full, one at a time"
+    },
+    {
+      "finding_ref": "POST /stripe-webhook at app/__init__.py:208",
+      "right": [
+        {
+          "doc": "LAW",
+          "article": 10,
+          "why": "A webhook receives personal data about the payer from Stripe rather than from the data subject, which is the indirect collection this article restricts to listed situations."
+        },
+        {
+          "doc": "IR",
+          "article": 15,
+          "paragraph": 1,
+          "why": "The conditions on processing data collected from a source other than the data subject: necessary and proportionate to the purpose, and not affecting the data subject's rights."
+        },
+        {
+          "doc": "IR",
+          "article": 4,
+          "paragraph": 3,
+          "why": "When data is collected from a party other than the data subject, the controller must inform them within thirty days, including the categories of data and the source."
+        },
+        {
+          "doc": "LAW",
+          "article": 19,
+          "why": "A public POST endpoint that writes payment outcomes into the application must be protected by the necessary technical measures, signature verification being the obvious one."
+        },
+        {
+          "doc": "IR",
+          "article": 23,
+          "why": "The Regulation's information-security duty for that endpoint."
+        }
+      ],
+      "defensible": [
+        {
+          "doc": "LAW",
+          "article": 8,
+          "why": "Stripe's processor obligations, labelled right on the dependency points."
+        },
+        {
+          "doc": "LAW",
+          "article": 29,
+          "why": "The return leg of a cross-border flow whose outbound leg is labelled on the checkout endpoint."
+        },
+        {
+          "doc": "LAW",
+          "article": 13,
+          "why": "The at-collection informing duty, which applies to direct collection; IR 4(3) is the indirect-collection counterpart."
+        },
+        {
+          "doc": "LAW",
+          "article": 14,
+          "why": "Accuracy of data accepted from a third party before it is processed."
+        },
+        {
+          "doc": "IR",
+          "article": 18,
+          "why": "Controls where data is processed for a purpose other than the one it was collected for."
+        }
+      ],
+      "notes": "No founder answers for this endpoint: Agent 2's five-question limit cut it, which is recorded as a finding. That this route exchanges payer data with Stripe rests on the state, not on the route name: third_party_sdks carries stripe twice, at Pipfile:22 and requirements.txt:34, both with purpose_guess 'payments', and the founder answered outside_saudi_arabia for both -- 'Outside Saudi Arabia (United States and Ireland, Stripe's default)'. So the indirect-collection articles rest on evidence, and LAW 29 on the return leg is better founded than a route-name inference would be. What remains genuinely unknown is what the handler does with what it receives; if it carries no personal data at all, the indirect-collection articles drop out and only the security pair remains.",
+      "drafted": {
+        "right": [
+          {
+            "doc": "LAW",
+            "article": 10,
+            "why": "A webhook receives personal data about the payer from Stripe rather than from the data subject, which is the indirect collection this article restricts to listed situations."
+          },
+          {
+            "doc": "IR",
+            "article": 15,
+            "paragraph": 1,
+            "why": "The conditions on processing data collected from a source other than the data subject: necessary and proportionate to the purpose, and not affecting the data subject's rights."
+          },
+          {
+            "doc": "IR",
+            "article": 4,
+            "paragraph": 3,
+            "why": "When data is collected from a party other than the data subject, the controller must inform them within thirty days, including the categories of data and the source."
+          },
+          {
+            "doc": "LAW",
+            "article": 19,
+            "why": "A public POST endpoint that writes payment outcomes into the application must be protected by the necessary technical measures, signature verification being the obvious one."
+          },
+          {
+            "doc": "IR",
+            "article": 23,
+            "why": "The Regulation's information-security duty for that endpoint."
+          }
+        ],
+        "defensible": [
+          {
+            "doc": "LAW",
+            "article": 8,
+            "why": "Stripe's processor obligations, labelled right on the dependency points."
+          },
+          {
+            "doc": "LAW",
+            "article": 29,
+            "why": "The return leg of a cross-border flow whose outbound leg is labelled on the checkout endpoint."
+          },
+          {
+            "doc": "LAW",
+            "article": 13,
+            "why": "The at-collection informing duty, which applies to direct collection; IR 4(3) is the indirect-collection counterpart."
+          },
+          {
+            "doc": "LAW",
+            "article": 14,
+            "why": "Accuracy of data accepted from a third party before it is processed."
+          },
+          {
+            "doc": "IR",
+            "article": 18,
+            "why": "Controls where data is processed for a purpose other than the one it was collected for."
+          }
+        ],
+        "notes": "No founder answers for this endpoint. Labelled on what a Stripe webhook necessarily is: an unauthenticated public route that receives payer data from a third party. Both of those readings are inferences from the route name, not from evidence in the file, so if the handler turns out to carry no personal data the indirect-collection articles drop out and only the security pair remains."
+      },
+      "review": [
+        {
+          "action": "note added",
+          "after": "Two pairing mismatches on this point were put to Mohannad as class B and are held as drafted, because the classification was wrong. LAW 13 defensible under IR 4(3) right is correct: LAW 13's lead-in reads 'When collecting Personal Data directly from the Data Subject', and a Stripe webhook receives payer data from Stripe, so LAW 13's own condition is not met while IR 4(3), the indirect-collection counterpart, is. IR 18 defensible under LAW 10 right is correct too: LAW 10's lead-in carries two rules, collect directly and process only for the collection purpose. IR 15(1), already right here, details the first; IR 18 details the second, which this point does not turn on. Both are the corrected pairing rule, not class B.",
+          "why": "Reclassified before applying: these two read as ownership-based in the summary, but the reasons given are route-not-taken arguments, which the corrected rule allows. Marks unchanged; no mark was levelled up on this point."
+        },
+        {
+          "action": "note reworded",
+          "before": "No founder answers for this endpoint. Labelled on what a Stripe webhook necessarily is: an unauthenticated public route that receives payer data from a third party. Both of those readings are inferences from the route name, not from evidence in the file, so if the handler turns out to carry no personal data the indirect-collection articles drop out and only the security pair remains. Two pairing mismatches on this point were put to Mohannad as class B and are held as drafted, because the classification was wrong. LAW 13 defensible under IR 4(3) right is correct: LAW 13's lead-in reads 'When collecting Personal Data directly from the Data Subject', and a Stripe webhook receives payer data from Stripe, so LAW 13's own condition is not met while IR 4(3), the indirect-collection counterpart, is. IR 18 defensible under LAW 10 right is correct too: LAW 10's lead-in carries two rules, collect directly and process only for the collection purpose. IR 15(1), already right here, details the first; IR 18 details the second, which this point does not turn on. Both are the corrected pairing rule, not class B.",
+          "after": "No founder answers for this endpoint: Agent 2's five-question limit cut it, which is recorded as a finding. That this route exchanges payer data with Stripe rests on the state, not on the route name: third_party_sdks carries stripe twice, at Pipfile:22 and requirements.txt:34, both with purpose_guess 'payments', and the founder answered outside_saudi_arabia for both -- 'Outside Saudi Arabia (United States and Ireland, Stripe's default)'. So the indirect-collection articles rest on evidence, and LAW 29 on the return leg is better founded than a route-name inference would be. What remains genuinely unknown is what the handler does with what it receives; if it carries no personal data at all, the indirect-collection articles drop out and only the security pair remains.",
+          "why": "Mohannad: cite the cross-evidence so the payer-data premise rests on the state rather than the route name. Marks unchanged."
+        }
+      ],
+      "reviewed": true,
+      "confirmed": "in full, one at a time"
+    },
+    {
+      "finding_ref": "POST /admin/add at app/admin/routes.py:22",
+      "right": [
+        {
+          "doc": "LAW",
+          "article": 19,
+          "why": "An administrative write route with no access control the scanner recognised, and the founder was not asked about it, is weighed against the duty to take all necessary organisational, administrative and technical measures."
+        },
+        {
+          "doc": "IR",
+          "article": 23,
+          "why": "The Regulation's information-security duty, including adopting National Cybersecurity Authority controls or recognised equivalents, for the admin surface."
+        },
+        {
+          "doc": "LAW",
+          "article": 41,
+          "why": "Anyone engaged in processing must protect the confidentiality of personal data, which is the duty staff access to an admin route is measured against."
+        }
+      ],
+      "defensible": [
+        {
+          "doc": "LAW",
+          "article": 13,
+          "why": "Informing duties, if what this route adds includes personal data rather than catalogue records."
+        },
+        {
+          "doc": "IR",
+          "article": 4,
+          "paragraph": 1,
+          "why": "The Regulation's form of that informing duty."
+        },
+        {
+          "doc": "LAW",
+          "article": 31,
+          "why": "Administrative processing activities belong in the record of processing activities."
+        },
+        {
+          "doc": "IR",
+          "article": 33,
+          "paragraph": 5,
+          "why": "The Regulation's detail of that record, including categories of data and recipients."
+        },
+        {
+          "doc": "LAW",
+          "article": 5,
+          "paragraph": 1,
+          "why": "The basis for whatever this route creates."
+        }
+      ],
+      "notes": "The thinnest point in this set. The evidence is a route path in an admin blueprint, with no founder answer, no linked personal data field and no snippet, so it is not even established that personal data passes through it. Only three right articles, all about protecting and restricting access to the admin surface, which holds whether or not the route itself handles customer data. Flagging this as low confidence: it needs a clarifying question before it is worth scoring.",
+      "drafted": {
+        "right": [
+          {
+            "doc": "LAW",
+            "article": 19,
+            "why": "An administrative write route with no stated access control is weighed against the duty to take all necessary organisational, administrative and technical measures."
+          },
+          {
+            "doc": "IR",
+            "article": 23,
+            "why": "The Regulation's information-security duty, including adopting National Cybersecurity Authority controls or recognised equivalents, for the admin surface."
+          },
+          {
+            "doc": "LAW",
+            "article": 41,
+            "why": "Anyone engaged in processing must protect the confidentiality of personal data, which is the duty staff access to an admin route is measured against."
+          }
+        ],
+        "defensible": [
+          {
+            "doc": "LAW",
+            "article": 13,
+            "why": "Informing duties, if what this route adds includes personal data rather than catalogue records."
+          },
+          {
+            "doc": "IR",
+            "article": 4,
+            "paragraph": 1,
+            "why": "The Regulation's form of that informing duty."
+          },
+          {
+            "doc": "LAW",
+            "article": 31,
+            "why": "Administrative processing activities belong in the record of processing activities."
+          },
+          {
+            "doc": "IR",
+            "article": 33,
+            "paragraph": 5,
+            "why": "The Regulation's detail of that record, including categories of data and recipients."
+          },
+          {
+            "doc": "LAW",
+            "article": 5,
+            "paragraph": 1,
+            "why": "The basis for whatever this route creates."
+          }
+        ],
+        "notes": "The thinnest point in this set. The evidence is a route path in an admin blueprint, with no founder answer, no linked personal data field and no snippet, so it is not even established that personal data passes through it. Only three right articles, all about protecting and restricting access to the admin surface, which holds whether or not the route itself handles customer data. Flagging this as low confidence: it needs a clarifying question before it is worth scoring."
+      },
+      "review": [
+        {
+          "action": "reason reworded",
+          "mark": "right",
+          "article": "LAW 19",
+          "before": "An administrative write route with no stated access control is weighed against the duty to take all necessary organisational, administrative and technical measures.",
+          "after": "An administrative write route with no access control the scanner recognised, and the founder was not asked about it, is weighed against the duty to take all necessary organisational, administrative and technical measures.",
+          "why": "Mohannad: the marks stand, the premise is softened. auth_required: false means no access control the scanner recognised -- a custom decorator, a before_request hook or a gateway all read as false -- and Agent 2 never asked, because its question covers at most five routes and these were cut. Consistent with point 4: there the state positively showed a guard, so security was satisfied; here it is genuinely unknown, which is when the Judge most needs the article."
+        }
+      ],
+      "reviewed": true,
+      "confirmed": "by a standing decision taken out of order"
+    },
+    {
+      "finding_ref": "POST /admin/edit/<string:type>/<int:id> at app/admin/routes.py:42",
+      "right": [
+        {
+          "doc": "LAW",
+          "article": 19,
+          "why": "A route that edits arbitrary record types by id, with no access control the scanner recognised and no founder answer, is weighed against the duty to take all necessary organisational, administrative and technical measures."
+        },
+        {
+          "doc": "IR",
+          "article": 23,
+          "why": "The Regulation's information-security duty for that admin surface."
+        },
+        {
+          "doc": "LAW",
+          "article": 14,
+          "why": "Personal data may not be processed without sufficient steps to verify its accuracy, completeness and timeliness, which is what an unconstrained edit route puts in issue."
+        },
+        {
+          "doc": "LAW",
+          "article": 17,
+          "paragraph": 1,
+          "why": "Amendments made here must be notified to every entity the data was transferred to."
+        },
+        {
+          "doc": "IR",
+          "article": 22,
+          "why": "The Regulation's correction duties, including documenting all updates made to personal data and notifying parties it was previously disclosed to."
+        }
+      ],
+      "defensible": [
+        {
+          "doc": "LAW",
+          "article": 41,
+          "why": "Staff handling records through this route owe confidentiality even after their relationship with the controller ends."
+        },
+        {
+          "doc": "IR",
+          "article": 33,
+          "paragraph": 5,
+          "why": "The record of processing activities, which must be kept accurate and up to date."
+        },
+        {
+          "doc": "IR",
+          "article": 7,
+          "why": "The data subject's right to request correction, which an admin edit path is one way of serving."
+        },
+        {
+          "doc": "LAW",
+          "article": 4,
+          "paragraph": 4,
+          "why": "The right to request correcting, completing or updating personal data."
+        }
+      ],
+      "notes": "No founder answer. The type parameter means this route can reach user records as well as products, which is why the accuracy and correction articles are right here and not on POST /admin/add; that is an inference from the route signature. If it turns out to edit catalogue data only, LAW 14, LAW 17 and IR 22 drop to defensible and the point becomes the same as the /admin/add one.",
+      "drafted": {
+        "right": [
+          {
+            "doc": "LAW",
+            "article": 19,
+            "why": "A route that edits arbitrary record types by id with no stated access control is weighed against the duty to take all necessary organisational, administrative and technical measures."
+          },
+          {
+            "doc": "IR",
+            "article": 23,
+            "why": "The Regulation's information-security duty for that admin surface."
+          },
+          {
+            "doc": "LAW",
+            "article": 14,
+            "why": "Personal data may not be processed without sufficient steps to verify its accuracy, completeness and timeliness, which is what an unconstrained edit route puts in issue."
+          },
+          {
+            "doc": "LAW",
+            "article": 17,
+            "paragraph": 1,
+            "why": "Amendments made here must be notified to every entity the data was transferred to."
+          },
+          {
+            "doc": "IR",
+            "article": 22,
+            "why": "The Regulation's correction duties, including documenting all updates made to personal data and notifying parties it was previously disclosed to."
+          }
+        ],
+        "defensible": [
+          {
+            "doc": "LAW",
+            "article": 41,
+            "why": "Staff handling records through this route owe confidentiality even after their relationship with the controller ends."
+          },
+          {
+            "doc": "IR",
+            "article": 33,
+            "paragraph": 5,
+            "why": "The record of processing activities, which must be kept accurate and up to date."
+          },
+          {
+            "doc": "IR",
+            "article": 7,
+            "why": "The data subject's right to request correction, which an admin edit path is one way of serving."
+          },
+          {
+            "doc": "LAW",
+            "article": 4,
+            "paragraph": 4,
+            "why": "The right to request correcting, completing or updating personal data."
+          }
+        ],
+        "notes": "No founder answer. The type parameter means this route can reach user records as well as products, which is why the accuracy and correction articles are right here and not on POST /admin/add; that is an inference from the route signature. If it turns out to edit catalogue data only, LAW 14, LAW 17 and IR 22 drop to defensible and the point becomes the same as the /admin/add one."
+      },
+      "review": [
+        {
+          "action": "reason reworded",
+          "mark": "right",
+          "article": "LAW 19",
+          "before": "A route that edits arbitrary record types by id with no stated access control is weighed against the duty to take all necessary organisational, administrative and technical measures.",
+          "after": "A route that edits arbitrary record types by id, with no access control the scanner recognised and no founder answer, is weighed against the duty to take all necessary organisational, administrative and technical measures.",
+          "why": "Mohannad: the marks stand, the premise is softened. auth_required: false means no access control the scanner recognised -- a custom decorator, a before_request hook or a gateway all read as false -- and Agent 2 never asked, because its question covers at most five routes and these were cut. Consistent with point 4: there the state positively showed a guard, so security was satisfied; here it is genuinely unknown, which is when the Judge most needs the article."
+        }
+      ],
+      "reviewed": true,
+      "confirmed": "by a standing decision taken out of order"
+    },
+    {
+      "finding_ref": "no consent mechanism found",
+      "right": [
+        {
+          "doc": "LAW",
+          "article": 5,
+          "paragraph": 1,
+          "why": "The article this point exists for: except in the cases stated in the Law, personal data may not be processed without the consent of the data subject."
+        },
+        {
+          "doc": "IR",
+          "article": 11,
+          "why": "Every condition a consent would have to meet, including documenting it through means allowing future verification and taking a separate consent for each purpose; nothing in the codebase does any of it."
+        },
+        {
+          "doc": "LAW",
+          "article": 6,
+          "why": "The four cases that dispense with consent, which is what the founder is relying on and what a reviewer must test against each named purpose in turn."
+        },
+        {
+          "doc": "LAW",
+          "article": 13,
+          "why": "Even where an exception carries the processing, the data subject must still be informed of the legal basis and purpose at collection, and the same absence of any user-facing surface points at this too."
+        },
+        {
+          "doc": "IR",
+          "article": 4,
+          "paragraph": 1,
+          "why": "The Regulation's detail of the same at-collection informing duty LAW 13 turns on here: no user-facing surface exists anywhere in this codebase, so both are engaged and both take the same mark."
+        }
+      ],
+      "defensible": [
+        {
+          "doc": "LAW",
+          "article": 7,
+          "why": "Consent may not be made a condition of service; a real consent-regime duty, but nothing here is conditioned on a consent that does not exist."
+        },
+        {
+          "doc": "LAW",
+          "article": 12,
+          "why": "The privacy policy, the other user-facing surface missing from this codebase."
+        },
+        {
+          "doc": "LAW",
+          "article": 10,
+          "paragraph": 1,
+          "why": "Consent as the gateway for collecting from another source or for a new purpose."
+        },
+        {
+          "doc": "IR",
+          "article": 16,
+          "why": "Legitimate interest, including the documented balancing assessment, as the fallback basis if contract does not carry every purpose."
+        },
+        {
+          "doc": "IR",
+          "article": 12,
+          "why": "A real duty in the consent regime, but not the one this point turns on. IR 12(2) makes withdrawal procedures a condition of REQUESTING consent -- 'Before requesting consent from the Data Subject, the Controller shall establish procedures that allow for the withdrawal' -- and IR 12(5) says withdrawal 'shall not affect the Processing of Personal Data that is based on another legal bases'. This founder relies on contract_or_law and never requests consent, so the precondition is not reached. IR 11 stays right because this point's subject is the consent gap itself and IR 11 states what a valid consent would have to be; IR 12 presupposes a consent to withdraw, and there is none."
+        }
+      ],
+      "notes": "This point has no evidence rows at all; it is an absence. Labelled from the founder answers carried on the three identifier fields, where consent is not asked, not checked and not stored, and the claimed basis is contract or law. LAW 6 is deliberately left unqualified here, unlike on the field points where paragraph 2 is named, because this point asks whether any exception covers every purpose, not just whether the one the founder named covers the fields.",
+      "drafted": {
+        "right": [
+          {
+            "doc": "LAW",
+            "article": 5,
+            "paragraph": 1,
+            "why": "The article this point exists for: except in the cases stated in the Law, personal data may not be processed without the consent of the data subject."
+          },
+          {
+            "doc": "IR",
+            "article": 11,
+            "why": "Every condition a consent would have to meet, including documenting it through means allowing future verification and taking a separate consent for each purpose; nothing in the codebase does any of it."
+          },
+          {
+            "doc": "LAW",
+            "article": 6,
+            "why": "The four cases that dispense with consent, which is what the founder is relying on and what a reviewer must test against each named purpose in turn."
+          },
+          {
+            "doc": "IR",
+            "article": 12,
+            "why": "Withdrawal procedures must be established before consent is requested and be as easy as giving it, which cannot be true where no mechanism exists at all."
+          },
+          {
+            "doc": "LAW",
+            "article": 13,
+            "why": "Even where an exception carries the processing, the data subject must still be informed of the legal basis and purpose at collection, and the same absence of any user-facing surface points at this too."
+          }
+        ],
+        "defensible": [
+          {
+            "doc": "LAW",
+            "article": 7,
+            "why": "Consent may not be made a condition of service; a real consent-regime duty, but nothing here is conditioned on a consent that does not exist."
+          },
+          {
+            "doc": "LAW",
+            "article": 12,
+            "why": "The privacy policy, the other user-facing surface missing from this codebase."
+          },
+          {
+            "doc": "IR",
+            "article": 4,
+            "paragraph": 1,
+            "why": "The Regulation's informing duty, the detail behind LAW 13."
+          },
+          {
+            "doc": "LAW",
+            "article": 10,
+            "paragraph": 1,
+            "why": "Consent as the gateway for collecting from another source or for a new purpose."
+          },
+          {
+            "doc": "IR",
+            "article": 16,
+            "why": "Legitimate interest, including the documented balancing assessment, as the fallback basis if contract does not carry every purpose."
+          }
+        ],
+        "notes": "This point has no evidence rows at all; it is an absence. Labelled from the founder answers carried on the three identifier fields, where consent is not asked, not checked and not stored, and the claimed basis is contract or law. LAW 6 is deliberately left unqualified here, unlike on the field points where paragraph 2 is named, because this point asks whether any exception covers every purpose, not just whether the one the founder named covers the fields."
+      },
+      "review": [
+        {
+          "action": "mark changed",
+          "article": "IR 4(1)",
+          "before": "defensible",
+          "after": "right",
+          "why": "class D: LAW 13 / IR 4(1) is the pair the rule was stated about, and IR 4(1) details the same at-collection informing duty this point turns on."
+        },
+        {
+          "action": "mark changed",
+          "article": "IR 12",
+          "before": "right",
+          "after": "defensible",
+          "why": "Mohannad, point 21: class C under the corrected pairing rule, and consistent with clean_shop, where the basis IS consent and consent IS requested yet IR 12 is defensible on points 1, 3 and 7. Marking it right on the one repo that never requests consent was inverted."
+        }
+      ],
+      "reviewed": true,
+      "confirmed": "in full, one at a time"
+    }
+  ],
+  "findings_for_later": [
+    {
+      "for": "Agent 1",
+      "what": "A custom auth decorator is not recognised, so auth_required reads false on a route that is in fact guarded. Already documented in preflight/STATUS.md under what Flask-O-shop showed, and in EXPECTED.md's Agent 4 notes.",
+      "affects": [
+        "POST /admin/add at app/admin/routes.py:22",
+        "POST /admin/edit/<string:type>/<int:id> at app/admin/routes.py:42"
+      ],
+      "note": "The labels do NOT rest on that decorator: it is in the repo's source, not in the state, so it is not evidence a marker may use (Mohannad's correction rule). It is recorded here only so the two points are read with the limit in view.",
+      "status": "known limit, not to be fixed for this evaluation"
+    },
+    {
+      "for": "Agent 2",
+      "what": "The endpoint_auth question covers at most five routes. On Flask-O-shop those five went to POST /login, /register, /add/<id>, GET /search and /create-checkout-session, in the order Agent 1 found them, so the two admin routes and the Stripe webhook were never asked about -- while /login, a route whose openness is never in doubt, was.",
+      "suggestion": "Order the routes before the limit bites: a route that edits or deletes records should be asked about before a login or signup route, whose openness is expected. Today the order is Agent 1's discovery order.",
+      "affects": [
+        "POST /stripe-webhook at app/__init__.py:208",
+        "POST /admin/add at app/admin/routes.py:22",
+        "POST /admin/edit/<string:type>/<int:id> at app/admin/routes.py:42"
+      ],
+      "status": "recorded, not to be fixed now"
+    },
+    {
+      "for": "Agent 2",
+      "what": "GET /search at app/__init__.py:174 was asked whether it needs a sign-in check -- the founder answered open_by_design -- but never what the route can return. Those are different risks. An open route that returns only product records is unremarkable; one that can surface customer records to an anonymous caller is a Disclosure under LAW 15 with no gateway, and would be the most serious point in this repo.",
+      "consequence": "LAW 15 and IR 20 are labelled defensible on that point only because the evidence does not settle it. On the answer 'it can return customer records' both become right, and the point's severity changes with them.",
+      "suggestion": "For a route the founder says is open by design, ask a second part: what kinds of record can it return? The endpoint_auth question's own trigger already found the route, so no new trigger is needed.",
+      "affects": [
+        "GET /search at app/__init__.py:174"
+      ],
+      "raised_by": "the labeller's own uncertainty note, confirmed against the state on 2026-09-22",
+      "status": "recorded, not to be fixed now"
+    },
+    {
+      "for": "Agent 3 (the user's own)",
+      "what": "The consent point -- the one point that exists because consent_signals.found is false -- carries no founder answers in its evidence, although Agent 2 asked the consent_mechanism question and recorded three not_yet answers: not asked, not checked, not stored. build_findings attaches those answers to the three identifier-field points but not to the consent point itself.",
+      "consequence": "A marker reading only the consent point's worksheet sees an absence with nothing to weigh it against. This round's labeller found the answers on the field points and said so in its note, but that was the labeller covering for the gap.",
+      "fix": "build_findings should attach the consent_mechanism answer parts to the consent point's evidence_pointers, as {'key': 'answers', 'index': n, 'part_id': 'ui_prompt' | 'server_check' | 'storage'}. rag/pointers.py already resolves that shape.",
+      "when": "AFTER the evaluation, not during it. It changes legal_points[].evidence, so changing it now would move the input the signed labels were written against.",
+      "affects": [
+        "no consent mechanism found (flask_o_shop)",
+        "the same point on any repo"
+      ],
+      "status": "recorded, deliberately not fixed during the evaluation"
+    }
+  ],
+  "end_of_review_checks": [
+    {
+      "check": "the pairing rule, across all 21 points",
+      "what": "List every point where a Law article and the Regulation article that details it carry different marks, against the 33 hand-approved cross-document pairs in the cross-reference map.",
+      "known": [
+        "clean_shop point 2: LAW 29 right vs TRANSFER 4 and TRANSFER 7 defensible -- deliberate, and already logged as a conflict, not a pairing break"
+      ],
+      "status": "run early: it changes how the remaining points are presented",
+      "result": {
+        "run": "2026-09-22, over all 21 points against the 33 cross-document pairs in rag/cross_refs.py",
+        "found": "29 instances, 12 distinct pairs, 13 of 21 points",
+        "cause": "The pairing rule was introduced during the review, at point 3. The drafting session never had it, and worked on a different scheme: the labeller allocated each duty a home point and marked it defensible on the neighbouring points.",
+        "note": "Points 1, 2, 3, 5 and 6 were confirmed before this audit ran and are affected too. The first pass checked only the pairs that were visible on the point being read, which is why point 5 was reported as pairing-clean when it is not.",
+        "classes": [
+          {
+            "class": "A -- already decided by the point-3 ruling",
+            "pairs": [
+              "LAW 19 right / IR 23 defensible, points 14 and 17"
+            ],
+            "reading": "Exactly the case Mohannad ruled on at point 3, where IR 23 moved to right. The draft itself pairs them right on points 13, 15, 16, 19 and 20, so 14 and 17 are inconsistent with the draft's own practice as well as with the rule."
+          },
+          {
+            "class": "B -- the allocation scheme",
+            "pairs": [
+              "LAW 8 right / IR 17(1) defensible, point 17",
+              "LAW 29 right / TRANSFER 2 defensible, point 17",
+              "LAW 29 right / TRANSFER 7 defensible, point 17",
+              "LAW 13 defensible / IR 4(3) right, point 18",
+              "LAW 10 right / IR 18 defensible, point 18"
+            ],
+            "reading": "The reason given is explicitly about where else the duty is labelled -- 'labelled right on the dependency points'. The mark records which point owns the duty, not whether the article applies, which is the one thing the marking guide says a mark must not do."
+          },
+          {
+            "class": "C -- a gate that is engaged and a detail that is not",
+            "pairs": [
+              "LAW 5(1) right / IR 11 defensible, points 8, 9, 10, 14",
+              "LAW 5(1) right / IR 12 defensible, points 1, 3, 7",
+              "LAW 11 right / IR 19 defensible, points 1, 8, 9, 10",
+              "LAW 18(1) right / IR 8(1) defensible, points 1, 8, 9, 10",
+              "LAW 29 right / TRANSFER 4 defensible, points 2, 5, 6",
+              "LAW 29 right / TRANSFER 7 defensible, points 2, 5, 6"
+            ],
+            "reading": "Substantive, not bookkeeping: the Law article is the gate the point is weighed against, while the Regulation article details a route the founder does not take (consent conditions where they rely on contract; a pre-transfer assessment where nothing is transferred). IR 8(1) defensible under LAW 18 right is also the marking guide's own worked example of a defensible mark."
+          },
+          {
+            "class": "D -- paragraph-level, the pair does not actually hold",
+            "pairs": [
+              "LAW 13 right / IR 4(1) defensible, point 21"
+            ],
+            "reading": "LAW 13 and IR 4(1) are the pair Mohannad named as correctly paired on point 3, so on point 21 this is a real break rather than a paragraph artefact. Kept as its own class because it is the only instance where both sides are the exact articles the rule was stated about."
+          }
+        ],
+        "status": "awaiting one decision per class; no mark changed yet"
+      }
+    },
+    {
+      "check": "reachability: TRANSFER 3 is labelled at article level, but only 3(4) can be delivered",
+      "what": "TRANSFER 3(1), 3(2) and 3(3) are in authority_scope -- the adequacy list is the Competent Authority's own machinery -- so an article-level TRANSFER 3 label can only be met by paragraph 3(4). On clean_shop it is moot, because cross_border_scope excludes the whole Transfer Regulation when every region resolves in_kingdom. It bites on flask_o_shop points 4 and 5 (stripe), where the scope does not fire and 3(4) is the only reachable paragraph.",
+      "affects": [
+        "clean_shop points 2, 5, 6 (moot)",
+        "flask_o_shop points 4 and 5 (live: defensible only, so the strict headline is unaffected)"
+      ],
+      "decision": "marks unchanged; this is a reachability fact for the report, not a labelling error",
+      "status": "to report with the results"
+    }
+  ],
+  "review_rules": [
+    "Pairing rule (Mohannad, point 3, restated at point 21 -- the first statement was too broad): a Law article and the Regulation article detailing it take the same mark WHEN the Regulation article details the same duty this point turns on. They may differ when the Regulation article details a route the founder is not taking -- consent conditions when the basis is contract, a transfer risk assessment when nothing is transferred. The marking guide's own example, IR 8(1) defensible under LAW 18 right on broken_shop, is consistent with this: IR 8 details destruction on request, and a field point turns on the retention claim rather than on a request nobody made. The rule runs both ways: on the Stripe webhook it is the LAW article, LAW 13, that details the route not taken (direct collection), while IR 4(3) details the one taken.",
+    "Correction rule (Mohannad, point 4): correcting a label using evidence that is in the state is legitimate -- the marker simply was not shown it. Correcting a label using what Agent 3 returned is NOT, and is the contamination this whole arrangement exists to prevent. Every correction in these files cites the state field it rests on.",
+    "Allocation is not a mark (Mohannad, point 21, class B): a mark says whether the article applies to this point. It may never be lowered because the same duty is labelled right on another point. Three marks on POST /create-checkout-session were lowered for that reason and were levelled up."
+  ]
+}

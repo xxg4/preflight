@@ -1,0 +1,917 @@
+[
+  {
+    "repo": "broken_shop",
+    "split": "dev",
+    "labels_sha256": "a2f33f2a51fc4da55f99645d92c2ef636ae88b023edb73d43e7017a9d8f9b244",
+    "verified_by": [
+      "Mohannad"
+    ],
+    "signed_off": "2026-09-21",
+    "matched_paragraphs": {
+      "points": 12,
+      "delivered": 60,
+      "right": 33,
+      "defensible": 14,
+      "wrong": 13,
+      "penalty": 0,
+      "hit_rate_strict": 0.9166666666666666,
+      "hit_rate_lenient": 1.0,
+      "precision_strict": 0.55,
+      "precision_lenient": 0.7833333333333333,
+      "median_first_right": 1,
+      "mrr_strict": 0.6944444444444443,
+      "points_with_no_right_article": [
+        "S3_BUCKET=broken-shop-signups at .env.example:6"
+      ]
+    },
+    "cross_reference_partners": {
+      "delivered": 181,
+      "right": 95,
+      "defensible": 32,
+      "wrong": 54,
+      "penalty": 0,
+      "precision_strict": 0.5248618784530387,
+      "precision_lenient": 0.7016574585635359
+    },
+    "curated_points_not_scored": [
+      "legal basis answered: contract_or_law"
+    ],
+    "settings": {
+      "embedding_model": "openai-3-large",
+      "embedding_model_id": "text-embedding-3-large",
+      "dimension": 3072,
+      "index_chunks_hash": "a5efd9ef1699092e94277d5b76247c05ebfe905f52c17891545a1bb0b1f0c14b",
+      "index_built": "2026-09-20T18:19:11+00:00",
+      "document_text": "header+paragraph",
+      "query_model": "gpt-5.6-luna",
+      "query_provider": "openai",
+      "query_settings": {
+        "temperature": 0,
+        "reasoning_effort": "none",
+        "seed": 0
+      },
+      "query_builders": [
+        "curated",
+        "openai"
+      ],
+      "rrf_k": 60,
+      "vector_top_k": 20,
+      "bm25_top_k": 20,
+      "reranker": null,
+      "min_relevance": 0.0165,
+      "top_paragraphs": 5,
+      "run_date": "2026-09-21T19:20:22+00:00",
+      "scopes": {
+        "cross_border_scope": {
+          "docs": [
+            "TRANSFER"
+          ],
+          "articles": [
+            [
+              "LAW",
+              29
+            ]
+          ],
+          "rule": "excluded when Agent 1's region facts place every region the point names inside the Kingdom"
+        },
+        "authority_scope": {
+          "rule": "always excluded: the Competent Authority's own powers can never apply to a controller, whatever the founder answers",
+          "chunks": [
+            [
+              "LAW",
+              30,
+              1
+            ],
+            [
+              "LAW",
+              30,
+              4
+            ],
+            [
+              "LAW",
+              30,
+              5
+            ],
+            [
+              "LAW",
+              33,
+              1
+            ],
+            [
+              "LAW",
+              33,
+              2
+            ],
+            [
+              "LAW",
+              33,
+              3
+            ],
+            [
+              "LAW",
+              33,
+              4
+            ],
+            [
+              "LAW",
+              35,
+              2
+            ],
+            [
+              "LAW",
+              35,
+              3
+            ],
+            [
+              "LAW",
+              36,
+              2
+            ],
+            [
+              "LAW",
+              37,
+              1
+            ],
+            [
+              "LAW",
+              37,
+              2
+            ],
+            [
+              "LAW",
+              37,
+              3
+            ],
+            [
+              "LAW",
+              42,
+              null
+            ],
+            [
+              "IR",
+              32,
+              4
+            ],
+            [
+              "IR",
+              33,
+              6
+            ],
+            [
+              "IR",
+              34,
+              null
+            ],
+            [
+              "IR",
+              35,
+              null
+            ],
+            [
+              "IR",
+              36,
+              3
+            ],
+            [
+              "IR",
+              37,
+              2
+            ],
+            [
+              "IR",
+              37,
+              3
+            ],
+            [
+              "IR",
+              37,
+              5
+            ],
+            [
+              "IR",
+              37,
+              6
+            ],
+            [
+              "TRANSFER",
+              3,
+              1
+            ],
+            [
+              "TRANSFER",
+              3,
+              2
+            ],
+            [
+              "TRANSFER",
+              3,
+              3
+            ],
+            [
+              "TRANSFER",
+              4,
+              4
+            ],
+            [
+              "TRANSFER",
+              8,
+              null
+            ]
+          ]
+        },
+        "public_entity_scope": {
+          "rule": "excluded when the founder's legal_basis answer is anything but 'public_entity'; kept in scope when it is that, and when it is unanswered",
+          "legal_basis": "contract_or_law",
+          "applied": true,
+          "chunks": [
+            [
+              "LAW",
+              6,
+              3
+            ],
+            [
+              "LAW",
+              10,
+              3
+            ],
+            [
+              "LAW",
+              15,
+              3
+            ],
+            [
+              "LAW",
+              39,
+              null
+            ],
+            [
+              "IR",
+              21,
+              null
+            ]
+          ]
+        }
+      },
+      "defaults_at_import": {
+        "top_paragraphs": 5,
+        "min_relevance": 0.0165,
+        "document_text": "header+paragraph",
+        "reranker": null
+      },
+      "ablation": "baseline",
+      "ablation_changes": {}
+    },
+    "per_point": [
+      {
+        "finding_ref": "email at models/user.py:10",
+        "delivered": 5,
+        "right": 1,
+        "defensible": 2,
+        "wrong": 2,
+        "penalty": 0,
+        "hit_strict": true,
+        "hit_lenient": true,
+        "first_right": 2,
+        "first_lenient": 1,
+        "marks": [
+          {
+            "rank": 1,
+            "article": "IR 8(1)",
+            "mark": "defensible",
+            "penalty": false,
+            "score": 0.0722,
+            "id": "mf0a56ac5e8e9"
+          },
+          {
+            "rank": 2,
+            "article": "LAW 13(1)",
+            "mark": "right",
+            "penalty": false,
+            "score": 0.0615,
+            "id": "m8e18266aa283"
+          },
+          {
+            "rank": 3,
+            "article": "LAW 27(3)",
+            "mark": "wrong",
+            "penalty": false,
+            "score": 0.0601,
+            "id": "m4fa26648a2e9"
+          },
+          {
+            "rank": 4,
+            "article": "LAW 25",
+            "mark": "wrong",
+            "penalty": false,
+            "score": 0.0573,
+            "id": "m070f495b274c"
+          },
+          {
+            "rank": 5,
+            "article": "LAW 4(1)",
+            "mark": "defensible",
+            "penalty": false,
+            "score": 0.0454,
+            "id": "ma1af8cc232a4"
+          }
+        ]
+      },
+      {
+        "finding_ref": "phone at models/user.py:11",
+        "delivered": 5,
+        "right": 1,
+        "defensible": 2,
+        "wrong": 2,
+        "penalty": 0,
+        "hit_strict": true,
+        "hit_lenient": true,
+        "first_right": 3,
+        "first_lenient": 3,
+        "marks": [
+          {
+            "rank": 1,
+            "article": "IR 30",
+            "mark": "wrong",
+            "penalty": false,
+            "score": 0.0857,
+            "id": "mc98c0cf58edb"
+          },
+          {
+            "rank": 2,
+            "article": "LAW 27(3)",
+            "mark": "wrong",
+            "penalty": false,
+            "score": 0.0768,
+            "id": "m8ac75f7d31e8"
+          },
+          {
+            "rank": 3,
+            "article": "LAW 13(1)",
+            "mark": "right",
+            "penalty": false,
+            "score": 0.0571,
+            "id": "m9c2a52aac175"
+          },
+          {
+            "rank": 4,
+            "article": "IR 8(1)",
+            "mark": "defensible",
+            "penalty": false,
+            "score": 0.0487,
+            "id": "m6de9b8a59ddd"
+          },
+          {
+            "rank": 5,
+            "article": "LAW 10(7)",
+            "mark": "defensible",
+            "penalty": false,
+            "score": 0.0479,
+            "id": "m8fa7ef074392"
+          }
+        ]
+      },
+      {
+        "finding_ref": "national_id at models/user.py:12",
+        "delivered": 5,
+        "right": 2,
+        "defensible": 2,
+        "wrong": 1,
+        "penalty": 0,
+        "hit_strict": true,
+        "hit_lenient": true,
+        "first_right": 2,
+        "first_lenient": 1,
+        "marks": [
+          {
+            "rank": 1,
+            "article": "IR 31",
+            "mark": "defensible",
+            "penalty": false,
+            "score": 0.0717,
+            "id": "mb611214f1bcc"
+          },
+          {
+            "rank": 2,
+            "article": "IR 11(1)",
+            "mark": "right",
+            "penalty": false,
+            "score": 0.0619,
+            "id": "m194f1a13f878"
+          },
+          {
+            "rank": 3,
+            "article": "IR 16(3)",
+            "mark": "wrong",
+            "penalty": false,
+            "score": 0.0598,
+            "id": "m02c54ced8cd4"
+          },
+          {
+            "rank": 4,
+            "article": "IR 27(1)",
+            "mark": "defensible",
+            "penalty": false,
+            "score": 0.0468,
+            "id": "m122059f1eac9"
+          },
+          {
+            "rank": 5,
+            "article": "LAW 6",
+            "mark": "right",
+            "penalty": false,
+            "score": 0.0462,
+            "id": "m7be6c6a653ca"
+          }
+        ]
+      },
+      {
+        "finding_ref": "date_of_birth at models/user.py:13",
+        "delivered": 5,
+        "right": 1,
+        "defensible": 2,
+        "wrong": 2,
+        "penalty": 0,
+        "hit_strict": true,
+        "hit_lenient": true,
+        "first_right": 2,
+        "first_lenient": 1,
+        "marks": [
+          {
+            "rank": 1,
+            "article": "IR 8(1)",
+            "mark": "defensible",
+            "penalty": false,
+            "score": 0.0746,
+            "id": "m973b415a9626"
+          },
+          {
+            "rank": 2,
+            "article": "IR 4(1)",
+            "mark": "right",
+            "penalty": false,
+            "score": 0.0735,
+            "id": "m59eb21d518a2"
+          },
+          {
+            "rank": 3,
+            "article": "IR 20(6)",
+            "mark": "wrong",
+            "penalty": false,
+            "score": 0.0537,
+            "id": "m659fef4628a8"
+          },
+          {
+            "rank": 4,
+            "article": "IR 12(3)",
+            "mark": "defensible",
+            "penalty": false,
+            "score": 0.0463,
+            "id": "m0a2614a00245"
+          },
+          {
+            "rank": 5,
+            "article": "IR 30",
+            "mark": "wrong",
+            "penalty": false,
+            "score": 0.0453,
+            "id": "mbd801108984f"
+          }
+        ]
+      },
+      {
+        "finding_ref": "mixpanel at requirements.txt:4",
+        "delivered": 5,
+        "right": 3,
+        "defensible": 2,
+        "wrong": 0,
+        "penalty": 0,
+        "hit_strict": true,
+        "hit_lenient": true,
+        "first_right": 1,
+        "first_lenient": 1,
+        "marks": [
+          {
+            "rank": 1,
+            "article": "TRANSFER 4(3)",
+            "mark": "right",
+            "penalty": false,
+            "score": 0.0586,
+            "id": "m8237b9f6dfc9"
+          },
+          {
+            "rank": 2,
+            "article": "TRANSFER 4(2)",
+            "mark": "right",
+            "penalty": false,
+            "score": 0.0465,
+            "id": "mbae8d69295b2"
+          },
+          {
+            "rank": 3,
+            "article": "TRANSFER 7(2)",
+            "mark": "right",
+            "penalty": false,
+            "score": 0.0462,
+            "id": "m5fa5315ec880"
+          },
+          {
+            "rank": 4,
+            "article": "IR 17(1)",
+            "mark": "defensible",
+            "penalty": false,
+            "score": 0.0441,
+            "id": "mc2d56f9892fb"
+          },
+          {
+            "rank": 5,
+            "article": "IR 17(2)",
+            "mark": "defensible",
+            "penalty": false,
+            "score": 0.0426,
+            "id": "md6f47f29e77e"
+          }
+        ]
+      },
+      {
+        "finding_ref": "boto3 at requirements.txt:5",
+        "delivered": 5,
+        "right": 5,
+        "defensible": 0,
+        "wrong": 0,
+        "penalty": 0,
+        "hit_strict": true,
+        "hit_lenient": true,
+        "first_right": 1,
+        "first_lenient": 1,
+        "marks": [
+          {
+            "rank": 1,
+            "article": "TRANSFER 2",
+            "mark": "right",
+            "penalty": false,
+            "score": 0.0318,
+            "id": "mbac3ec494b15"
+          },
+          {
+            "rank": 2,
+            "article": "TRANSFER 4(2)",
+            "mark": "right",
+            "penalty": false,
+            "score": 0.0315,
+            "id": "mf14223444e70"
+          },
+          {
+            "rank": 3,
+            "article": "TRANSFER 7(1)",
+            "mark": "right",
+            "penalty": false,
+            "score": 0.0313,
+            "id": "m144cb640baca"
+          },
+          {
+            "rank": 4,
+            "article": "TRANSFER 7(2)",
+            "mark": "right",
+            "penalty": false,
+            "score": 0.0311,
+            "id": "m1a05e52ff809"
+          },
+          {
+            "rank": 5,
+            "article": "LAW 29(2)",
+            "mark": "right",
+            "penalty": false,
+            "score": 0.0308,
+            "id": "m41597744d87b"
+          }
+        ]
+      },
+      {
+        "finding_ref": "POST /api/v1/signup at app/routes.py:19",
+        "delivered": 5,
+        "right": 3,
+        "defensible": 1,
+        "wrong": 1,
+        "penalty": 0,
+        "hit_strict": true,
+        "hit_lenient": true,
+        "first_right": 2,
+        "first_lenient": 2,
+        "marks": [
+          {
+            "rank": 1,
+            "article": "IR 30",
+            "mark": "wrong",
+            "penalty": false,
+            "score": 0.0418,
+            "id": "me0bcd6ead555"
+          },
+          {
+            "rank": 2,
+            "article": "IR 11(1)",
+            "mark": "right",
+            "penalty": false,
+            "score": 0.0397,
+            "id": "mcbf5e4e7d4e0"
+          },
+          {
+            "rank": 3,
+            "article": "IR 4(1)",
+            "mark": "right",
+            "penalty": false,
+            "score": 0.0315,
+            "id": "me9390bb67cf5"
+          },
+          {
+            "rank": 4,
+            "article": "LAW 12",
+            "mark": "defensible",
+            "penalty": false,
+            "score": 0.0312,
+            "id": "mdae2b930e2cc"
+          },
+          {
+            "rank": 5,
+            "article": "LAW 13(3)",
+            "mark": "right",
+            "penalty": false,
+            "score": 0.0307,
+            "id": "mc5834284d0a1"
+          }
+        ]
+      },
+      {
+        "finding_ref": "DATABASE_URL=postgresql://[REDACTED]@broken-shop-db.cx7kq2m9p4ab.eu-west-1.rds.amazonaws.com:5432/shop at .env.example:4",
+        "delivered": 5,
+        "right": 5,
+        "defensible": 0,
+        "wrong": 0,
+        "penalty": 0,
+        "hit_strict": true,
+        "hit_lenient": true,
+        "first_right": 1,
+        "first_lenient": 1,
+        "marks": [
+          {
+            "rank": 1,
+            "article": "TRANSFER 7(2)",
+            "mark": "right",
+            "penalty": false,
+            "score": 0.0323,
+            "id": "mbccb28d48608"
+          },
+          {
+            "rank": 2,
+            "article": "TRANSFER 7(1)",
+            "mark": "right",
+            "penalty": false,
+            "score": 0.0323,
+            "id": "m43f09a90f7a5"
+          },
+          {
+            "rank": 3,
+            "article": "LAW 29(1)",
+            "mark": "right",
+            "penalty": false,
+            "score": 0.0311,
+            "id": "mb259d5db29eb"
+          },
+          {
+            "rank": 4,
+            "article": "TRANSFER 4(2)",
+            "mark": "right",
+            "penalty": false,
+            "score": 0.0308,
+            "id": "maba633af1489"
+          },
+          {
+            "rank": 5,
+            "article": "TRANSFER 2",
+            "mark": "right",
+            "penalty": false,
+            "score": 0.0303,
+            "id": "me01a97687eb9"
+          }
+        ]
+      },
+      {
+        "finding_ref": "AWS_REGION=eu-west-1 at .env.example:5",
+        "delivered": 5,
+        "right": 5,
+        "defensible": 0,
+        "wrong": 0,
+        "penalty": 0,
+        "hit_strict": true,
+        "hit_lenient": true,
+        "first_right": 1,
+        "first_lenient": 1,
+        "marks": [
+          {
+            "rank": 1,
+            "article": "TRANSFER 7(1)",
+            "mark": "right",
+            "penalty": false,
+            "score": 0.0325,
+            "id": "ma62475f4a2e5"
+          },
+          {
+            "rank": 2,
+            "article": "TRANSFER 4(2)",
+            "mark": "right",
+            "penalty": false,
+            "score": 0.032,
+            "id": "m5da9034a0ecf"
+          },
+          {
+            "rank": 3,
+            "article": "TRANSFER 7(2)",
+            "mark": "right",
+            "penalty": false,
+            "score": 0.0318,
+            "id": "m9c6c6fcc74ad"
+          },
+          {
+            "rank": 4,
+            "article": "TRANSFER 2",
+            "mark": "right",
+            "penalty": false,
+            "score": 0.031,
+            "id": "m3c32f641bec5"
+          },
+          {
+            "rank": 5,
+            "article": "LAW 29(1)",
+            "mark": "right",
+            "penalty": false,
+            "score": 0.0308,
+            "id": "m8c4db9d87b59"
+          }
+        ]
+      },
+      {
+        "finding_ref": "S3_BUCKET=broken-shop-signups at .env.example:6",
+        "delivered": 5,
+        "right": 0,
+        "defensible": 3,
+        "wrong": 2,
+        "penalty": 0,
+        "hit_strict": false,
+        "hit_lenient": true,
+        "first_right": null,
+        "first_lenient": 1,
+        "marks": [
+          {
+            "rank": 1,
+            "article": "TRANSFER 7(1)",
+            "mark": "defensible",
+            "penalty": false,
+            "score": 0.032,
+            "id": "maf18f112c545"
+          },
+          {
+            "rank": 2,
+            "article": "TRANSFER 7(2)",
+            "mark": "defensible",
+            "penalty": false,
+            "score": 0.032,
+            "id": "ma9ebb191aab3"
+          },
+          {
+            "rank": 3,
+            "article": "LAW 13(4)",
+            "mark": "wrong",
+            "penalty": false,
+            "score": 0.0315,
+            "id": "ma5a3a2dbebfb"
+          },
+          {
+            "rank": 4,
+            "article": "LAW 29(1)",
+            "mark": "defensible",
+            "penalty": false,
+            "score": 0.0308,
+            "id": "m8f05882960e2"
+          },
+          {
+            "rank": 5,
+            "article": "TRANSFER 2",
+            "mark": "wrong",
+            "penalty": false,
+            "score": 0.0303,
+            "id": "m9c78d89c746a"
+          }
+        ]
+      },
+      {
+        "finding_ref": "s3 = boto3.client(\"s3\", region_name=os.environ.get(\"AWS_REGION\", \"eu-west-1\"), aws_access_key_id=\"[REDACTED]\", aws_secret_access_key=\"[REDACTED]\") at app/routes.py:15",
+        "delivered": 5,
+        "right": 5,
+        "defensible": 0,
+        "wrong": 0,
+        "penalty": 0,
+        "hit_strict": true,
+        "hit_lenient": true,
+        "first_right": 1,
+        "first_lenient": 1,
+        "marks": [
+          {
+            "rank": 1,
+            "article": "TRANSFER 7(1)",
+            "mark": "right",
+            "penalty": false,
+            "score": 0.0325,
+            "id": "m10fc6e251016"
+          },
+          {
+            "rank": 2,
+            "article": "TRANSFER 7(2)",
+            "mark": "right",
+            "penalty": false,
+            "score": 0.0323,
+            "id": "m0222ff503a92"
+          },
+          {
+            "rank": 3,
+            "article": "TRANSFER 4(2)",
+            "mark": "right",
+            "penalty": false,
+            "score": 0.0318,
+            "id": "m6eb546211253"
+          },
+          {
+            "rank": 4,
+            "article": "TRANSFER 2",
+            "mark": "right",
+            "penalty": false,
+            "score": 0.0313,
+            "id": "md752e28cd826"
+          },
+          {
+            "rank": 5,
+            "article": "LAW 29(1)",
+            "mark": "right",
+            "penalty": false,
+            "score": 0.031,
+            "id": "m65c248db22fe"
+          }
+        ]
+      },
+      {
+        "finding_ref": "no consent mechanism found",
+        "delivered": 5,
+        "right": 2,
+        "defensible": 0,
+        "wrong": 3,
+        "penalty": 0,
+        "hit_strict": true,
+        "hit_lenient": true,
+        "first_right": 1,
+        "first_lenient": 1,
+        "marks": [
+          {
+            "rank": 1,
+            "article": "IR 11(1)",
+            "mark": "right",
+            "penalty": false,
+            "score": 0.0323,
+            "id": "m20efad7bae14"
+          },
+          {
+            "rank": 2,
+            "article": "LAW 5(1)",
+            "mark": "right",
+            "penalty": false,
+            "score": 0.0313,
+            "id": "mf08cf8ff4b6a"
+          },
+          {
+            "rank": 3,
+            "article": "IR 28(1)",
+            "mark": "wrong",
+            "penalty": false,
+            "score": 0.0308,
+            "id": "mbe42b2c07241"
+          },
+          {
+            "rank": 4,
+            "article": "IR 29(1)",
+            "mark": "wrong",
+            "penalty": false,
+            "score": 0.0306,
+            "id": "m9e38eb6623ed"
+          },
+          {
+            "rank": 5,
+            "article": "IR 28(2)",
+            "mark": "wrong",
+            "penalty": false,
+            "score": 0.0306,
+            "id": "m5ecade005a93"
+          }
+        ]
+      }
+    ],
+    "output_points": 13,
+    "output_matches": 61
+  }
+]

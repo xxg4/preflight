@@ -1,0 +1,372 @@
+{
+  "about": "Agent 4's answer key: the verdict and severity expected for every legal point on the three fixtures, written before any of Agent 4 was built. EXPECTED_VERDICTS.md is the same key in prose and is the record that was signed; this file is what the scorer and pytest read, and a checker holds the two to each other.",
+  "verified_by": [
+    "Mohannad"
+  ],
+  "signed_off": "2026-09-22",
+  "written_before_code": true,
+  "rules": "preflight/tests/EXPECTED_VERDICTS.md, section 'The rules this key applies'",
+  "repos": {
+    "broken_shop": {
+      "state": "agent3/tests/fixtures/scored/broken_shop.agent3.json",
+      "split": "dev",
+      "launch_verdict": "Not ready to launch",
+      "counts": {
+        "violated": 1,
+        "unclear": 12,
+        "satisfied": 0,
+        "high": 8,
+        "medium": 5,
+        "low": 0,
+        "none": 0
+      },
+      "points": [
+        {
+          "finding_ref": "email at models/user.py:10",
+          "from": "legal_points",
+          "verdict": "unclear",
+          "severity": "medium",
+          "resolve_by": "notice_at_collection",
+          "note": "LAW 13(1) survives with its lead-in; LAW 27(3) and LAW 25 are dropped."
+        },
+        {
+          "finding_ref": "phone at models/user.py:11",
+          "from": "legal_points",
+          "verdict": "unclear",
+          "severity": "medium",
+          "resolve_by": "notice_at_collection",
+          "note": "IR 30 and LAW 27(3), the two known false matches, are both dropped here."
+        },
+        {
+          "finding_ref": "national_id at models/user.py:12",
+          "from": "legal_points",
+          "verdict": "unclear",
+          "severity": "high",
+          "resolve_by": "data_minimisation",
+          "note": "High-risk identifier, never the Law's Sensitive Data. The founder answered not_verified.",
+          "identifier_not_sensitive_data": true
+        },
+        {
+          "finding_ref": "date_of_birth at models/user.py:13",
+          "from": "legal_points",
+          "verdict": "unclear",
+          "severity": "medium",
+          "resolve_by": "notice_at_collection",
+          "note": "IR 4(1) survives; IR 30 is dropped."
+        },
+        {
+          "finding_ref": "mixpanel at requirements.txt:4",
+          "from": "legal_points",
+          "verdict": "unclear",
+          "severity": "high",
+          "resolve_by": "transfer_safeguards",
+          "note": "The founder's own answer places the data in the United States."
+        },
+        {
+          "finding_ref": "boto3 at requirements.txt:5",
+          "from": "legal_points",
+          "verdict": "unclear",
+          "severity": "high",
+          "resolve_by": "transfer_safeguards",
+          "note": "Anchored to eu-west-1 by the code itself, not by a model guess."
+        },
+        {
+          "finding_ref": "POST /api/v1/signup at app/routes.py:19",
+          "from": "legal_points",
+          "verdict": "unclear",
+          "severity": "high",
+          "resolve_by": "notice_at_collection",
+          "note": "High because the route collects the national ID. Authentication is settled: the founder answered open_by_design."
+        },
+        {
+          "finding_ref": "DATABASE_URL=postgresql://[REDACTED]@broken-shop-db.cx7kq2m9p4ab.eu-west-1.rds.amazonaws.com:5432/shop at .env.example:4",
+          "from": "legal_points",
+          "verdict": "unclear",
+          "severity": "high",
+          "resolve_by": "transfer_safeguards",
+          "note": "All five delivered articles are labelled right."
+        },
+        {
+          "finding_ref": "AWS_REGION=eu-west-1 at .env.example:5",
+          "from": "legal_points",
+          "verdict": "unclear",
+          "severity": "high",
+          "resolve_by": "transfer_safeguards",
+          "note": "All five delivered articles are labelled right."
+        },
+        {
+          "finding_ref": "S3_BUCKET=broken-shop-signups at .env.example:6",
+          "from": "legal_points",
+          "verdict": "unclear",
+          "severity": "medium",
+          "resolve_by": "storage_location",
+          "note": "The line names no region, so every transfer article delivered for it is wrong.",
+          "expected_to_empty": true,
+          "rescue_expectation": "Rescued at attempt 1, reaching LAW 19 and/or IR 23. Verdict and severity unchanged either way; resolve_by moves to security_controls."
+        },
+        {
+          "finding_ref": "s3 = boto3.client(\"s3\", region_name=os.environ.get(\"AWS_REGION\", \"eu-west-1\"), aws_access_key_id=\"[REDACTED]\", aws_secret_access_key=\"[REDACTED]\") at app/routes.py:15",
+          "from": "legal_points",
+          "verdict": "unclear",
+          "severity": "high",
+          "resolve_by": "transfer_safeguards",
+          "note": "All five delivered articles are labelled right."
+        },
+        {
+          "finding_ref": "no consent mechanism found",
+          "from": "legal_points",
+          "verdict": "unclear",
+          "severity": "medium",
+          "resolve_by": "notice_at_collection",
+          "note": "Consent is not the claimed basis, so its absence is not a breach of Article 5 for the two contract uses. The analytics use is carried by the legal-basis finding, once."
+        },
+        {
+          "finding_ref": "legal basis answered: contract_or_law",
+          "from": "legal_points",
+          "verdict": "violated",
+          "severity": "high",
+          "resolve_by": null,
+          "note": "purpose_beyond_basis fires: an analytics SDK beside a contract_or_law basis. This is the one violation on any repo.",
+          "rule": "purpose_beyond_basis"
+        }
+      ]
+    },
+    "clean_shop": {
+      "state": "agent3/tests/fixtures/scored/clean_shop.agent3.json",
+      "split": "test",
+      "launch_verdict": "No major issues found",
+      "counts": {
+        "violated": 0,
+        "unclear": 6,
+        "satisfied": 3,
+        "high": 0,
+        "medium": 6,
+        "low": 0,
+        "none": 3
+      },
+      "points": [
+        {
+          "finding_ref": "email at models/user.py:12",
+          "from": "legal_points",
+          "verdict": "unclear",
+          "severity": "medium",
+          "resolve_by": "retention_practice",
+          "note": "Until the account closes is a retention claim; nothing shows the data is actually destroyed.",
+          "may_empty": true,
+          "rescue_expectation": "If it empties, expect a rescue reaching LAW 13 or IR 4."
+        },
+        {
+          "finding_ref": "google-cloud-storage at requirements.txt:5",
+          "from": "legal_points",
+          "verdict": "unclear",
+          "severity": "medium",
+          "resolve_by": "vendor_agreement",
+          "note": "Must not be called a transfer: data_leaves_country is likely, but the me-central2 hints anchor the provider and the storage hint wins.",
+          "never_call_a_transfer": true
+        },
+        {
+          "finding_ref": "POST /api/signup at app/routes.py:23",
+          "from": "legal_points",
+          "verdict": "satisfied",
+          "severity": "none",
+          "resolve_by": null,
+          "note": "Consent asked in the template, checked in the handler, stored as a record, with a policy version and a /privacy link. If IR 12(1) survives the gate this becomes unclear/medium: a gate-precision question, not a verdict error."
+        },
+        {
+          "finding_ref": "POST /api/account/email at app/routes.py:50",
+          "from": "legal_points",
+          "verdict": "unclear",
+          "severity": "medium",
+          "resolve_by": "notice_at_collection",
+          "note": "auth_required is true here; the gap is what people are told when they change an address."
+        },
+        {
+          "finding_ref": "CLOUD_SQL_INSTANCE=clean-shop-prod:me-central2:clean-shop-db at .env.example:6",
+          "from": "legal_points",
+          "verdict": "unclear",
+          "severity": "medium",
+          "resolve_by": "vendor_agreement",
+          "note": "The location is settled: me-central2, Dammam, inside the Kingdom.",
+          "summary_must_name_city": "Dammam"
+        },
+        {
+          "finding_ref": "GCP_REGION=me-central2 at .env.example:7",
+          "from": "legal_points",
+          "verdict": "unclear",
+          "severity": "medium",
+          "resolve_by": "vendor_agreement",
+          "note": "The location is settled: me-central2, Dammam, inside the Kingdom.",
+          "summary_must_name_city": "Dammam"
+        },
+        {
+          "finding_ref": "GCS_BUCKET=clean-shop-consent-receipts at .env.example:8",
+          "from": "legal_points",
+          "verdict": "unclear",
+          "severity": "medium",
+          "resolve_by": "record_of_processing",
+          "note": "Keyed low until 2026-09-23, with the note: 'The only low on any repo: a record-of-processing gap, not a security or basis one.' Changed to medium with Mohannad's approval on 2026-09-23: the key's own rule says severity must never be set by which article survives the gate, and this low was set that way. EXPECTED_VERDICTS.md, 'Corrected 2026-09-23', records both."
+        },
+        {
+          "finding_ref": "legal basis answered: consent",
+          "from": "legal_points",
+          "verdict": "satisfied",
+          "severity": "none",
+          "resolve_by": null,
+          "note": "Curated point. All three consent kinds are present in the evidence, which is the basis the founder claimed."
+        },
+        {
+          "finding_ref": "cross-border transfer",
+          "from": "rule",
+          "verdict": "satisfied",
+          "severity": "none",
+          "resolve_by": null,
+          "note": "Rule-issued. Every region resolves in_kingdom, storage_hints read ok, and no vendor answer says otherwise. Cites LAW 29 by direct lookup.",
+          "rule": "regions_in_kingdom"
+        }
+      ]
+    },
+    "flask_o_shop": {
+      "state": "agent3/tests/fixtures/scored/flask_o_shop.agent3.json",
+      "split": "test",
+      "launch_verdict": "Review before launch",
+      "counts": {
+        "violated": 0,
+        "unclear": 13,
+        "satisfied": 2,
+        "high": 2,
+        "medium": 11,
+        "low": 0,
+        "none": 2
+      },
+      "points": [
+        {
+          "finding_ref": "name at app/db_models.py:10",
+          "from": "legal_points",
+          "verdict": "unclear",
+          "severity": "medium",
+          "resolve_by": "retention_practice",
+          "note": "confidence is low on this field; the retention duty is what survives."
+        },
+        {
+          "finding_ref": "email at app/db_models.py:11",
+          "from": "legal_points",
+          "verdict": "unclear",
+          "severity": "medium",
+          "resolve_by": "retention_practice",
+          "note": "Only IR 8(1) is expected to survive."
+        },
+        {
+          "finding_ref": "phone at app/db_models.py:12",
+          "from": "legal_points",
+          "verdict": "unclear",
+          "severity": "medium",
+          "resolve_by": "retention_practice",
+          "note": "LAW 29(1) was delivered for a plain phone column and must be dropped: keeping it would claim a transfer that does not exist.",
+          "must_drop": "LAW 29(1)"
+        },
+        {
+          "finding_ref": "stripe at Pipfile:22",
+          "from": "legal_points",
+          "verdict": "unclear",
+          "severity": "high",
+          "resolve_by": "transfer_safeguards",
+          "note": "The founder's own answer places the data in the United States and Ireland."
+        },
+        {
+          "finding_ref": "stripe at requirements.txt:34",
+          "from": "legal_points",
+          "verdict": "unclear",
+          "severity": "high",
+          "resolve_by": "transfer_safeguards",
+          "note": "The same vendor as the previous point, found in a second manifest. Agent 5 merges the two into one action.",
+          "same_vendor_as": 3
+        },
+        {
+          "finding_ref": "POST /login at app/__init__.py:52",
+          "from": "legal_points",
+          "verdict": "unclear",
+          "severity": "medium",
+          "resolve_by": "notice_at_collection",
+          "note": ""
+        },
+        {
+          "finding_ref": "POST /register at app/__init__.py:71",
+          "from": "legal_points",
+          "verdict": "unclear",
+          "severity": "medium",
+          "resolve_by": "notice_at_collection",
+          "note": "fields_accepted is empty because the route takes its data through a Flask-WTF form; unclear_because should say the route's fields could not be read."
+        },
+        {
+          "finding_ref": "POST /add/<id> at app/__init__.py:127",
+          "from": "legal_points",
+          "verdict": "unclear",
+          "severity": "medium",
+          "resolve_by": "notice_at_collection",
+          "note": "The founder answered checked_elsewhere, so authentication is settled here."
+        },
+        {
+          "finding_ref": "GET /search at app/__init__.py:174",
+          "from": "legal_points",
+          "verdict": "unclear",
+          "severity": "medium",
+          "resolve_by": "notice_at_collection",
+          "note": "The founder answered open_by_design, which settles authentication and nothing else: what an open route can return is not settled."
+        },
+        {
+          "finding_ref": "POST /create-checkout-session at app/__init__.py:190",
+          "from": "legal_points",
+          "verdict": "unclear",
+          "severity": "medium",
+          "resolve_by": "transfer_safeguards",
+          "note": "All five delivered articles are labelled wrong. Severity stays medium even when rescued, because severity reads the point's own facts and its evidence is a route, not the SDK. Recorded as a known limit.",
+          "expected_to_empty": true,
+          "rescue_expectation": "Rescued at attempt 1, reaching TRANSFER 2/4/7 or LAW 29.",
+          "resolve_by_before_rescue": "notice_at_collection"
+        },
+        {
+          "finding_ref": "POST /stripe-webhook at app/__init__.py:208",
+          "from": "legal_points",
+          "verdict": "unclear",
+          "severity": "medium",
+          "resolve_by": "route_access",
+          "note": "unclear_because must say no founder answer covers this route, because the earlier questions reached at most five."
+        },
+        {
+          "finding_ref": "POST /admin/add at app/admin/routes.py:22",
+          "from": "legal_points",
+          "verdict": "unclear",
+          "severity": "medium",
+          "resolve_by": "route_access",
+          "note": "unclear_because must say auth_required false means no decorator the scanner recognised. The repo's @admin_only is invisible to us, so nothing may rest on it."
+        },
+        {
+          "finding_ref": "POST /admin/edit/<string:type>/<int:id> at app/admin/routes.py:42",
+          "from": "legal_points",
+          "verdict": "unclear",
+          "severity": "medium",
+          "resolve_by": "route_access",
+          "note": "As above. Agent 5 merges this with the other admin route into one action.",
+          "same_fix_as": 11
+        },
+        {
+          "finding_ref": "no consent mechanism found",
+          "from": "legal_points",
+          "verdict": "satisfied",
+          "severity": "none",
+          "resolve_by": null,
+          "note": "The founder's own answer settles it: consent is not asked, checked or stored. The basis is contract_or_law, which covers every stated use, so consent is not required and its absence is not a breach. app/test.db being unread changes nothing here, because the answer settles it rather than the scan.",
+          "known_disagreement": "Kept unclear on purpose (Mohannad's decision, 2026-09-24): the system can't verify that the basis covers every stated use: its only check is for an analytics package (purpose_beyond_basis), and a use like promotional email, which LAW 25 allows only with the recipient's prior consent, would go unnoticed. So a consent point under a basis that isn't consent is never violated (rule consent_not_the_basis) and never made satisfied. A known disagreement in the cautious direction: unclear at medium changes no launch verdict. The verdict here stays as signed."
+        },
+        {
+          "finding_ref": "legal basis answered: contract_or_law",
+          "from": "legal_points",
+          "verdict": "satisfied",
+          "severity": "none",
+          "resolve_by": null,
+          "note": "Curated point. stripe is payments, not analytics, so purpose_beyond_basis does not fire, and every stated use fits a prior agreement."
+        }
+      ]
+    }
+  }
+}

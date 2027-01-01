@@ -1,0 +1,1122 @@
+{
+  "about": "Signed labels for clean_shop. Drafted in a fresh Claude Code session given only chunks.jsonl, the marking guide and each point's evidence and founder answers -- no Agent 3 output, no CLAUDE.md, no project memory. Then reviewed point by point by Mohannad against the marking guide; every change is logged in that point's 'review' list with its reason, and each point's 'drafted' snapshot holds what the session wrote. The draft version is tagged labels-draft; this one is tagged labels-signed.",
+  "repo": "clean_shop",
+  "split": "test",
+  "state": "tests/fixtures/states/clean_shop.preflight.json",
+  "verified_by": [
+    "Mohannad"
+  ],
+  "signed_off": "2026-09-22",
+  "marking_guide": "eval/MARKING_GUIDE.md",
+  "drafted_by": "a fresh Claude Code session, isolated: see eval/LABEL_SESSION_PROMPT.md",
+  "drafted_on": "2026-09-21",
+  "reviewed_by": [
+    "Mohannad"
+  ],
+  "reviewed_on": "2026-09-22",
+  "conflicts_to_report": [
+    {
+      "point": "google-cloud-storage at requirements.txt:5",
+      "article": "LAW 29",
+      "what": "Labelled right. Agent 3 can never deliver it for any clean_shop point: every region in that repo resolves me-central2, in the Kingdom, so stays_in_kingdom() is true and cross_border_scope excludes the Transfer Regulation and LAW 29 from the vector half, the keyword half and the cross-reference map. The label will simply never match, which costs this point nothing in hit rate -- LAW 8, IR 17 and LAW 13(4) can still be delivered -- but it is a real disagreement about the law, not a scoring artefact. ADDENDUM (Mohannad): the cross-evidence may not settle it either. A GCS bucket's location is fixed when the bucket is created; it is not derived from GCP_REGION, which is an application setting. So matching the google-cloud-storage package to the repo's me-central2 hints does not actually establish where this dependency stores data. The label may hold even with the full evidence in view. Read this as a worksheet gap, a system over-reach, or both -- it is open.",
+      "why": "Mohannad: keep the labeller's LAW 29 as right. Agent 3 is NOT to be changed to match -- that would be tuning to the test set. Report the conflict after scoring instead. The disagreement is informative: the labeller saw only this point's own evidence, the SDK line with no region on it, while Agent 3 anchors the vendor by matching the GCP package to the repo's me-central2 hints. Neither reading is obviously wrong.",
+      "status": "open: report after scoring, do not resolve by changing Agent 3",
+      "kind": "disagrees on the facts: does this vendor's data leave the Kingdom?"
+    },
+    {
+      "point": "CLOUD_SQL_INSTANCE=clean-shop-prod:me-central2:clean-shop-db at .env.example:6",
+      "article": "LAW 29",
+      "what": "Labelled right, and Agent 3 can never deliver it -- but for the opposite reason to point 2's conflict. Here the labeller and the system AGREE about the fact: every region this point names resolves me-central2, in the Kingdom. They disagree about what follows. The labeller marks LAW 29 right because a duty that is weighed and satisfied is still the article that settles the question; cross_border_scope excludes it because a duty that cannot be breached need not be searched for. So this is a disagreement about whether a SATISFIED duty should still be cited, not about where the data goes.",
+      "why": "Mohannad: point 5 confirmed as drafted. Record this conflict separately from point 2's -- point 2 disagrees about the facts (does this data leave the Kingdom?), point 5 agrees about the facts and disagrees about whether a satisfied duty should still be cited. Don't change Agent 3.",
+      "kind": "agrees on the facts, disagrees on whether a satisfied duty is cited",
+      "consequence": "This is a design gap, not only a labelling difference. cross_border_scope hides LAW 29 and the Transfer Regulation whenever every region for a point resolves in_kingdom, so Agent 4 can never reach a 'satisfied' verdict on cross-border transfer from what Agent 3 sends -- it can only stay silent about it. For a founder, 'your data stays in Saudi Arabia, so Article 29 is met' is worth saying, and silence reads as an unchecked gap. Fixed by a note to Agent 4's author in preflight/tests/EXPECTED.md, NOT by changing Agent 3: the exclusion still does its job in retrieval, and Agent 4 has the regions Python already decided plus rag.store.get_article for a direct lookup.",
+      "separate_from": "the LAW 29 conflict on google-cloud-storage at requirements.txt:5, which is a disagreement about the facts",
+      "status": "open: report after scoring, do not resolve by changing Agent 3"
+    }
+  ],
+  "points": [
+    {
+      "finding_ref": "email at models/user.py:12",
+      "right": [
+        {
+          "doc": "LAW",
+          "article": 5,
+          "paragraph": 1,
+          "why": "Consent is the default gate for any Processing, and consent is the basis the founder claims for this field."
+        },
+        {
+          "doc": "IR",
+          "article": 11,
+          "paragraph": 1,
+          "why": "Sets the conditions the claimed consent must meet: freely given, purpose explained before collection, documented so it can be verified later, separate per purpose."
+        },
+        {
+          "doc": "LAW",
+          "article": 13,
+          "why": "The email address is collected directly from the data subject at signup, so they must be informed of the legal basis, the purpose and their rights upon collection."
+        },
+        {
+          "doc": "IR",
+          "article": 4,
+          "paragraph": 1,
+          "why": "The Regulation's detail of that same informing duty, including the storage period and how to withdraw the consent relied on here."
+        },
+        {
+          "doc": "LAW",
+          "article": 11,
+          "why": "The two stated uses must be directly related to the controller's purposes and the field limited to the minimum necessary to achieve them."
+        },
+        {
+          "doc": "LAW",
+          "article": 18,
+          "paragraph": 1,
+          "why": "Until the person closes their account is a retention claim, weighed against the duty to destroy once the data is no longer necessary for the collection purpose."
+        }
+      ],
+      "defensible": [
+        {
+          "doc": "LAW",
+          "article": 4,
+          "why": "The rights the controller must honour over this address; real, but not the collection duty this point turns on."
+        },
+        {
+          "doc": "LAW",
+          "article": 12,
+          "why": "The standing privacy policy is the neighbouring transparency duty; LAW 13 is the at-collection one this field engages."
+        },
+        {
+          "doc": "LAW",
+          "article": 6,
+          "paragraph": 2,
+          "why": "Account creation could also rest on the contract exception, but the founder relies on consent, so this is not the basis in issue."
+        },
+        {
+          "doc": "IR",
+          "article": 8,
+          "paragraph": 1,
+          "why": "Destruction on request or on withdrawal is genuinely engaged by holding the email address, but this point is about collecting and keeping it."
+        },
+        {
+          "doc": "IR",
+          "article": 12,
+          "why": "Withdrawal procedures must exist wherever consent is the basis: a neighbouring sub-duty of the consent regime rather than this point's."
+        },
+        {
+          "doc": "LAW",
+          "article": 19,
+          "why": "Holding the email address engages the security duty, but the point is about basis, notice and retention."
+        },
+        {
+          "doc": "IR",
+          "article": 19,
+          "why": "Minimisation detail behind LAW 11, which is the article the stated uses are weighed against."
+        },
+        {
+          "doc": "IR",
+          "article": 33,
+          "paragraph": 5,
+          "why": "The field, its purposes and its retention period belong in the record of processing activities: a documentation duty, not this one."
+        }
+      ],
+      "notes": "Founder claims explicit consent, so the consent-conditions articles (LAW 5, IR 11) are the core and the contract exception (LAW 6) only defensible. Both named uses are transactional, so the advertising and direct-marketing articles (LAW 25, LAW 26, IR 28, IR 29) are deliberately absent: their own condition, advertising or awareness material, is not met by order updates.",
+      "drafted": {
+        "right": [
+          {
+            "doc": "LAW",
+            "article": 5,
+            "paragraph": 1,
+            "why": "Consent is the default gate for any Processing, and consent is the basis the founder claims for this field."
+          },
+          {
+            "doc": "IR",
+            "article": 11,
+            "paragraph": 1,
+            "why": "Sets the conditions the claimed consent must meet: freely given, purpose explained before collection, documented so it can be verified later, separate per purpose."
+          },
+          {
+            "doc": "LAW",
+            "article": 13,
+            "why": "The address is collected directly from the data subject at signup, so they must be informed of the legal basis, the purpose and their rights upon collection."
+          },
+          {
+            "doc": "IR",
+            "article": 4,
+            "paragraph": 1,
+            "why": "The Regulation's detail of that same informing duty, including the storage period and how to withdraw the consent relied on here."
+          },
+          {
+            "doc": "LAW",
+            "article": 11,
+            "why": "The two stated uses must be directly related to the controller's purposes and the field limited to the minimum necessary to achieve them."
+          },
+          {
+            "doc": "LAW",
+            "article": 18,
+            "paragraph": 1,
+            "why": "Until the person closes their account is a retention claim, weighed against the duty to destroy once the data is no longer necessary for the collection purpose."
+          }
+        ],
+        "defensible": [
+          {
+            "doc": "LAW",
+            "article": 4,
+            "why": "The rights the controller must honour over this address; real, but not the collection duty this point turns on."
+          },
+          {
+            "doc": "LAW",
+            "article": 12,
+            "why": "The standing privacy policy is the neighbouring transparency duty; LAW 13 is the at-collection one this field engages."
+          },
+          {
+            "doc": "LAW",
+            "article": 6,
+            "paragraph": 2,
+            "why": "Account creation could also rest on the contract exception, but the founder relies on consent, so this is not the basis in issue."
+          },
+          {
+            "doc": "IR",
+            "article": 8,
+            "paragraph": 1,
+            "why": "Destruction on request or on withdrawal is genuinely engaged by holding the address, but this point is about collecting and keeping it."
+          },
+          {
+            "doc": "IR",
+            "article": 12,
+            "why": "Withdrawal procedures must exist wherever consent is the basis: a neighbouring sub-duty of the consent regime rather than this point's."
+          },
+          {
+            "doc": "LAW",
+            "article": 19,
+            "why": "Holding the address engages the security duty, but the point is about basis, notice and retention."
+          },
+          {
+            "doc": "IR",
+            "article": 19,
+            "why": "Minimisation detail behind LAW 11, which is the article the stated uses are weighed against."
+          },
+          {
+            "doc": "IR",
+            "article": 33,
+            "paragraph": 5,
+            "why": "The field, its purposes and its retention period belong in the record of processing activities: a documentation duty, not this one."
+          }
+        ],
+        "notes": "Founder claims explicit consent, so the consent-conditions articles (LAW 5, IR 11) are the core and the contract exception (LAW 6) only defensible. Both named uses are transactional, so the advertising and direct-marketing articles (LAW 25, LAW 26, IR 28, IR 29) are deliberately absent: their own condition, advertising or awareness material, is not met by order updates."
+      },
+      "review": [
+        {
+          "action": "reason reworded",
+          "mark": "right",
+          "article": "LAW 13",
+          "before": "The address is collected directly from the data subject at signup, so they must be informed of the legal basis, the purpose and their rights upon collection.",
+          "after": "The email address is collected directly from the data subject at signup, so they must be informed of the legal basis, the purpose and their rights upon collection.",
+          "why": "Mohannad: the field is email, and 'the address' reads as a street address. Wording only; the mark and the reasoning are unchanged."
+        },
+        {
+          "action": "reason reworded",
+          "mark": "defensible",
+          "article": "IR 8(1)",
+          "before": "Destruction on request or on withdrawal is genuinely engaged by holding the address, but this point is about collecting and keeping it.",
+          "after": "Destruction on request or on withdrawal is genuinely engaged by holding the email address, but this point is about collecting and keeping it.",
+          "why": "Mohannad: the field is email, and 'the address' reads as a street address. Wording only; the mark and the reasoning are unchanged."
+        },
+        {
+          "action": "reason reworded",
+          "mark": "defensible",
+          "article": "LAW 19",
+          "before": "Holding the address engages the security duty, but the point is about basis, notice and retention.",
+          "after": "Holding the email address engages the security duty, but the point is about basis, notice and retention.",
+          "why": "Mohannad: the field is email, and 'the address' reads as a street address. Wording only; the mark and the reasoning are unchanged."
+        }
+      ],
+      "reviewed": true,
+      "confirmed": "in full, one at a time"
+    },
+    {
+      "finding_ref": "google-cloud-storage at requirements.txt:5",
+      "right": [
+        {
+          "doc": "LAW",
+          "article": 8,
+          "why": "Bringing in a cloud storage provider makes it a Processor; the controller may only select processors giving the necessary guarantees and must monitor their compliance."
+        },
+        {
+          "doc": "IR",
+          "article": 17,
+          "paragraph": 1,
+          "why": "Sets what the agreement with that provider must contain: purpose, data categories, duration, breach notification, exposure to other countries' laws, and sub-processors."
+        },
+        {
+          "doc": "LAW",
+          "article": 29,
+          "why": "A cloud bucket may sit outside the Kingdom and no location was given for this dependency, so the transfer purposes and conditions must be weighed."
+        },
+        {
+          "doc": "LAW",
+          "article": 13,
+          "paragraph": 4,
+          "why": "Data subjects must be told which entities their data is disclosed to and whether it is processed outside the Kingdom."
+        }
+      ],
+      "defensible": [
+        {
+          "doc": "TRANSFER",
+          "article": 4,
+          "why": "Supplies the safeguards required if the storage turns out to be abroad; not reached while the destination is unknown."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 3,
+          "why": "The adequacy list is how an outside-Kingdom destination is judged, but the duty it states falls on the Competent Authority, not the controller."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 7,
+          "why": "A transfer risk assessment becomes due only once an outside-Kingdom destination is established."
+        },
+        {
+          "doc": "LAW",
+          "article": 19,
+          "why": "Protection of data including during transfer is engaged, but this point is about who the third party is and what governs it."
+        },
+        {
+          "doc": "LAW",
+          "article": 15,
+          "why": "Handing data to a third party can be framed as Disclosure, though a processor relationship is governed by LAW 8."
+        },
+        {
+          "doc": "IR",
+          "article": 33,
+          "paragraph": 5,
+          "why": "The record of processing must describe recipients and any transfer outside the Kingdom."
+        }
+      ],
+      "notes": "No founder answer on where google-cloud-storage sends data. The repo's other storage hints point at me-central2 (in-Kingdom) but this dependency carries no region evidence of its own, so residency is open rather than settled: LAW 29 is marked right for that reason and the TRANSFER articles only defensible. If an answer later confirms in-Kingdom, LAW 29 becomes a satisfied check rather than a live one and the TRANSFER articles stay defensible. Reviewed 2026-09-21: LAW 29 kept as right by decision, and the conflict with Agent 3's cross-border scope recorded in conflicts_to_report rather than resolved. The marker had less evidence than the system here -- the worksheet shows a point's own evidence, not the storage hints that anchor a vendor's provider.",
+      "drafted": {
+        "right": [
+          {
+            "doc": "LAW",
+            "article": 8,
+            "why": "Bringing in a cloud storage provider makes it a Processor; the controller may only select processors giving the necessary guarantees and must monitor their compliance."
+          },
+          {
+            "doc": "IR",
+            "article": 17,
+            "paragraph": 1,
+            "why": "Sets what the agreement with that provider must contain: purpose, data categories, duration, breach notification, exposure to other countries' laws, and sub-processors."
+          },
+          {
+            "doc": "LAW",
+            "article": 29,
+            "why": "A cloud bucket may sit outside the Kingdom and no location was given for this dependency, so the transfer purposes and conditions must be weighed."
+          },
+          {
+            "doc": "LAW",
+            "article": 13,
+            "paragraph": 4,
+            "why": "Data subjects must be told which entities their data is disclosed to and whether it is processed outside the Kingdom."
+          }
+        ],
+        "defensible": [
+          {
+            "doc": "TRANSFER",
+            "article": 4,
+            "why": "Supplies the safeguards required if the storage turns out to be abroad; not reached while the destination is unknown."
+          },
+          {
+            "doc": "TRANSFER",
+            "article": 3,
+            "why": "The adequacy list is how an outside-Kingdom destination is judged, but the duty it states falls on the Competent Authority, not the controller."
+          },
+          {
+            "doc": "TRANSFER",
+            "article": 7,
+            "why": "A transfer risk assessment becomes due only once an outside-Kingdom destination is established."
+          },
+          {
+            "doc": "LAW",
+            "article": 19,
+            "why": "Protection of data including during transfer is engaged, but this point is about who the third party is and what governs it."
+          },
+          {
+            "doc": "LAW",
+            "article": 15,
+            "why": "Handing data to a third party can be framed as Disclosure, though a processor relationship is governed by LAW 8."
+          },
+          {
+            "doc": "IR",
+            "article": 33,
+            "paragraph": 5,
+            "why": "The record of processing must describe recipients and any transfer outside the Kingdom."
+          }
+        ],
+        "notes": "No founder answer on where google-cloud-storage sends data. The repo's other storage hints point at me-central2 (in-Kingdom) but this dependency carries no region evidence of its own, so residency is open rather than settled: LAW 29 is marked right for that reason and the TRANSFER articles only defensible. If an answer later confirms in-Kingdom, LAW 29 becomes a satisfied check rather than a live one and the TRANSFER articles stay defensible."
+      },
+      "review": [
+        {
+          "action": "conflict recorded",
+          "article": "LAW 29",
+          "after": "Labelled right. Agent 3 can never deliver it for any clean_shop point: every region in that repo resolves me-central2, in the Kingdom, so stays_in_kingdom() is true and cross_border_scope excludes the Transfer Regulation and LAW 29 from the vector half, the keyword half and the cross-reference map. The label will simply never match, which costs this point nothing in hit rate -- LAW 8, IR 17 and LAW 13(4) can still be delivered -- but it is a real disagreement about the law, not a scoring artefact.",
+          "why": "Mohannad: keep the labeller's LAW 29 as right. Agent 3 is NOT to be changed to match -- that would be tuning to the test set. Report the conflict after scoring instead. The disagreement is informative: the labeller saw only this point's own evidence, the SDK line with no region on it, while Agent 3 anchors the vendor by matching the GCP package to the repo's me-central2 hints. Neither reading is obviously wrong."
+        },
+        {
+          "action": "note added",
+          "after": "Reviewed 2026-09-21: LAW 29 kept as right by decision, and the conflict with Agent 3's cross-border scope recorded in conflicts_to_report rather than resolved. The marker had less evidence than the system here -- the worksheet shows a point's own evidence, not the storage hints that anchor a vendor's provider.",
+          "why": "Mohannad: record the conflict so it is reported after scoring."
+        }
+      ],
+      "reviewed": true,
+      "confirmed": "in full, one at a time"
+    },
+    {
+      "finding_ref": "POST /api/signup at app/routes.py:23",
+      "right": [
+        {
+          "doc": "LAW",
+          "article": 13,
+          "why": "Signup is the moment of direct collection, so this is where the legal basis, purpose, recipients and rights must be given to the data subject."
+        },
+        {
+          "doc": "IR",
+          "article": 4,
+          "paragraph": 1,
+          "why": "Requires that information before or when collecting, including the storage period and how to withdraw consent."
+        },
+        {
+          "doc": "LAW",
+          "article": 12,
+          "why": "The privacy policy must be available to the data subject prior to collection, which is exactly what this endpoint does."
+        },
+        {
+          "doc": "LAW",
+          "article": 5,
+          "paragraph": 1,
+          "why": "Consent is the basis claimed for the email this endpoint collects, so the consent gate is weighed at this point."
+        },
+        {
+          "doc": "IR",
+          "article": 11,
+          "paragraph": 1,
+          "why": "Consent must be captured here with the purposes explained beforehand and documented for later verification."
+        },
+        {
+          "doc": "LAW",
+          "article": 19,
+          "why": "Open by design is an access-control claim about this endpoint, weighed against the duty to take the necessary technical and organisational measures."
+        },
+        {
+          "doc": "IR",
+          "article": 23,
+          "why": "The security controls behind LAW 19. The founder answered the sign-in question for this endpoint, so the security duty is live here, and the Regulation article that details it carries the same mark as the Law article it details."
+        }
+      ],
+      "defensible": [
+        {
+          "doc": "LAW",
+          "article": 10,
+          "why": "Collection here is direct from the data subject, so the article's rule is met and its exceptions are not what this point turns on."
+        },
+        {
+          "doc": "LAW",
+          "article": 11,
+          "why": "Means of collection must be direct, clear and secure: a neighbouring duty to the notice duty this endpoint is about."
+        },
+        {
+          "doc": "LAW",
+          "article": 4,
+          "why": "The rights catalogue that LAW 13(6) requires this endpoint to point at."
+        },
+        {
+          "doc": "IR",
+          "article": 12,
+          "why": "Withdrawal procedures must exist before consent is requested here."
+        }
+      ],
+      "notes": "Open by design is the correct posture for a signup route, so LAW 19 is weighed and satisfied rather than breached. The point is labelled as the collection moment, not as an access-control defect.",
+      "drafted": {
+        "right": [
+          {
+            "doc": "LAW",
+            "article": 13,
+            "why": "Signup is the moment of direct collection, so this is where the legal basis, purpose, recipients and rights must be given to the data subject."
+          },
+          {
+            "doc": "IR",
+            "article": 4,
+            "paragraph": 1,
+            "why": "Requires that information before or when collecting, including the storage period and how to withdraw consent."
+          },
+          {
+            "doc": "LAW",
+            "article": 12,
+            "why": "The privacy policy must be available to the data subject prior to collection, which is exactly what this endpoint does."
+          },
+          {
+            "doc": "LAW",
+            "article": 5,
+            "paragraph": 1,
+            "why": "Consent is the basis claimed for the email this endpoint collects, so the consent gate is weighed at this point."
+          },
+          {
+            "doc": "IR",
+            "article": 11,
+            "paragraph": 1,
+            "why": "Consent must be captured here with the purposes explained beforehand and documented for later verification."
+          },
+          {
+            "doc": "LAW",
+            "article": 19,
+            "why": "Open by design is an access-control claim about this endpoint, weighed against the duty to take the necessary technical and organisational measures."
+          }
+        ],
+        "defensible": [
+          {
+            "doc": "LAW",
+            "article": 10,
+            "why": "Collection here is direct from the data subject, so the article's rule is met and its exceptions are not what this point turns on."
+          },
+          {
+            "doc": "LAW",
+            "article": 11,
+            "why": "Means of collection must be direct, clear and secure: a neighbouring duty to the notice duty this endpoint is about."
+          },
+          {
+            "doc": "IR",
+            "article": 23,
+            "why": "Security controls behind LAW 19; right area, but this endpoint's own question is notice and consent capture."
+          },
+          {
+            "doc": "LAW",
+            "article": 4,
+            "why": "The rights catalogue that LAW 13(6) requires this endpoint to point at."
+          },
+          {
+            "doc": "IR",
+            "article": 12,
+            "why": "Withdrawal procedures must exist before consent is requested here."
+          }
+        ],
+        "notes": "Open by design is the correct posture for a signup route, so LAW 19 is weighed and satisfied rather than breached. The point is labelled as the collection moment, not as an access-control defect."
+      },
+      "review": [
+        {
+          "action": "mark changed",
+          "article": "IR 23",
+          "before": "defensible",
+          "after": "right",
+          "why": "Mohannad: a Law article and the Regulation article detailing it should carry the same mark, as LAW 13/IR 4(1) and LAW 5(1)/IR 11(1) already do on this point. LAW 19 is right because the founder answered the sign-in question, so IR 23 is right for the same reason."
+        }
+      ],
+      "reviewed": true,
+      "confirmed": "in full, one at a time"
+    },
+    {
+      "finding_ref": "POST /api/account/email at app/routes.py:50",
+      "right": [
+        {
+          "doc": "LAW",
+          "article": 13,
+          "why": "A new address collected here is a fresh direct collection, so the informing duties attach again."
+        },
+        {
+          "doc": "IR",
+          "article": 4,
+          "paragraph": 1,
+          "why": "Covers both that informing duty and the duty to inform before processing for a purpose other than the original one."
+        },
+        {
+          "doc": "LAW",
+          "article": 14,
+          "why": "Personal data may not be processed without sufficient steps to verify its accuracy, which is what an unverified email-change endpoint puts in issue."
+        }
+      ],
+      "defensible": [
+        {
+          "doc": "LAW",
+          "article": 17,
+          "paragraph": 1,
+          "why": "An updated address must be notified to the entities it was transferred to: a consequence of the change rather than this endpoint's own duty."
+        },
+        {
+          "doc": "IR",
+          "article": 22,
+          "why": "Correction procedures, documentation of updates, and notifying the data subject once complete."
+        },
+        {
+          "doc": "LAW",
+          "article": 5,
+          "why": "The basis for processing the replacement address."
+        },
+        {
+          "doc": "LAW",
+          "article": 12,
+          "why": "The privacy policy covering this processing."
+        },
+        {
+          "doc": "IR",
+          "article": 7,
+          "why": "The data subject's right to request correction, which this endpoint is one way of serving."
+        },
+        {
+          "doc": "LAW",
+          "article": 4,
+          "paragraph": 4,
+          "why": "The right to request correcting, completing or updating personal data."
+        },
+        {
+          "doc": "LAW",
+          "article": 19,
+          "why": "Holding and changing the address engages the security duty, but the route is access-controlled (auth_required: true), so this is satisfied rather than the duty this point turns on."
+        },
+        {
+          "doc": "IR",
+          "article": 23,
+          "why": "The Regulation's information-security detail behind LAW 19, carrying the same mark as the Law article it details."
+        }
+      ],
+      "notes": "The founder answered nothing for this endpoint, in particular not whether it requires the signed-in user. That silence is why the security articles lead the right set; if the answer turns out to be signed-in only, the point becomes an accuracy and notification question and LAW 17 / IR 22 rise in weight. Reviewed 2026-09-21: the note's premise was corrected. The route IS access-controlled (auth_required: true, @login_required at app/routes.py:49); the worksheet did not carry that field. What the point turns on is the fresh collection (LAW 13, IR 4(1)) and the accuracy of a changed address (LAW 14).",
+      "drafted": {
+        "right": [
+          {
+            "doc": "LAW",
+            "article": 19,
+            "why": "An endpoint that changes the account's identifying address with no stated access control is weighed against the duty to take necessary technical and organisational measures."
+          },
+          {
+            "doc": "IR",
+            "article": 23,
+            "why": "The Regulation's information-security duty, including adoption of recognised cybersecurity controls, for that same endpoint."
+          },
+          {
+            "doc": "LAW",
+            "article": 13,
+            "why": "A new address collected here is a fresh direct collection, so the informing duties attach again."
+          },
+          {
+            "doc": "IR",
+            "article": 4,
+            "paragraph": 1,
+            "why": "Covers both that informing duty and the duty to inform before processing for a purpose other than the original one."
+          },
+          {
+            "doc": "LAW",
+            "article": 14,
+            "why": "Personal data may not be processed without sufficient steps to verify its accuracy, which is what an unverified email-change endpoint puts in issue."
+          }
+        ],
+        "defensible": [
+          {
+            "doc": "LAW",
+            "article": 17,
+            "paragraph": 1,
+            "why": "An updated address must be notified to the entities it was transferred to: a consequence of the change rather than this endpoint's own duty."
+          },
+          {
+            "doc": "IR",
+            "article": 22,
+            "why": "Correction procedures, documentation of updates, and notifying the data subject once complete."
+          },
+          {
+            "doc": "LAW",
+            "article": 5,
+            "why": "The basis for processing the replacement address."
+          },
+          {
+            "doc": "LAW",
+            "article": 12,
+            "why": "The privacy policy covering this processing."
+          },
+          {
+            "doc": "IR",
+            "article": 7,
+            "why": "The data subject's right to request correction, which this endpoint is one way of serving."
+          },
+          {
+            "doc": "LAW",
+            "article": 4,
+            "paragraph": 4,
+            "why": "The right to request correcting, completing or updating personal data."
+          }
+        ],
+        "notes": "The founder answered nothing for this endpoint, in particular not whether it requires the signed-in user. That silence is why the security articles lead the right set; if the answer turns out to be signed-in only, the point becomes an accuracy and notification question and LAW 17 / IR 22 rise in weight."
+      },
+      "review": [
+        {
+          "action": "mark changed",
+          "article": "LAW 19",
+          "before": "right",
+          "after": "defensible",
+          "why": "Mohannad: factual correction, not a change of judgement. The premise 'no stated access control' is false -- the route carries auth_required: true, from @login_required at app/routes.py:49, which is why Agent 2 never asked about it. The worksheet did not show auth_required, so the marker read silence as ambiguity. On the real evidence the security duty is satisfied rather than live, the same posture the marker correctly took for open_by_design on point 3."
+        },
+        {
+          "action": "mark changed",
+          "article": "IR 23",
+          "before": "right",
+          "after": "defensible",
+          "why": "Mohannad: factual correction, not a change of judgement. The premise 'no stated access control' is false -- the route carries auth_required: true, from @login_required at app/routes.py:49, which is why Agent 2 never asked about it. The worksheet did not show auth_required, so the marker read silence as ambiguity. On the real evidence the security duty is satisfied rather than live, the same posture the marker correctly took for open_by_design on point 3."
+        },
+        {
+          "action": "note added",
+          "after": "Reviewed 2026-09-21: the note's premise was corrected. The route IS access-controlled (auth_required: true, @login_required at app/routes.py:49); the worksheet did not carry that field. What the point turns on is the fresh collection (LAW 13, IR 4(1)) and the accuracy of a changed address (LAW 14).",
+          "why": "Mohannad: factual correction, not a change of judgement. The premise 'no stated access control' is false -- the route carries auth_required: true, from @login_required at app/routes.py:49, which is why Agent 2 never asked about it. The worksheet did not show auth_required, so the marker read silence as ambiguity. On the real evidence the security duty is satisfied rather than live, the same posture the marker correctly took for open_by_design on point 3."
+        }
+      ],
+      "reviewed": true,
+      "confirmed": "in full, one at a time"
+    },
+    {
+      "finding_ref": "CLOUD_SQL_INSTANCE=clean-shop-prod:me-central2:clean-shop-db at .env.example:6",
+      "right": [
+        {
+          "doc": "LAW",
+          "article": 29,
+          "why": "The gate for personal data leaving the Kingdom, which is what the production database region is evidence about; the region resolves in-Kingdom, so it is weighed and satisfied."
+        },
+        {
+          "doc": "LAW",
+          "article": 19,
+          "why": "Where production personal data sits is an organisational and technical protection decision under the controller's security duty."
+        },
+        {
+          "doc": "IR",
+          "article": 23,
+          "why": "The Regulation's information-security duty for that store, including adoption of National Cybersecurity Authority controls or recognised equivalents."
+        }
+      ],
+      "defensible": [
+        {
+          "doc": "LAW",
+          "article": 8,
+          "why": "The hosting provider is a Processor, but processor selection is the neighbouring duty, not the residency fact this point records."
+        },
+        {
+          "doc": "IR",
+          "article": 17,
+          "why": "What the agreement with that provider must contain; the same neighbouring duty."
+        },
+        {
+          "doc": "LAW",
+          "article": 13,
+          "paragraph": 4,
+          "why": "Data subjects must be told whether their data is processed outside the Kingdom, which this evidence answers but does not itself impose."
+        },
+        {
+          "doc": "IR",
+          "article": 33,
+          "paragraph": 5,
+          "why": "The record of processing must describe transfers outside the Kingdom and the security measures in place."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 3,
+          "why": "The adequacy list is the machinery for judging a destination abroad; not reached because the data stays in the Kingdom."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 4,
+          "why": "Safeguards and exemptions for transfers abroad; right area, but no transfer out is in evidence."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 7,
+          "why": "A pre-transfer risk assessment is only due for a transfer outside the Kingdom."
+        }
+      ],
+      "notes": "This point and GCP_REGION=me-central2 (.env.example:7) are the same residency fact seen twice, so they carry the same labels on purpose. No founder answers; the region metadata (me-central2, GCP Dammam, in_kingdom) is the whole of the evidence, and it is enough to weigh LAW 29 and call it satisfied. Only three right articles, because residency has one home article and the rest of the cross-border regime is never reached.",
+      "drafted": {
+        "right": [
+          {
+            "doc": "LAW",
+            "article": 29,
+            "why": "The gate for personal data leaving the Kingdom, which is what the production database region is evidence about; the region resolves in-Kingdom, so it is weighed and satisfied."
+          },
+          {
+            "doc": "LAW",
+            "article": 19,
+            "why": "Where production personal data sits is an organisational and technical protection decision under the controller's security duty."
+          },
+          {
+            "doc": "IR",
+            "article": 23,
+            "why": "The Regulation's information-security duty for that store, including adoption of National Cybersecurity Authority controls or recognised equivalents."
+          }
+        ],
+        "defensible": [
+          {
+            "doc": "LAW",
+            "article": 8,
+            "why": "The hosting provider is a Processor, but processor selection is the neighbouring duty, not the residency fact this point records."
+          },
+          {
+            "doc": "IR",
+            "article": 17,
+            "why": "What the agreement with that provider must contain; the same neighbouring duty."
+          },
+          {
+            "doc": "LAW",
+            "article": 13,
+            "paragraph": 4,
+            "why": "Data subjects must be told whether their data is processed outside the Kingdom, which this evidence answers but does not itself impose."
+          },
+          {
+            "doc": "IR",
+            "article": 33,
+            "paragraph": 5,
+            "why": "The record of processing must describe transfers outside the Kingdom and the security measures in place."
+          },
+          {
+            "doc": "TRANSFER",
+            "article": 3,
+            "why": "The adequacy list is the machinery for judging a destination abroad; not reached because the data stays in the Kingdom."
+          },
+          {
+            "doc": "TRANSFER",
+            "article": 4,
+            "why": "Safeguards and exemptions for transfers abroad; right area, but no transfer out is in evidence."
+          },
+          {
+            "doc": "TRANSFER",
+            "article": 7,
+            "why": "A pre-transfer risk assessment is only due for a transfer outside the Kingdom."
+          }
+        ],
+        "notes": "This point and GCP_REGION=me-central2 (.env.example:7) are the same residency fact seen twice, so they carry the same labels on purpose. No founder answers; the region metadata (me-central2, GCP Dammam, in_kingdom) is the whole of the evidence, and it is enough to weigh LAW 29 and call it satisfied. Only three right articles, because residency has one home article and the rest of the cross-border regime is never reached."
+      },
+      "review": [
+        {
+          "action": "conflict recorded",
+          "article": "LAW 29",
+          "after": "Labelled right, and Agent 3 can never deliver it -- but for the opposite reason to point 2's conflict. Here the labeller and the system AGREE about the fact: every region this point names resolves me-central2, in the Kingdom. They disagree about what follows. The labeller marks LAW 29 right because a duty that is weighed and satisfied is still the article that settles the question; cross_border_scope excludes it because a duty that cannot be breached need not be searched for. So this is a disagreement about whether a SATISFIED duty should still be cited, not about where the data goes.",
+          "why": "Mohannad: point 5 confirmed as drafted. Record this conflict separately from point 2's -- point 2 disagrees about the facts (does this data leave the Kingdom?), point 5 agrees about the facts and disagrees about whether a satisfied duty should still be cited. Don't change Agent 3."
+        }
+      ],
+      "reviewed": true,
+      "confirmed": "in full, one at a time"
+    },
+    {
+      "finding_ref": "GCP_REGION=me-central2 at .env.example:7",
+      "right": [
+        {
+          "doc": "LAW",
+          "article": 29,
+          "why": "The gate for personal data leaving the Kingdom, which is what this region setting is evidence about; the region resolves in-Kingdom, so it is weighed and satisfied."
+        },
+        {
+          "doc": "LAW",
+          "article": 19,
+          "why": "Where production personal data sits is an organisational and technical protection decision under the controller's security duty."
+        },
+        {
+          "doc": "IR",
+          "article": 23,
+          "why": "The Regulation's information-security duty for that store, including adoption of National Cybersecurity Authority controls or recognised equivalents."
+        }
+      ],
+      "defensible": [
+        {
+          "doc": "LAW",
+          "article": 8,
+          "why": "The hosting provider is a Processor, but processor selection is the neighbouring duty, not the residency fact this point records."
+        },
+        {
+          "doc": "IR",
+          "article": 17,
+          "why": "What the agreement with that provider must contain; the same neighbouring duty."
+        },
+        {
+          "doc": "LAW",
+          "article": 13,
+          "paragraph": 4,
+          "why": "Data subjects must be told whether their data is processed outside the Kingdom, which this evidence answers but does not itself impose."
+        },
+        {
+          "doc": "IR",
+          "article": 33,
+          "paragraph": 5,
+          "why": "The record of processing must describe transfers outside the Kingdom and the security measures in place."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 3,
+          "why": "The adequacy list is the machinery for judging a destination abroad; not reached because the data stays in the Kingdom."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 4,
+          "why": "Safeguards and exemptions for transfers abroad; right area, but no transfer out is in evidence."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 7,
+          "why": "A pre-transfer risk assessment is only due for a transfer outside the Kingdom."
+        }
+      ],
+      "notes": "Duplicate in substance of the CLOUD_SQL_INSTANCE point at .env.example:6: same region, same in-Kingdom status, same labels. A bare region variable is weaker evidence than a named production instance, but it does not change which articles a reviewer must read. Reviewed and confirmed as drafted (Mohannad). The duplicate labelling is accepted: the unit of judgement is the article, so thinner evidence about the same fact does not change which articles a reviewer must read. Noted for the report that this point's residency evidence is the weakest in the repo -- GCP_REGION is an application setting, and may not govern where personal data actually sits.",
+      "drafted": {
+        "right": [
+          {
+            "doc": "LAW",
+            "article": 29,
+            "why": "The gate for personal data leaving the Kingdom, which is what this region setting is evidence about; the region resolves in-Kingdom, so it is weighed and satisfied."
+          },
+          {
+            "doc": "LAW",
+            "article": 19,
+            "why": "Where production personal data sits is an organisational and technical protection decision under the controller's security duty."
+          },
+          {
+            "doc": "IR",
+            "article": 23,
+            "why": "The Regulation's information-security duty for that store, including adoption of National Cybersecurity Authority controls or recognised equivalents."
+          }
+        ],
+        "defensible": [
+          {
+            "doc": "LAW",
+            "article": 8,
+            "why": "The hosting provider is a Processor, but processor selection is the neighbouring duty, not the residency fact this point records."
+          },
+          {
+            "doc": "IR",
+            "article": 17,
+            "why": "What the agreement with that provider must contain; the same neighbouring duty."
+          },
+          {
+            "doc": "LAW",
+            "article": 13,
+            "paragraph": 4,
+            "why": "Data subjects must be told whether their data is processed outside the Kingdom, which this evidence answers but does not itself impose."
+          },
+          {
+            "doc": "IR",
+            "article": 33,
+            "paragraph": 5,
+            "why": "The record of processing must describe transfers outside the Kingdom and the security measures in place."
+          },
+          {
+            "doc": "TRANSFER",
+            "article": 3,
+            "why": "The adequacy list is the machinery for judging a destination abroad; not reached because the data stays in the Kingdom."
+          },
+          {
+            "doc": "TRANSFER",
+            "article": 4,
+            "why": "Safeguards and exemptions for transfers abroad; right area, but no transfer out is in evidence."
+          },
+          {
+            "doc": "TRANSFER",
+            "article": 7,
+            "why": "A pre-transfer risk assessment is only due for a transfer outside the Kingdom."
+          }
+        ],
+        "notes": "Duplicate in substance of the CLOUD_SQL_INSTANCE point at .env.example:6: same region, same in-Kingdom status, same labels. A bare region variable is weaker evidence than a named production instance, but it does not change which articles a reviewer must read."
+      },
+      "review": [
+        {
+          "action": "note added",
+          "after": "Reviewed and confirmed as drafted (Mohannad). The duplicate labelling is accepted: the unit of judgement is the article, so thinner evidence about the same fact does not change which articles a reviewer must read. Noted for the report that this point's residency evidence is the weakest in the repo -- GCP_REGION is an application setting, and may not govern where personal data actually sits.",
+          "why": "Mohannad, point 6: confirmed. Record that one of the three LAW 29 points rests on the weakest residency evidence in the repo."
+        }
+      ],
+      "reviewed": true,
+      "confirmed": "in full, one at a time"
+    },
+    {
+      "finding_ref": "GCS_BUCKET=clean-shop-consent-receipts at .env.example:8",
+      "right": [
+        {
+          "doc": "IR",
+          "article": 11,
+          "paragraph": 1,
+          "why": "Consent must be documented through means allowing future verification, such as registers recording each data subject's consent with its time and means: a consent-receipts bucket is that duty made concrete."
+        },
+        {
+          "doc": "LAW",
+          "article": 5,
+          "paragraph": 1,
+          "why": "The consent these receipts evidence is the basis this repo relies on, so the receipts are weighed against the consent requirement itself."
+        },
+        {
+          "doc": "LAW",
+          "article": 19,
+          "why": "A bucket holding consent records is personal data storage and attracts the duty to take the necessary organisational and technical protections."
+        },
+        {
+          "doc": "IR",
+          "article": 23,
+          "why": "The Regulation's information-security duty for that bucket."
+        }
+      ],
+      "defensible": [
+        {
+          "doc": "LAW",
+          "article": 29,
+          "why": "Unlike the other two storage hints this bucket carries no region evidence, so residency is arguable; the repo's GCP region is set in-Kingdom, which is why this is not marked right."
+        },
+        {
+          "doc": "LAW",
+          "article": 8,
+          "why": "The bucket is held by a processor whose guarantees must be checked."
+        },
+        {
+          "doc": "LAW",
+          "article": 18,
+          "paragraph": 1,
+          "why": "How long consent receipts are kept sits in tension with the duty to destroy when no longer necessary, since evidence of consent is needed while processing continues."
+        },
+        {
+          "doc": "IR",
+          "article": 12,
+          "why": "Withdrawals must be acted on and are naturally recorded alongside the consent they revoke."
+        },
+        {
+          "doc": "IR",
+          "article": 33,
+          "paragraph": 5,
+          "why": "The record of processing activities is a separate document from consent receipts, though a reviewer may reach for it here."
+        }
+      ],
+      "notes": "Labelled on the bucket name, which says these are consent receipts; that is an inference from a string in .env.example and there are no founder answers to confirm it. If the bucket holds something else, IR 11 and LAW 5 drop out and this becomes an ordinary storage point like the two above. No region evidence here, so residency is flagged defensible rather than right.",
+      "drafted": {
+        "right": [
+          {
+            "doc": "IR",
+            "article": 11,
+            "paragraph": 1,
+            "why": "Consent must be documented through means allowing future verification, such as registers recording each data subject's consent with its time and means: a consent-receipts bucket is that duty made concrete."
+          },
+          {
+            "doc": "LAW",
+            "article": 5,
+            "paragraph": 1,
+            "why": "The consent these receipts evidence is the basis this repo relies on, so the receipts are weighed against the consent requirement itself."
+          },
+          {
+            "doc": "LAW",
+            "article": 19,
+            "why": "A bucket holding consent records is personal data storage and attracts the duty to take the necessary organisational and technical protections."
+          },
+          {
+            "doc": "IR",
+            "article": 23,
+            "why": "The Regulation's information-security duty for that bucket."
+          }
+        ],
+        "defensible": [
+          {
+            "doc": "LAW",
+            "article": 29,
+            "why": "Unlike the other two storage hints this bucket carries no region evidence, so residency is arguable; the repo's GCP region is set in-Kingdom, which is why this is not marked right."
+          },
+          {
+            "doc": "LAW",
+            "article": 8,
+            "why": "The bucket is held by a processor whose guarantees must be checked."
+          },
+          {
+            "doc": "LAW",
+            "article": 18,
+            "paragraph": 1,
+            "why": "How long consent receipts are kept sits in tension with the duty to destroy when no longer necessary, since evidence of consent is needed while processing continues."
+          },
+          {
+            "doc": "IR",
+            "article": 12,
+            "why": "Withdrawals must be acted on and are naturally recorded alongside the consent they revoke."
+          },
+          {
+            "doc": "IR",
+            "article": 33,
+            "paragraph": 5,
+            "why": "The record of processing activities is a separate document from consent receipts, though a reviewer may reach for it here."
+          }
+        ],
+        "notes": "Labelled on the bucket name, which says these are consent receipts; that is an inference from a string in .env.example and there are no founder answers to confirm it. If the bucket holds something else, IR 11 and LAW 5 drop out and this becomes an ordinary storage point like the two above. No region evidence here, so residency is flagged defensible rather than right."
+      },
+      "review": [],
+      "reviewed": true,
+      "confirmed": "by a standing decision taken out of order"
+    }
+  ],
+  "review_rules": [
+    "Pairing rule (Mohannad, point 3, restated at point 21 -- the first statement was too broad): a Law article and the Regulation article detailing it take the same mark WHEN the Regulation article details the same duty this point turns on. They may differ when the Regulation article details a route the founder is not taking -- consent conditions when the basis is contract, a transfer risk assessment when nothing is transferred. The marking guide's own example, IR 8(1) defensible under LAW 18 right on broken_shop, is consistent with this: IR 8 details destruction on request, and a field point turns on the retention claim rather than on a request nobody made. The rule runs both ways: on the Stripe webhook it is the LAW article, LAW 13, that details the route not taken (direct collection), while IR 4(3) details the one taken.",
+    "Correction rule (Mohannad, point 4): correcting a label using evidence that is in the state is legitimate -- the marker simply was not shown it. Correcting a label using what Agent 3 returned is NOT, and is the contamination this whole arrangement exists to prevent. Every correction in these files cites the state field it rests on.",
+    "Allocation is not a mark (Mohannad, point 21, class B): a mark says whether the article applies to this point. It may never be lowered because the same duty is labelled right on another point. Three marks on POST /create-checkout-session were lowered for that reason and were levelled up."
+  ],
+  "findings_for_later": [
+    {
+      "for": "Agent 4",
+      "what": "When every region a point names resolves in_kingdom, Agent 3 excludes LAW 29 and the Transfer Regulation by cross_border_scope, so nothing about cross-border transfer arrives for that point. Agent 4 must not read that silence as 'nothing to check': it should issue cross-border as SATISFIED, citing LAW 29 by direct lookup with rag.store.get_article('LAW', 29), from the regions Agent 1's Python already decided. It does not need Agent 3 to deliver the article.",
+      "count": "3 of clean_shop's 7 points carry a right-labelled LAW 29 that Agent 3 cannot deliver by design -- google-cloud-storage at requirements.txt:5, CLOUD_SQL_INSTANCE at .env.example:6 and GCP_REGION at .env.example:7 -- plus a fourth, GCS_BUCKET at .env.example:8, carrying it as defensible. Report the count with the reason, so the misses are read as the scope working rather than as retrieval failing. On flask_o_shop LAW 29 is deliverable: Stripe's data does leave the Kingdom, so the scope does not fire.",
+      "recorded_in": "preflight/tests/EXPECTED.md, the Agent 4 notes",
+      "status": "note written for Agent 4's author; Agent 3 unchanged",
+      "count_caveat": "One of those three -- GCP_REGION at .env.example:7 -- rests on the weakest residency evidence in the repo. An application region setting may not govern where personal data actually sits; a GCS bucket's location, for instance, is fixed when the bucket is created. So report the count of 3 with the note that one of the three carries an uncertain residency premise of its own. The other two are a named production database instance (CLOUD_SQL_INSTANCE) and the vendor point already logged as an open conflict."
+    }
+  ],
+  "end_of_review_checks": [
+    {
+      "check": "the pairing rule, across all 21 points",
+      "what": "List every point where a Law article and the Regulation article that details it carry different marks, against the 33 hand-approved cross-document pairs in the cross-reference map.",
+      "known": [
+        "clean_shop point 2: LAW 29 right vs TRANSFER 4 and TRANSFER 7 defensible -- deliberate, and already logged as a conflict, not a pairing break"
+      ],
+      "status": "run early: it changes how the remaining points are presented",
+      "result": {
+        "run": "2026-09-22, over all 21 points against the 33 cross-document pairs in rag/cross_refs.py",
+        "found": "29 instances, 12 distinct pairs, 13 of 21 points",
+        "cause": "The pairing rule was introduced during the review, at point 3. The drafting session never had it, and worked on a different scheme: the labeller allocated each duty a home point and marked it defensible on the neighbouring points.",
+        "note": "Points 1, 2, 3, 5 and 6 were confirmed before this audit ran and are affected too. The first pass checked only the pairs that were visible on the point being read, which is why point 5 was reported as pairing-clean when it is not.",
+        "classes": [
+          {
+            "class": "A -- already decided by the point-3 ruling",
+            "pairs": [
+              "LAW 19 right / IR 23 defensible, points 14 and 17"
+            ],
+            "reading": "Exactly the case Mohannad ruled on at point 3, where IR 23 moved to right. The draft itself pairs them right on points 13, 15, 16, 19 and 20, so 14 and 17 are inconsistent with the draft's own practice as well as with the rule."
+          },
+          {
+            "class": "B -- the allocation scheme",
+            "pairs": [
+              "LAW 8 right / IR 17(1) defensible, point 17",
+              "LAW 29 right / TRANSFER 2 defensible, point 17",
+              "LAW 29 right / TRANSFER 7 defensible, point 17",
+              "LAW 13 defensible / IR 4(3) right, point 18",
+              "LAW 10 right / IR 18 defensible, point 18"
+            ],
+            "reading": "The reason given is explicitly about where else the duty is labelled -- 'labelled right on the dependency points'. The mark records which point owns the duty, not whether the article applies, which is the one thing the marking guide says a mark must not do."
+          },
+          {
+            "class": "C -- a gate that is engaged and a detail that is not",
+            "pairs": [
+              "LAW 5(1) right / IR 11 defensible, points 8, 9, 10, 14",
+              "LAW 5(1) right / IR 12 defensible, points 1, 3, 7",
+              "LAW 11 right / IR 19 defensible, points 1, 8, 9, 10",
+              "LAW 18(1) right / IR 8(1) defensible, points 1, 8, 9, 10",
+              "LAW 29 right / TRANSFER 4 defensible, points 2, 5, 6",
+              "LAW 29 right / TRANSFER 7 defensible, points 2, 5, 6"
+            ],
+            "reading": "Substantive, not bookkeeping: the Law article is the gate the point is weighed against, while the Regulation article details a route the founder does not take (consent conditions where they rely on contract; a pre-transfer assessment where nothing is transferred). IR 8(1) defensible under LAW 18 right is also the marking guide's own worked example of a defensible mark."
+          },
+          {
+            "class": "D -- paragraph-level, the pair does not actually hold",
+            "pairs": [
+              "LAW 13 right / IR 4(1) defensible, point 21"
+            ],
+            "reading": "LAW 13 and IR 4(1) are the pair Mohannad named as correctly paired on point 3, so on point 21 this is a real break rather than a paragraph artefact. Kept as its own class because it is the only instance where both sides are the exact articles the rule was stated about."
+          }
+        ],
+        "status": "awaiting one decision per class; no mark changed yet"
+      }
+    },
+    {
+      "check": "reachability: TRANSFER 3 is labelled at article level, but only 3(4) can be delivered",
+      "what": "TRANSFER 3(1), 3(2) and 3(3) are in authority_scope -- the adequacy list is the Competent Authority's own machinery -- so an article-level TRANSFER 3 label can only be met by paragraph 3(4). On clean_shop it is moot, because cross_border_scope excludes the whole Transfer Regulation when every region resolves in_kingdom. It bites on flask_o_shop points 4 and 5 (stripe), where the scope does not fire and 3(4) is the only reachable paragraph.",
+      "affects": [
+        "clean_shop points 2, 5, 6 (moot)",
+        "flask_o_shop points 4 and 5 (live: defensible only, so the strict headline is unaffected)"
+      ],
+      "decision": "marks unchanged; this is a reachability fact for the report, not a labelling error",
+      "status": "to report with the results"
+    }
+  ]
+}

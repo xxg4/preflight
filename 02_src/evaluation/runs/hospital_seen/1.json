@@ -1,0 +1,2866 @@
+{
+ "repo": {
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\preflight_clone_k4aznm17\\REST-API",
+  "commit_sha": "f72d70cb21eccbc505f78989289a24d682722f59",
+  "languages": [
+   "Python"
+  ],
+  "files_scanned": 5
+ },
+ "scan_status": {
+  "tools": {
+   "collect_files": "partial",
+   "personal_data_fields": "ok",
+   "third_party_sdks": "ok",
+   "collection_endpoints": "partial",
+   "consent_signals": "ok",
+   "storage_hints": "ok",
+   "interpret": "ok"
+  },
+  "skipped": [
+   {
+    "tool": "collect_files",
+    "source": "instance/database.db",
+    "reason": "unreadable: skipped, binary content that may hold data the scanner can't read"
+   },
+   {
+    "tool": "collection_endpoints",
+    "source": "app.py",
+    "reason": "unreadable: routes registered by add_resource() on lines 418, 419, 420, 421, 422, 423, 424, 425, 426, 427 aren't read"
+   }
+  ]
+ },
+ "label_basis": {
+  "third_party_sdks.data_leaves_country": "model_judgment"
+ },
+ "personal_data_fields": [
+  {
+   "field": "name",
+   "source": "database_schema.py",
+   "line": 17,
+   "snippet": "name = db.Column(db.String(100), nullable=False)",
+   "category": "identifier",
+   "confidence": "low"
+  },
+  {
+   "field": "age",
+   "source": "database_schema.py",
+   "line": 18,
+   "snippet": "age = db.Column(db.Integer, nullable=False)",
+   "category": "identifier",
+   "confidence": "low"
+  },
+  {
+   "field": "gender",
+   "source": "database_schema.py",
+   "line": 21,
+   "snippet": "gender = db.Column(db.String(10), nullable=False)",
+   "category": "other",
+   "confidence": "low"
+  },
+  {
+   "field": "disease",
+   "source": "database_schema.py",
+   "line": 22,
+   "snippet": "disease = db.Column(db.String(50), nullable=False)",
+   "category": "health",
+   "confidence": "high"
+  }
+ ],
+ "third_party_sdks": [],
+ "collection_endpoints": [],
+ "consent_signals": {
+  "found": false,
+  "evidence": [],
+  "searched_for": [
+   "consent",
+   "opt_in",
+   "agree",
+   "tos_accepted",
+   "privacy_policy",
+   "terms",
+   "أوافق",
+   "سياسة الخصوصية",
+   "الشروط والأحكام",
+   "شروط وأحكام",
+   "شروط الاستخدام"
+  ]
+ },
+ "storage_hints": [],
+ "unknowns": [
+  "purpose_of_processing",
+  "legal_basis",
+  "retention_period",
+  "consent_mechanism"
+ ],
+ "questions": [
+  {
+   "id": "consent_mechanism",
+   "text": "We couldn't find consent code in this repo, and your app stores name (database_schema.py:17), age (database_schema.py:18), gender (database_schema.py:21) and disease (database_schema.py:22). Where are people asked for consent, where is that consent checked on the server, and where is the record stored?",
+   "why_asked": {
+    "reason": "The scan couldn't read every file consent code could be in.",
+    "evidence": [
+     {
+      "key": "personal_data_fields",
+      "index": 0,
+      "source": "database_schema.py",
+      "line": 17
+     },
+     {
+      "key": "personal_data_fields",
+      "index": 1,
+      "source": "database_schema.py",
+      "line": 18
+     },
+     {
+      "key": "personal_data_fields",
+      "index": 2,
+      "source": "database_schema.py",
+      "line": 21
+     },
+     {
+      "key": "personal_data_fields",
+      "index": 3,
+      "source": "database_schema.py",
+      "line": 22
+     }
+    ]
+   },
+   "parts": [
+    {
+     "id": "ui_prompt",
+     "about": null,
+     "prompt": "Where are people asked for consent?",
+     "type": "choice",
+     "options": [
+      {
+       "value": "in_code",
+       "label": "In our app or website",
+       "detail": "Which file?"
+      },
+      {
+       "value": "elsewhere",
+       "label": "Somewhere else",
+       "detail": "Where?"
+      },
+      {
+       "value": "not_yet",
+       "label": "People aren't asked yet",
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "id": "server_check",
+     "about": null,
+     "prompt": "Where is that consent checked on the server?",
+     "type": "choice",
+     "options": [
+      {
+       "value": "in_code",
+       "label": "In our server code",
+       "detail": "Which file or function?"
+      },
+      {
+       "value": "elsewhere",
+       "label": "Outside this codebase",
+       "detail": "Where, for example a gateway or a consent platform?"
+      },
+      {
+       "value": "not_yet",
+       "label": "It isn't checked yet",
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "id": "storage",
+     "about": null,
+     "prompt": "Where is the record stored?",
+     "type": "choice",
+     "options": [
+      {
+       "value": "in_code",
+       "label": "In our database or storage",
+       "detail": "Which table, file or bucket?"
+      },
+      {
+       "value": "elsewhere",
+       "label": "Outside this codebase",
+       "detail": "Where, for example a consent platform?"
+      },
+      {
+       "value": "not_yet",
+       "label": "It isn't stored yet",
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "processing_basics",
+   "text": "Your app stores name (database_schema.py:17), age (database_schema.py:18), gender (database_schema.py:21) and disease (database_schema.py:22). Code can't show what this data is used for, the legal basis for processing it, or how long it's kept.",
+   "why_asked": {
+    "reason": "No code can show these, so the scan always leaves them to you.",
+    "evidence": [
+     {
+      "key": "personal_data_fields",
+      "index": 0,
+      "source": "database_schema.py",
+      "line": 17
+     },
+     {
+      "key": "personal_data_fields",
+      "index": 1,
+      "source": "database_schema.py",
+      "line": 18
+     },
+     {
+      "key": "personal_data_fields",
+      "index": 2,
+      "source": "database_schema.py",
+      "line": 21
+     },
+     {
+      "key": "personal_data_fields",
+      "index": 3,
+      "source": "database_schema.py",
+      "line": 22
+     }
+    ]
+   },
+   "parts": [
+    {
+     "id": "purpose_of_processing",
+     "about": null,
+     "prompt": "What is it used for? Name each use.",
+     "type": "text",
+     "options": []
+    },
+    {
+     "id": "legal_basis",
+     "about": null,
+     "prompt": "Which legal basis do you rely on to process it?",
+     "type": "choice",
+     "options": [
+      {
+       "value": "consent",
+       "label": "We asked for and got the user's explicit consent",
+       "detail": ""
+      },
+      {
+       "value": "contract_or_law",
+       "label": "It's necessary to fulfil a contract with the user, or required by another law",
+       "detail": ""
+      },
+      {
+       "value": "users_interest",
+       "label": "It serves the user's own interest and we couldn't reasonably reach them to ask first",
+       "detail": "What evidence do you keep that it served the user's interest and that they couldn't be reached?"
+      },
+      {
+       "value": "legitimate_interest",
+       "label": "It's a legitimate business interest of ours",
+       "detail": ""
+      },
+      {
+       "value": "public_entity",
+       "label": "We're a public entity acting for security or judicial reasons",
+       "detail": ""
+      },
+      {
+       "value": "none_apply",
+       "label": "None of these apply",
+       "detail": ""
+      },
+      {
+       "value": "not_sure",
+       "label": "We're not sure",
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "id": "retention_period",
+     "about": null,
+     "prompt": "How long do you keep it?",
+     "type": "choice",
+     "options": [
+      {
+       "value": "until_account_closed",
+       "label": "Until the person closes their account",
+       "detail": "How soon after that is it deleted?"
+      },
+      {
+       "value": "fixed_period",
+       "label": "For a fixed period",
+       "detail": "How long, counted from when?"
+      },
+      {
+       "value": "another_law",
+       "label": "As long as another law requires",
+       "detail": "Which law?"
+      },
+      {
+       "value": "not_set",
+       "label": "No period is set yet",
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "question_status": {
+  "national_id_verification": "not_triggered",
+  "consent_mechanism": "asked",
+  "endpoint_auth": "not_triggered",
+  "vendor_data_location": "not_triggered",
+  "processing_basics": "asked"
+ },
+ "answers": [
+  {
+   "question_id": "consent_mechanism",
+   "parts": [
+    {
+     "part_id": "ui_prompt",
+     "status": "answered",
+     "choice": "elsewhere",
+     "text": "Patients sign a paper consent form at the reception desk"
+    },
+    {
+     "part_id": "server_check",
+     "status": "answered",
+     "choice": "not_yet",
+     "text": ""
+    },
+    {
+     "part_id": "storage",
+     "status": "answered",
+     "choice": "elsewhere",
+     "text": "The signed forms are kept in the patient's paper file"
+    }
+   ]
+  },
+  {
+   "question_id": "processing_basics",
+   "parts": [
+    {
+     "part_id": "purpose_of_processing",
+     "status": "answered",
+     "choice": "",
+     "text": "Keeping patient records for a clinic: each patient's contact details and their heart disease, lung infection and blood pressure test results, and billing for their treatment."
+    },
+    {
+     "part_id": "legal_basis",
+     "status": "answered",
+     "choice": "legitimate_interest",
+     "text": ""
+    },
+    {
+     "part_id": "retention_period",
+     "status": "answered",
+     "choice": "not_set",
+     "text": ""
+    }
+   ]
+  }
+ ],
+ "legal_points": [
+  {
+   "finding_ref": "name at database_schema.py:17",
+   "kind": "personal_data_field",
+   "topic": "identifier",
+   "evidence": [
+    {
+     "key": "personal_data_fields",
+     "index": 0,
+     "source": "database_schema.py",
+     "line": 17
+    },
+    {
+     "key": "answers",
+     "index": 0,
+     "part_id": "ui_prompt"
+    },
+    {
+     "key": "answers",
+     "index": 0,
+     "part_id": "server_check"
+    },
+    {
+     "key": "answers",
+     "index": 0,
+     "part_id": "storage"
+    },
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "purpose_of_processing"
+    },
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "legal_basis"
+    },
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "retention_period"
+    }
+   ],
+   "queries": [
+    "Controller processing Personal Data including a person's name and health-related Sensitive Data for patient records, treatment billing, and contact details based on legitimate interest, with Consent collected on paper but not checked on the server; duties for lawful processing, Consent, and processing Sensitive Data",
+    "Controller retention of patient Personal Data and Sensitive Data for patient records, treatment billing, and contact details where no retention period is set; duties concerning retention and Destruction"
+   ],
+   "query_builder": "openai"
+  },
+  {
+   "finding_ref": "age at database_schema.py:18",
+   "kind": "personal_data_field",
+   "topic": "identifier",
+   "evidence": [
+    {
+     "key": "personal_data_fields",
+     "index": 1,
+     "source": "database_schema.py",
+     "line": 18
+    },
+    {
+     "key": "answers",
+     "index": 0,
+     "part_id": "ui_prompt"
+    },
+    {
+     "key": "answers",
+     "index": 0,
+     "part_id": "server_check"
+    },
+    {
+     "key": "answers",
+     "index": 0,
+     "part_id": "storage"
+    },
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "purpose_of_processing"
+    },
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "legal_basis"
+    },
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "retention_period"
+    }
+   ],
+   "queries": [
+    "Controller processing patients' Personal Data, including age, contact details, health information and treatment billing, for keeping patient records and clinic treatment billing based on legitimate interest; requirements for lawful processing and purpose of processing",
+    "Controller obtaining Consent from Data Subjects through signed paper consent forms, but not checking Consent before processing Personal Data; requirements for valid Consent and demonstrating or verifying Consent",
+    "Controller retaining patients' Personal Data with no retention period set; requirements for retention limitation and Destruction when the purpose of processing ends"
+   ],
+   "query_builder": "openai"
+  },
+  {
+   "finding_ref": "gender at database_schema.py:21",
+   "kind": "personal_data_field",
+   "topic": "other",
+   "evidence": [
+    {
+     "key": "personal_data_fields",
+     "index": 2,
+     "source": "database_schema.py",
+     "line": 21
+    },
+    {
+     "key": "answers",
+     "index": 0,
+     "part_id": "ui_prompt"
+    },
+    {
+     "key": "answers",
+     "index": 0,
+     "part_id": "server_check"
+    },
+    {
+     "key": "answers",
+     "index": 0,
+     "part_id": "storage"
+    },
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "purpose_of_processing"
+    },
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "legal_basis"
+    },
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "retention_period"
+    }
+   ],
+   "queries": [
+    "Controller processing patients’ Personal Data, including gender and health-related Sensitive Data, for maintaining patient records, treatment billing, and recording heart disease, lung infection, and blood-pressure test results; requirements for specifying the purpose of processing and relying on legitimate interest",
+    "Controller obtaining Consent from Data Subjects through signed paper consent forms at the clinic reception, but not checking Consent on the server; requirements for valid Consent and demonstrating or verifying Consent",
+    "Controller retention of patients’ Personal Data and Sensitive Data with no retention period set; requirements for defining a retention period and Destruction when the purpose ends"
+   ],
+   "query_builder": "openai"
+  },
+  {
+   "finding_ref": "disease at database_schema.py:22",
+   "kind": "personal_data_field",
+   "topic": "health",
+   "evidence": [
+    {
+     "key": "personal_data_fields",
+     "index": 3,
+     "source": "database_schema.py",
+     "line": 22
+    },
+    {
+     "key": "answers",
+     "index": 0,
+     "part_id": "ui_prompt"
+    },
+    {
+     "key": "answers",
+     "index": 0,
+     "part_id": "server_check"
+    },
+    {
+     "key": "answers",
+     "index": 0,
+     "part_id": "storage"
+    },
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "purpose_of_processing"
+    },
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "legal_basis"
+    },
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "retention_period"
+    }
+   ],
+   "queries": [
+    "Controller processing Sensitive Data concerning a Data Subject’s health, including disease and medical test results, for maintaining patient records, treatment billing, and clinic operations based on legitimate interest; requirements for a lawful basis and processing Sensitive Data",
+    "Controller obtaining Consent from Data Subjects through signed paper forms, and requirements to document, verify, and demonstrate Consent when processing Personal Data and Sensitive Data",
+    "Controller retention of Personal Data and Sensitive Data in patient records with no retention period set; requirements to specify a retention period and Destruction when the purpose of processing ends"
+   ],
+   "query_builder": "openai"
+  },
+  {
+   "finding_ref": "no consent mechanism found",
+   "kind": "consent_signal",
+   "topic": "consent",
+   "evidence": [
+    {
+     "key": "consent_signals"
+    },
+    {
+     "key": "answers",
+     "index": 0,
+     "part_id": "ui_prompt"
+    },
+    {
+     "key": "answers",
+     "index": 0,
+     "part_id": "server_check"
+    },
+    {
+     "key": "answers",
+     "index": 0,
+     "part_id": "storage"
+    }
+   ],
+   "queries": [
+    "Controller obtains Consent from Data Subjects through signed paper forms before processing Personal Data, and must be able to demonstrate and verify the Consent",
+    "Controller maintains Consent records for processing Personal Data, including signed paper forms stored in patient files"
+   ],
+   "query_builder": "openai"
+  },
+  {
+   "finding_ref": "legal basis answered: legitimate_interest",
+   "kind": "legal_basis",
+   "topic": "legal_basis",
+   "evidence": [
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "legal_basis"
+    },
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "purpose_of_processing"
+    }
+   ],
+   "queries": [],
+   "query_builder": "curated"
+  }
+ ],
+ "legal_matches": [
+  {
+   "id": "m4b8bc078bb60",
+   "finding_ref": "name at database_schema.py:17",
+   "rank": 1,
+   "citation": {
+    "doc": "LAW",
+    "article": 31,
+    "paragraph": null
+   },
+   "display": "PDPL Law, Article 31",
+   "title": "",
+   "text": "Without prejudice to Article (18) herein, the Controller shall maintain records, for such a period as required under the Regulations, of the Personal Data Processing activities, based on the nature of the activity carried out by the Controller. Such records are to be available whenever requested by the Competent Authority. The records shall contain the following information at a minimum:\n1-Contact details of the Controller.\n2-The purpose of the Personal Data Processing.\n3-Description of the categories of Personal Data Subjects.\n4-Any other entity to which Personal Data has been, or will be, disclosed.\n5-Whether the Personal Data has been or will be transferred outside the Kingdom or disclosed to an entity outside the Kingdom.\n6-The expected period for which Personal Data shall be retained.",
+   "lead_in": "",
+   "relevance_score": 0.0472,
+   "found_by": [
+    "Controller retention of patient Personal Data and Sensitive Data for patient records, treatment billing, and contact details where no retention period is set; duties concerning retention and Destruction",
+    "Controller processing Personal Data including a person's name and health-related Sensitive Data for patient records, treatment billing, and contact details based on legitimate interest, with Consent collected on paper but not checked on the server; duties for lawful processing, Consent, and processing Sensitive Data"
+   ],
+   "related": [
+    {
+     "doc": "IR",
+     "article": 33,
+     "display": "Implementing Regulation, Article 33",
+     "title": "Records of Personal Data Processing Activities",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "The Controller shall keep a record of Personal Data Processing activities during all the period Personal Data is being processed, and till to five years after the date of end of any Personal Data Processing activity."
+      },
+      {
+       "paragraph": 2,
+       "text": "Records of Personal Data Processing activities shall be written."
+      },
+      {
+       "paragraph": 3,
+       "text": "Controller shall ensure that the records of Personal Data Processing activities are accurate and up to date."
+      },
+      {
+       "paragraph": 4,
+       "text": "Controller shall provide access to the records of Personal Data Processing activities to the Competent Authority upon request."
+      },
+      {
+       "paragraph": 5,
+       "text": "The record of Personal Data Processing activities shall include, at a minimum, the following:\na) Controller's name and relevant contact details.\nb) Information about the Data Protection Officer, where required in accordance with Article (32) of this Regulation.\nc) Purposes of the Personal Data processing.\nd) Description of Personal Data categories being processed and Data Subjects categories.\ne) Retention periods for each Personal Data category, where possible.\nf) Categories of recipients to whom the Personal Data is disclosed.\ng) Description of operations of Personal Data Transfer outside the Kingdom, including the legal basis for the Transfer and recipient parties.\nh) Description of the procedures and organizational, administrative, and technical measures in place that ensure the security of Personal Data, where possible."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "md54e8a2a8169",
+   "finding_ref": "name at database_schema.py:17",
+   "rank": 2,
+   "citation": {
+    "doc": "LAW",
+    "article": 10,
+    "paragraph": 7
+   },
+   "display": "PDPL Law, Article 10(7)",
+   "title": "",
+   "text": "Personal Data Collection is necessary to achieve legitimate interests of the Controller, without prejudice to the rights and interests of the Data Subject, and provided that no Sensitive Data is to be processed. The Regulations shall set out the provisions, controls and procedures related to what is stated in paragraphs (2) to (7) of this Article.",
+   "lead_in": "The Controller may only collect Personal Data directly from the Data Subject and may only process Personal Data for the purposes for which they have been collected. However, the Controller may collect Personal Data from a source other that the Data Subject and may process Personal Data for purposes other than the ones for which they have been collected in the following situations:",
+   "relevance_score": 0.0454,
+   "found_by": [
+    "Controller processing Personal Data including a person's name and health-related Sensitive Data for patient records, treatment billing, and contact details based on legitimate interest, with Consent collected on paper but not checked on the server; duties for lawful processing, Consent, and processing Sensitive Data",
+    "Controller retention of patient Personal Data and Sensitive Data for patient records, treatment billing, and contact details where no retention period is set; duties concerning retention and Destruction"
+   ],
+   "related": [
+    {
+     "doc": "IR",
+     "article": 15,
+     "display": "Implementing Regulation, Article 15",
+     "title": "Collecting Data from Third Parties",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "Except for what is stated in Paragraph (3) of Article (10) of the Law, when Processing Personal Data collected from sources other than the Data Subject directly, the Controller shall consider the following:\na) Processing is necessary and proportionate to the specified purpose.\nb) Processing shall not affect the rights and interests of the Data Subject."
+      },
+      {
+       "paragraph": 2,
+       "text": "When Processing Personal Data in accordance with paragraph (2) of Article (10) of the Law, the Controller shall ensure that such data Collection from a publicly available source is lawful."
+      },
+      {
+       "paragraph": 3,
+       "text": "When Processing Personal Data in accordance with paragraph (6) of Article (10) of the Law, the Controller shall consider the provisions of Article (9) of this Regulation regarding Anonymisation."
+      }
+     ],
+     "source": "cross_ref"
+    },
+    {
+     "doc": "IR",
+     "article": 18,
+     "display": "Implementing Regulation, Article 18",
+     "title": "Processing data for a purpose other than the one for which it was collected",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "When the Controller Processes Personal Data for a purpose other than the one for which it was initially collected as provided in Article 10 of the Law, it shall do the following:\na) Define clearly and specifically the Processing purposes.\nb) Document the procedures to fix scope of data to be processed in accordance with specific purposes, including the use of data maps that indicate the need for each processed data and link it to each Processing purpose.\nc) Take necessary measures to ensure that the Personal Data is collected while respecting data minimization principle to achieve the purposes as set in paragraph (b) above."
+      },
+      {
+       "paragraph": 2,
+       "text": "Except for cases stated in paragraph (3) of Article 10 of the Law, when the Controller Processes Personal Data for a purpose other than the one for which it was initially collected as provided in paragraphs (1), (2), (4), (5), and (6) of Article 10 of the Law, the Controller shall comply with the following:\na) Define clearly and accurately the purpose of the Processing and refer to it in the records of Personal Data Processing activities.\nb) Limit the Collection and Processing of the Personal Data to the minimum amount necessary to achieve the purpose.\nc) Identify the type of Personal Data to be processed and the necessary measures to ensure that such data is processed appropriately."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m5059364b1e69",
+   "finding_ref": "name at database_schema.py:17",
+   "rank": 3,
+   "citation": {
+    "doc": "LAW",
+    "article": 6,
+    "paragraph": 4
+   },
+   "display": "PDPL Law, Article 6(4)",
+   "title": "",
+   "text": "If the Processing is necessary for the purpose of legitimate interest of the Controller, without prejudice to the rights and interests of the Data Subject, and provided that no Sensitive Data is to be processed. Related provisions and controls are set out in the Regulations.",
+   "lead_in": "In the following cases, Processing of Personal Data shall not be subject to the consent referred to in Paragraph (1) of Article (5) herein:",
+   "relevance_score": 0.0453,
+   "found_by": [
+    "Controller processing Personal Data including a person's name and health-related Sensitive Data for patient records, treatment billing, and contact details based on legitimate interest, with Consent collected on paper but not checked on the server; duties for lawful processing, Consent, and processing Sensitive Data",
+    "Controller retention of patient Personal Data and Sensitive Data for patient records, treatment billing, and contact details where no retention period is set; duties concerning retention and Destruction"
+   ],
+   "related": [
+    {
+     "doc": "IR",
+     "article": 16,
+     "display": "Implementing Regulation, Article 16",
+     "title": "Processing for Legitimate Interest",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "Except Public Entities, a Controller may process Personal Data to achieve a Legitimate Interest provided that the following conditions are met:\na) Purpose shall not violate any of the laws in the Kingdom.\nb) The rights and interests of the Data Subject and the Legitimate Interest of the Controller shall be balanced, so that the interests of the Controller do not affect the rights and interests of the Data Subject.\nc) Processing shall not include Sensitive Data.\nd) Processing shall be within the reasonable expectations of the Data Subject."
+      },
+      {
+       "paragraph": 2,
+       "text": "Legitimate interests include the Disclosure of fraud operations, the protection of network and information security, and other Legitimate Interests that meet the conditions outlined in paragraph (1) of this article."
+      },
+      {
+       "paragraph": 3,
+       "text": "According to the provisions of paragraph (4) of Article (6) of the Law, before Processing Personal Data for Legitimate Interests, the Controller shall conduct and document an assessment of the proposed Processing and its impact on the rights and interests of Data Subjects. The assessment shall include the following:\na) Identification of the proposed Processing and its purposes, as well as the type of data and categories of Data Subjects.\nb) Evaluation of the purpose to ensure that it is legitimate and compliant with the laws in the Kingdom.\nc) Verification of the necessity to process Personal Data to achieve the legitimate purpose of the Controller.\nd) Evaluation of whether the proposed Processing will cause any potential harm to Data Subjects or their ability to exercise their legally established rights.\ne) Identification of any measures that shall be taken to avoid potential risks or harms, in accordance with the provisions of paragraph (2) of Article (25) of this Regulation."
+      },
+      {
+       "paragraph": 4,
+       "text": "If the assessment outlined in paragraph (3) of this article indicates that the proposed Processing will in any way violate any law, infringe on the rights and interests of Data Subjects, cause harm to them or any other party, the Controller shall modify the proposed Processing and conduct a new assessment, or consider relying on another legal basis."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "ma91f65187f6a",
+   "finding_ref": "name at database_schema.py:17",
+   "rank": 4,
+   "citation": {
+    "doc": "IR",
+    "article": 26,
+    "paragraph": 4
+   },
+   "display": "Implementing Regulation, Article 26(4)",
+   "title": "Processing Health Data",
+   "text": "Document all stages of Health Data Processing and provide the means to identify the person in charge for each stage.",
+   "lead_in": "The Controller shall take the appropriate organizational, technical, and administrative measures to protect Health Data from any unauthorized use, misuse, use for purposes other than for which it was collected, or breach, and any procedures or means that guarantee the preservation of the privacy of its owners, and it shall, in particular, take the following controls and procedures:",
+   "relevance_score": 0.0437,
+   "found_by": [
+    "Controller processing Personal Data including a person's name and health-related Sensitive Data for patient records, treatment billing, and contact details based on legitimate interest, with Consent collected on paper but not checked on the server; duties for lawful processing, Consent, and processing Sensitive Data",
+    "Controller retention of patient Personal Data and Sensitive Data for patient records, treatment billing, and contact details where no retention period is set; duties concerning retention and Destruction"
+   ],
+   "related": [
+    {
+     "doc": "LAW",
+     "article": 23,
+     "display": "PDPL Law, Article 23",
+     "title": "",
+     "paragraphs": [
+      {
+       "paragraph": null,
+       "text": "Without prejudice to this Law, the Regulations shall set out additional controls and procedures for the Processing of Health Data in a manner that ensures the privacy of the Data Subject and protects their rights under this Law. Such additional controls and procedures shall include the following:"
+      },
+      {
+       "paragraph": 1,
+       "text": "Restricting the right to access Health Data, including medical files, to the minimum number of employees or workers and only to the extent necessary to provide the required Health Services."
+      },
+      {
+       "paragraph": 2,
+       "text": "Restricting Health Data Processing procedures and operations to the minimum extent possible of employees and workers as necessary to provide Health Services or offer health insurance programs."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m9b309d68900f",
+   "finding_ref": "name at database_schema.py:17",
+   "rank": 5,
+   "citation": {
+    "doc": "LAW",
+    "article": 15,
+    "paragraph": 6
+   },
+   "display": "PDPL Law, Article 15(6)",
+   "title": "",
+   "text": "The Disclosure is necessary to achieve legitimate interests of the Controller, without prejudice to the rights and interests of the Data Subject, and provided that no Sensitive Data is to be processed. The Regulations shall set out the provisions, controls and procedures related to what is stated in paragraphs (2) to (6) of this Article.",
+   "lead_in": "The Controller may not Disclose Personal Data except in the following situations:",
+   "relevance_score": 0.0419,
+   "found_by": [
+    "Controller processing Personal Data including a person's name and health-related Sensitive Data for patient records, treatment billing, and contact details based on legitimate interest, with Consent collected on paper but not checked on the server; duties for lawful processing, Consent, and processing Sensitive Data",
+    "Controller retention of patient Personal Data and Sensitive Data for patient records, treatment billing, and contact details where no retention period is set; duties concerning retention and Destruction"
+   ],
+   "related": [
+    {
+     "doc": "IR",
+     "article": 20,
+     "display": "Implementing Regulation, Article 20",
+     "title": "Disclosure of Personal Data",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "Disclosure of data collected from publicly available sources under paragraph (2) of Article 15 of the Law is allowed under the condition that such data have not been made available to the public in violation of the provisions of the Law and its Regulations."
+      },
+      {
+       "paragraph": 2,
+       "text": "Except for the circumstances provided in paragraphs (3) and (4) of Article 15 of the Law, the Controller shall consider the following when disclosing Personal Data:\na) Disclosure request is closely related to a specific and clear purpose or subject.\nb) Necessary care shall be provided to protect the privacy of the Data Subject or any other individual.\nc) Disclosure is limited to the minimum amount of Personal Data necessary to achieve the purpose."
+      },
+      {
+       "paragraph": 3,
+       "text": "When disclosing Personal Data in response to a request from a public authority for security purposes, or to fulfil requirements of another law, or to fulfil judicial requirements, or if the disclosure is necessary to protect public health or public safety, or to protect the life of specific individuals' or their health, the following measures shall be taken:\na) Document the request for Disclosure.\nb) Accurately identify the type of Personal Data required to be disclosed."
+      },
+      {
+       "paragraph": 4,
+       "text": "Except as provided in paragraphs (3) and (4) of Article 15 of the Law, when disclosing Personal Data related to another person who is not the Data Subject, the Controller shall take necessary care and provide sufficient guarantees to ensure the privacy of the other individual is preserved and not violated. This includes considering the following steps:\na) In each separate case, balancing between the rights of the Data Subject and the rights of the other person.\nb) Whenever possible, pseudonymisation of Personal Data allowing the identification of the other person."
+      },
+      {
+       "paragraph": 5,
+       "text": "When disclosing Personal Data to achieve a Legitimate Interest for the Controller, the Controller shall comply with the provisions of Article 16 of this Regulation."
+      },
+      {
+       "paragraph": 6,
+       "text": "The Controller shall include Disclosure operations in the records of Personal Data Processing activities, document the dates, methods, and purposes of Disclosure."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m79eaac1bd176",
+   "finding_ref": "age at database_schema.py:18",
+   "rank": 1,
+   "citation": {
+    "doc": "IR",
+    "article": 30,
+    "paragraph": null
+   },
+   "display": "Implementing Regulation, Article 30",
+   "title": "Collection and Processing of Data for Scientific, Research, or Statistical Purposes",
+   "text": "When collecting or Processing Personal Data for scientific, research, or statistical purposes without Data Subject's consent, the Controller shall commit to the following:\n1- Clearly and accurately specify the scientific, research, or statistical purposes in the records of Personal Data Processing activities\n2- Take the necessary measures to ensure that only the minimum Personal Data necessary to achieve the specified purposes is collected.\n3- Pseudonymise Personal Data that is being processed, provided that those purposes of the processing can be fulfilled\n4- Take the necessary measures to ensure that the Processing does not have any negative impact on the rights and interests of the Data Subject.",
+   "lead_in": "",
+   "relevance_score": 0.054,
+   "found_by": [
+    "Controller processing patients' Personal Data, including age, contact details, health information and treatment billing, for keeping patient records and clinic treatment billing based on legitimate interest; requirements for lawful processing and purpose of processing",
+    "Controller obtaining Consent from Data Subjects through signed paper consent forms, but not checking Consent before processing Personal Data; requirements for valid Consent and demonstrating or verifying Consent",
+    "Controller retaining patients' Personal Data with no retention period set; requirements for retention limitation and Destruction when the purpose of processing ends"
+   ],
+   "related": [
+    {
+     "doc": "LAW",
+     "article": 27,
+     "display": "PDPL Law, Article 27",
+     "title": "",
+     "paragraphs": [
+      {
+       "paragraph": null,
+       "text": "Personal data may be collected or processed for scientific, research, or statistical purposes without the consent of the Data Subject in the following situations:"
+      },
+      {
+       "paragraph": 1,
+       "text": "If it does not specifically identify the Data Subject."
+      },
+      {
+       "paragraph": 2,
+       "text": "If evidence of the Data Subject's identity will be destroyed during the Processing and prior to Disclosure of such data to any other entity, if it is not Sensitive Data."
+      },
+      {
+       "paragraph": 3,
+       "text": "If personal data is collected or processed for these purposes is required by another law or in implementation of a previous agreement to which the Data Subject is a party. The Regulations shall set out the controls required by the provisions of this Article."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m17c711a0efe9",
+   "finding_ref": "age at database_schema.py:18",
+   "rank": 2,
+   "citation": {
+    "doc": "IR",
+    "article": 33,
+    "paragraph": 1
+   },
+   "display": "Implementing Regulation, Article 33(1)",
+   "title": "Records of Personal Data Processing Activities",
+   "text": "The Controller shall keep a record of Personal Data Processing activities during all the period Personal Data is being processed, and till to five years after the date of end of any Personal Data Processing activity.",
+   "lead_in": "",
+   "relevance_score": 0.0462,
+   "found_by": [
+    "Controller retaining patients' Personal Data with no retention period set; requirements for retention limitation and Destruction when the purpose of processing ends",
+    "Controller processing patients' Personal Data, including age, contact details, health information and treatment billing, for keeping patient records and clinic treatment billing based on legitimate interest; requirements for lawful processing and purpose of processing"
+   ],
+   "related": [
+    {
+     "doc": "LAW",
+     "article": 31,
+     "display": "PDPL Law, Article 31",
+     "title": "",
+     "paragraphs": [
+      {
+       "paragraph": null,
+       "text": "Without prejudice to Article (18) herein, the Controller shall maintain records, for such a period as required under the Regulations, of the Personal Data Processing activities, based on the nature of the activity carried out by the Controller. Such records are to be available whenever requested by the Competent Authority. The records shall contain the following information at a minimum:\n1-Contact details of the Controller.\n2-The purpose of the Personal Data Processing.\n3-Description of the categories of Personal Data Subjects.\n4-Any other entity to which Personal Data has been, or will be, disclosed.\n5-Whether the Personal Data has been or will be transferred outside the Kingdom or disclosed to an entity outside the Kingdom.\n6-The expected period for which Personal Data shall be retained."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m268708b81512",
+   "finding_ref": "age at database_schema.py:18",
+   "rank": 3,
+   "citation": {
+    "doc": "LAW",
+    "article": 31,
+    "paragraph": null
+   },
+   "display": "PDPL Law, Article 31",
+   "title": "",
+   "text": "Without prejudice to Article (18) herein, the Controller shall maintain records, for such a period as required under the Regulations, of the Personal Data Processing activities, based on the nature of the activity carried out by the Controller. Such records are to be available whenever requested by the Competent Authority. The records shall contain the following information at a minimum:\n1-Contact details of the Controller.\n2-The purpose of the Personal Data Processing.\n3-Description of the categories of Personal Data Subjects.\n4-Any other entity to which Personal Data has been, or will be, disclosed.\n5-Whether the Personal Data has been or will be transferred outside the Kingdom or disclosed to an entity outside the Kingdom.\n6-The expected period for which Personal Data shall be retained.",
+   "lead_in": "",
+   "relevance_score": 0.0462,
+   "found_by": [
+    "Controller retaining patients' Personal Data with no retention period set; requirements for retention limitation and Destruction when the purpose of processing ends",
+    "Controller processing patients' Personal Data, including age, contact details, health information and treatment billing, for keeping patient records and clinic treatment billing based on legitimate interest; requirements for lawful processing and purpose of processing"
+   ],
+   "related": [
+    {
+     "doc": "IR",
+     "article": 33,
+     "display": "Implementing Regulation, Article 33",
+     "title": "Records of Personal Data Processing Activities",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "The Controller shall keep a record of Personal Data Processing activities during all the period Personal Data is being processed, and till to five years after the date of end of any Personal Data Processing activity."
+      },
+      {
+       "paragraph": 2,
+       "text": "Records of Personal Data Processing activities shall be written."
+      },
+      {
+       "paragraph": 3,
+       "text": "Controller shall ensure that the records of Personal Data Processing activities are accurate and up to date."
+      },
+      {
+       "paragraph": 4,
+       "text": "Controller shall provide access to the records of Personal Data Processing activities to the Competent Authority upon request."
+      },
+      {
+       "paragraph": 5,
+       "text": "The record of Personal Data Processing activities shall include, at a minimum, the following:\na) Controller's name and relevant contact details.\nb) Information about the Data Protection Officer, where required in accordance with Article (32) of this Regulation.\nc) Purposes of the Personal Data processing.\nd) Description of Personal Data categories being processed and Data Subjects categories.\ne) Retention periods for each Personal Data category, where possible.\nf) Categories of recipients to whom the Personal Data is disclosed.\ng) Description of operations of Personal Data Transfer outside the Kingdom, including the legal basis for the Transfer and recipient parties.\nh) Description of the procedures and organizational, administrative, and technical measures in place that ensure the security of Personal Data, where possible."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m19e9dd17eaa2",
+   "finding_ref": "age at database_schema.py:18",
+   "rank": 4,
+   "citation": {
+    "doc": "LAW",
+    "article": 6,
+    "paragraph": 4
+   },
+   "display": "PDPL Law, Article 6(4)",
+   "title": "",
+   "text": "If the Processing is necessary for the purpose of legitimate interest of the Controller, without prejudice to the rights and interests of the Data Subject, and provided that no Sensitive Data is to be processed. Related provisions and controls are set out in the Regulations.",
+   "lead_in": "In the following cases, Processing of Personal Data shall not be subject to the consent referred to in Paragraph (1) of Article (5) herein:",
+   "relevance_score": 0.0434,
+   "found_by": [
+    "Controller processing patients' Personal Data, including age, contact details, health information and treatment billing, for keeping patient records and clinic treatment billing based on legitimate interest; requirements for lawful processing and purpose of processing",
+    "Controller retaining patients' Personal Data with no retention period set; requirements for retention limitation and Destruction when the purpose of processing ends"
+   ],
+   "related": [
+    {
+     "doc": "IR",
+     "article": 16,
+     "display": "Implementing Regulation, Article 16",
+     "title": "Processing for Legitimate Interest",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "Except Public Entities, a Controller may process Personal Data to achieve a Legitimate Interest provided that the following conditions are met:\na) Purpose shall not violate any of the laws in the Kingdom.\nb) The rights and interests of the Data Subject and the Legitimate Interest of the Controller shall be balanced, so that the interests of the Controller do not affect the rights and interests of the Data Subject.\nc) Processing shall not include Sensitive Data.\nd) Processing shall be within the reasonable expectations of the Data Subject."
+      },
+      {
+       "paragraph": 2,
+       "text": "Legitimate interests include the Disclosure of fraud operations, the protection of network and information security, and other Legitimate Interests that meet the conditions outlined in paragraph (1) of this article."
+      },
+      {
+       "paragraph": 3,
+       "text": "According to the provisions of paragraph (4) of Article (6) of the Law, before Processing Personal Data for Legitimate Interests, the Controller shall conduct and document an assessment of the proposed Processing and its impact on the rights and interests of Data Subjects. The assessment shall include the following:\na) Identification of the proposed Processing and its purposes, as well as the type of data and categories of Data Subjects.\nb) Evaluation of the purpose to ensure that it is legitimate and compliant with the laws in the Kingdom.\nc) Verification of the necessity to process Personal Data to achieve the legitimate purpose of the Controller.\nd) Evaluation of whether the proposed Processing will cause any potential harm to Data Subjects or their ability to exercise their legally established rights.\ne) Identification of any measures that shall be taken to avoid potential risks or harms, in accordance with the provisions of paragraph (2) of Article (25) of this Regulation."
+      },
+      {
+       "paragraph": 4,
+       "text": "If the assessment outlined in paragraph (3) of this article indicates that the proposed Processing will in any way violate any law, infringe on the rights and interests of Data Subjects, cause harm to them or any other party, the Controller shall modify the proposed Processing and conduct a new assessment, or consider relying on another legal basis."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m54c81617e672",
+   "finding_ref": "age at database_schema.py:18",
+   "rank": 5,
+   "citation": {
+    "doc": "IR",
+    "article": 12,
+    "paragraph": 4
+   },
+   "display": "Implementing Regulation, Article 12(4)",
+   "title": "Consent withdrawal",
+   "text": "When the Data Subject withdraws their consent for Processing their data, the Controller shall take appropriate measures to notify those to whom the Personal Data has been disclosed and request its Destruction through any available means.",
+   "lead_in": "",
+   "relevance_score": 0.0427,
+   "found_by": [
+    "Controller obtaining Consent from Data Subjects through signed paper consent forms, but not checking Consent before processing Personal Data; requirements for valid Consent and demonstrating or verifying Consent",
+    "Controller retaining patients' Personal Data with no retention period set; requirements for retention limitation and Destruction when the purpose of processing ends"
+   ],
+   "related": [
+    {
+     "doc": "LAW",
+     "article": 5,
+     "display": "PDPL Law, Article 5",
+     "title": "",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "Except for the cases stated in this Law, neither Personal Data may be processed nor the purpose of Personal Data Processing may be changed without the consent of the Data Subject. The Regulations Shall set out the conditions of the consent, the cases in which the consent must be explicit, and the terms and conditions related to obtaining the consent of the legal guardian if the Data Subject fully or partially lacks legal capacity."
+      },
+      {
+       "paragraph": 2,
+       "text": "In all cases, Data Subject may withdraw the consent mentioned in Paragraph (1) of this Article at any time; the Regulations determines the necessary controls for such case."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m1297a9d1259a",
+   "finding_ref": "gender at database_schema.py:21",
+   "rank": 1,
+   "citation": {
+    "doc": "IR",
+    "article": 30,
+    "paragraph": null
+   },
+   "display": "Implementing Regulation, Article 30",
+   "title": "Collection and Processing of Data for Scientific, Research, or Statistical Purposes",
+   "text": "When collecting or Processing Personal Data for scientific, research, or statistical purposes without Data Subject's consent, the Controller shall commit to the following:\n1- Clearly and accurately specify the scientific, research, or statistical purposes in the records of Personal Data Processing activities\n2- Take the necessary measures to ensure that only the minimum Personal Data necessary to achieve the specified purposes is collected.\n3- Pseudonymise Personal Data that is being processed, provided that those purposes of the processing can be fulfilled\n4- Take the necessary measures to ensure that the Processing does not have any negative impact on the rights and interests of the Data Subject.",
+   "lead_in": "",
+   "relevance_score": 0.0548,
+   "found_by": [
+    "Controller processing patients’ Personal Data, including gender and health-related Sensitive Data, for maintaining patient records, treatment billing, and recording heart disease, lung infection, and blood-pressure test results; requirements for specifying the purpose of processing and relying on legitimate interest",
+    "Controller obtaining Consent from Data Subjects through signed paper consent forms at the clinic reception, but not checking Consent on the server; requirements for valid Consent and demonstrating or verifying Consent",
+    "Controller retention of patients’ Personal Data and Sensitive Data with no retention period set; requirements for defining a retention period and Destruction when the purpose ends"
+   ],
+   "related": [
+    {
+     "doc": "LAW",
+     "article": 27,
+     "display": "PDPL Law, Article 27",
+     "title": "",
+     "paragraphs": [
+      {
+       "paragraph": null,
+       "text": "Personal data may be collected or processed for scientific, research, or statistical purposes without the consent of the Data Subject in the following situations:"
+      },
+      {
+       "paragraph": 1,
+       "text": "If it does not specifically identify the Data Subject."
+      },
+      {
+       "paragraph": 2,
+       "text": "If evidence of the Data Subject's identity will be destroyed during the Processing and prior to Disclosure of such data to any other entity, if it is not Sensitive Data."
+      },
+      {
+       "paragraph": 3,
+       "text": "If personal data is collected or processed for these purposes is required by another law or in implementation of a previous agreement to which the Data Subject is a party. The Regulations shall set out the controls required by the provisions of this Article."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m78786f4ce9fe",
+   "finding_ref": "gender at database_schema.py:21",
+   "rank": 2,
+   "citation": {
+    "doc": "LAW",
+    "article": 6,
+    "paragraph": 4
+   },
+   "display": "PDPL Law, Article 6(4)",
+   "title": "",
+   "text": "If the Processing is necessary for the purpose of legitimate interest of the Controller, without prejudice to the rights and interests of the Data Subject, and provided that no Sensitive Data is to be processed. Related provisions and controls are set out in the Regulations.",
+   "lead_in": "In the following cases, Processing of Personal Data shall not be subject to the consent referred to in Paragraph (1) of Article (5) herein:",
+   "relevance_score": 0.0469,
+   "found_by": [
+    "Controller processing patients’ Personal Data, including gender and health-related Sensitive Data, for maintaining patient records, treatment billing, and recording heart disease, lung infection, and blood-pressure test results; requirements for specifying the purpose of processing and relying on legitimate interest",
+    "Controller retention of patients’ Personal Data and Sensitive Data with no retention period set; requirements for defining a retention period and Destruction when the purpose ends"
+   ],
+   "related": [
+    {
+     "doc": "IR",
+     "article": 16,
+     "display": "Implementing Regulation, Article 16",
+     "title": "Processing for Legitimate Interest",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "Except Public Entities, a Controller may process Personal Data to achieve a Legitimate Interest provided that the following conditions are met:\na) Purpose shall not violate any of the laws in the Kingdom.\nb) The rights and interests of the Data Subject and the Legitimate Interest of the Controller shall be balanced, so that the interests of the Controller do not affect the rights and interests of the Data Subject.\nc) Processing shall not include Sensitive Data.\nd) Processing shall be within the reasonable expectations of the Data Subject."
+      },
+      {
+       "paragraph": 2,
+       "text": "Legitimate interests include the Disclosure of fraud operations, the protection of network and information security, and other Legitimate Interests that meet the conditions outlined in paragraph (1) of this article."
+      },
+      {
+       "paragraph": 3,
+       "text": "According to the provisions of paragraph (4) of Article (6) of the Law, before Processing Personal Data for Legitimate Interests, the Controller shall conduct and document an assessment of the proposed Processing and its impact on the rights and interests of Data Subjects. The assessment shall include the following:\na) Identification of the proposed Processing and its purposes, as well as the type of data and categories of Data Subjects.\nb) Evaluation of the purpose to ensure that it is legitimate and compliant with the laws in the Kingdom.\nc) Verification of the necessity to process Personal Data to achieve the legitimate purpose of the Controller.\nd) Evaluation of whether the proposed Processing will cause any potential harm to Data Subjects or their ability to exercise their legally established rights.\ne) Identification of any measures that shall be taken to avoid potential risks or harms, in accordance with the provisions of paragraph (2) of Article (25) of this Regulation."
+      },
+      {
+       "paragraph": 4,
+       "text": "If the assessment outlined in paragraph (3) of this article indicates that the proposed Processing will in any way violate any law, infringe on the rights and interests of Data Subjects, cause harm to them or any other party, the Controller shall modify the proposed Processing and conduct a new assessment, or consider relying on another legal basis."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m908de4f76fc7",
+   "finding_ref": "gender at database_schema.py:21",
+   "rank": 3,
+   "citation": {
+    "doc": "IR",
+    "article": 11,
+    "paragraph": 1
+   },
+   "display": "Implementing Regulation, Article 11(1)",
+   "title": "Consent",
+   "text": "The Controller shall obtain Data Subject's consent to Process their Data in any appropriate form or means, including written or verbal consent or electronic means, subject to the following conditions:\na) Consent shall be given freely and not obtained through misleading methods, and obtaining consent shall comply with the provisions of Article (7) of the Law.\nb) Processing purposes shall be clear, specific, and shall be explained and clarified to the Data Subject before or at the time of requesting consent.\nc) Consent shall be given by a person who has full legal capacity.\nd) Consent shall be documented through means allowing future verification, such as keeping registers recording Data Subjects' consent for Processing operations, specifying time and the mean of Consent.\ne) A separate consent shall be obtained for each Processing purpose.",
+   "lead_in": "",
+   "relevance_score": 0.0456,
+   "found_by": [
+    "Controller obtaining Consent from Data Subjects through signed paper consent forms at the clinic reception, but not checking Consent on the server; requirements for valid Consent and demonstrating or verifying Consent",
+    "Controller processing patients’ Personal Data, including gender and health-related Sensitive Data, for maintaining patient records, treatment billing, and recording heart disease, lung infection, and blood-pressure test results; requirements for specifying the purpose of processing and relying on legitimate interest"
+   ],
+   "related": [
+    {
+     "doc": "LAW",
+     "article": 5,
+     "display": "PDPL Law, Article 5",
+     "title": "",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "Except for the cases stated in this Law, neither Personal Data may be processed nor the purpose of Personal Data Processing may be changed without the consent of the Data Subject. The Regulations Shall set out the conditions of the consent, the cases in which the consent must be explicit, and the terms and conditions related to obtaining the consent of the legal guardian if the Data Subject fully or partially lacks legal capacity."
+      },
+      {
+       "paragraph": 2,
+       "text": "In all cases, Data Subject may withdraw the consent mentioned in Paragraph (1) of this Article at any time; the Regulations determines the necessary controls for such case."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m53846f4077fa",
+   "finding_ref": "gender at database_schema.py:21",
+   "rank": 4,
+   "citation": {
+    "doc": "LAW",
+    "article": 10,
+    "paragraph": 7
+   },
+   "display": "PDPL Law, Article 10(7)",
+   "title": "",
+   "text": "Personal Data Collection is necessary to achieve legitimate interests of the Controller, without prejudice to the rights and interests of the Data Subject, and provided that no Sensitive Data is to be processed. The Regulations shall set out the provisions, controls and procedures related to what is stated in paragraphs (2) to (7) of this Article.",
+   "lead_in": "The Controller may only collect Personal Data directly from the Data Subject and may only process Personal Data for the purposes for which they have been collected. However, the Controller may collect Personal Data from a source other that the Data Subject and may process Personal Data for purposes other than the ones for which they have been collected in the following situations:",
+   "relevance_score": 0.0452,
+   "found_by": [
+    "Controller processing patients’ Personal Data, including gender and health-related Sensitive Data, for maintaining patient records, treatment billing, and recording heart disease, lung infection, and blood-pressure test results; requirements for specifying the purpose of processing and relying on legitimate interest",
+    "Controller retention of patients’ Personal Data and Sensitive Data with no retention period set; requirements for defining a retention period and Destruction when the purpose ends"
+   ],
+   "related": [
+    {
+     "doc": "IR",
+     "article": 15,
+     "display": "Implementing Regulation, Article 15",
+     "title": "Collecting Data from Third Parties",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "Except for what is stated in Paragraph (3) of Article (10) of the Law, when Processing Personal Data collected from sources other than the Data Subject directly, the Controller shall consider the following:\na) Processing is necessary and proportionate to the specified purpose.\nb) Processing shall not affect the rights and interests of the Data Subject."
+      },
+      {
+       "paragraph": 2,
+       "text": "When Processing Personal Data in accordance with paragraph (2) of Article (10) of the Law, the Controller shall ensure that such data Collection from a publicly available source is lawful."
+      },
+      {
+       "paragraph": 3,
+       "text": "When Processing Personal Data in accordance with paragraph (6) of Article (10) of the Law, the Controller shall consider the provisions of Article (9) of this Regulation regarding Anonymisation."
+      }
+     ],
+     "source": "cross_ref"
+    },
+    {
+     "doc": "IR",
+     "article": 18,
+     "display": "Implementing Regulation, Article 18",
+     "title": "Processing data for a purpose other than the one for which it was collected",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "When the Controller Processes Personal Data for a purpose other than the one for which it was initially collected as provided in Article 10 of the Law, it shall do the following:\na) Define clearly and specifically the Processing purposes.\nb) Document the procedures to fix scope of data to be processed in accordance with specific purposes, including the use of data maps that indicate the need for each processed data and link it to each Processing purpose.\nc) Take necessary measures to ensure that the Personal Data is collected while respecting data minimization principle to achieve the purposes as set in paragraph (b) above."
+      },
+      {
+       "paragraph": 2,
+       "text": "Except for cases stated in paragraph (3) of Article 10 of the Law, when the Controller Processes Personal Data for a purpose other than the one for which it was initially collected as provided in paragraphs (1), (2), (4), (5), and (6) of Article 10 of the Law, the Controller shall comply with the following:\na) Define clearly and accurately the purpose of the Processing and refer to it in the records of Personal Data Processing activities.\nb) Limit the Collection and Processing of the Personal Data to the minimum amount necessary to achieve the purpose.\nc) Identify the type of Personal Data to be processed and the necessary measures to ensure that such data is processed appropriately."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "mb055cc36d40f",
+   "finding_ref": "gender at database_schema.py:21",
+   "rank": 5,
+   "citation": {
+    "doc": "IR",
+    "article": 26,
+    "paragraph": 4
+   },
+   "display": "Implementing Regulation, Article 26(4)",
+   "title": "Processing Health Data",
+   "text": "Document all stages of Health Data Processing and provide the means to identify the person in charge for each stage.",
+   "lead_in": "The Controller shall take the appropriate organizational, technical, and administrative measures to protect Health Data from any unauthorized use, misuse, use for purposes other than for which it was collected, or breach, and any procedures or means that guarantee the preservation of the privacy of its owners, and it shall, in particular, take the following controls and procedures:",
+   "relevance_score": 0.0435,
+   "found_by": [
+    "Controller processing patients’ Personal Data, including gender and health-related Sensitive Data, for maintaining patient records, treatment billing, and recording heart disease, lung infection, and blood-pressure test results; requirements for specifying the purpose of processing and relying on legitimate interest",
+    "Controller obtaining Consent from Data Subjects through signed paper consent forms at the clinic reception, but not checking Consent on the server; requirements for valid Consent and demonstrating or verifying Consent",
+    "Controller retention of patients’ Personal Data and Sensitive Data with no retention period set; requirements for defining a retention period and Destruction when the purpose ends"
+   ],
+   "related": [
+    {
+     "doc": "LAW",
+     "article": 23,
+     "display": "PDPL Law, Article 23",
+     "title": "",
+     "paragraphs": [
+      {
+       "paragraph": null,
+       "text": "Without prejudice to this Law, the Regulations shall set out additional controls and procedures for the Processing of Health Data in a manner that ensures the privacy of the Data Subject and protects their rights under this Law. Such additional controls and procedures shall include the following:"
+      },
+      {
+       "paragraph": 1,
+       "text": "Restricting the right to access Health Data, including medical files, to the minimum number of employees or workers and only to the extent necessary to provide the required Health Services."
+      },
+      {
+       "paragraph": 2,
+       "text": "Restricting Health Data Processing procedures and operations to the minimum extent possible of employees and workers as necessary to provide Health Services or offer health insurance programs."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "mc376cbc05e0d",
+   "finding_ref": "disease at database_schema.py:22",
+   "rank": 1,
+   "citation": {
+    "doc": "LAW",
+    "article": 6,
+    "paragraph": 4
+   },
+   "display": "PDPL Law, Article 6(4)",
+   "title": "",
+   "text": "If the Processing is necessary for the purpose of legitimate interest of the Controller, without prejudice to the rights and interests of the Data Subject, and provided that no Sensitive Data is to be processed. Related provisions and controls are set out in the Regulations.",
+   "lead_in": "In the following cases, Processing of Personal Data shall not be subject to the consent referred to in Paragraph (1) of Article (5) herein:",
+   "relevance_score": 0.0469,
+   "found_by": [
+    "Controller processing Sensitive Data concerning a Data Subject’s health, including disease and medical test results, for maintaining patient records, treatment billing, and clinic operations based on legitimate interest; requirements for a lawful basis and processing Sensitive Data",
+    "Controller retention of Personal Data and Sensitive Data in patient records with no retention period set; requirements to specify a retention period and Destruction when the purpose of processing ends"
+   ],
+   "related": [
+    {
+     "doc": "IR",
+     "article": 16,
+     "display": "Implementing Regulation, Article 16",
+     "title": "Processing for Legitimate Interest",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "Except Public Entities, a Controller may process Personal Data to achieve a Legitimate Interest provided that the following conditions are met:\na) Purpose shall not violate any of the laws in the Kingdom.\nb) The rights and interests of the Data Subject and the Legitimate Interest of the Controller shall be balanced, so that the interests of the Controller do not affect the rights and interests of the Data Subject.\nc) Processing shall not include Sensitive Data.\nd) Processing shall be within the reasonable expectations of the Data Subject."
+      },
+      {
+       "paragraph": 2,
+       "text": "Legitimate interests include the Disclosure of fraud operations, the protection of network and information security, and other Legitimate Interests that meet the conditions outlined in paragraph (1) of this article."
+      },
+      {
+       "paragraph": 3,
+       "text": "According to the provisions of paragraph (4) of Article (6) of the Law, before Processing Personal Data for Legitimate Interests, the Controller shall conduct and document an assessment of the proposed Processing and its impact on the rights and interests of Data Subjects. The assessment shall include the following:\na) Identification of the proposed Processing and its purposes, as well as the type of data and categories of Data Subjects.\nb) Evaluation of the purpose to ensure that it is legitimate and compliant with the laws in the Kingdom.\nc) Verification of the necessity to process Personal Data to achieve the legitimate purpose of the Controller.\nd) Evaluation of whether the proposed Processing will cause any potential harm to Data Subjects or their ability to exercise their legally established rights.\ne) Identification of any measures that shall be taken to avoid potential risks or harms, in accordance with the provisions of paragraph (2) of Article (25) of this Regulation."
+      },
+      {
+       "paragraph": 4,
+       "text": "If the assessment outlined in paragraph (3) of this article indicates that the proposed Processing will in any way violate any law, infringe on the rights and interests of Data Subjects, cause harm to them or any other party, the Controller shall modify the proposed Processing and conduct a new assessment, or consider relying on another legal basis."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m69cf02cb6d82",
+   "finding_ref": "disease at database_schema.py:22",
+   "rank": 2,
+   "citation": {
+    "doc": "IR",
+    "article": 11,
+    "paragraph": 1
+   },
+   "display": "Implementing Regulation, Article 11(1)",
+   "title": "Consent",
+   "text": "The Controller shall obtain Data Subject's consent to Process their Data in any appropriate form or means, including written or verbal consent or electronic means, subject to the following conditions:\na) Consent shall be given freely and not obtained through misleading methods, and obtaining consent shall comply with the provisions of Article (7) of the Law.\nb) Processing purposes shall be clear, specific, and shall be explained and clarified to the Data Subject before or at the time of requesting consent.\nc) Consent shall be given by a person who has full legal capacity.\nd) Consent shall be documented through means allowing future verification, such as keeping registers recording Data Subjects' consent for Processing operations, specifying time and the mean of Consent.\ne) A separate consent shall be obtained for each Processing purpose.",
+   "lead_in": "",
+   "relevance_score": 0.0456,
+   "found_by": [
+    "Controller obtaining Consent from Data Subjects through signed paper forms, and requirements to document, verify, and demonstrate Consent when processing Personal Data and Sensitive Data",
+    "Controller processing Sensitive Data concerning a Data Subject’s health, including disease and medical test results, for maintaining patient records, treatment billing, and clinic operations based on legitimate interest; requirements for a lawful basis and processing Sensitive Data"
+   ],
+   "related": [
+    {
+     "doc": "LAW",
+     "article": 5,
+     "display": "PDPL Law, Article 5",
+     "title": "",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "Except for the cases stated in this Law, neither Personal Data may be processed nor the purpose of Personal Data Processing may be changed without the consent of the Data Subject. The Regulations Shall set out the conditions of the consent, the cases in which the consent must be explicit, and the terms and conditions related to obtaining the consent of the legal guardian if the Data Subject fully or partially lacks legal capacity."
+      },
+      {
+       "paragraph": 2,
+       "text": "In all cases, Data Subject may withdraw the consent mentioned in Paragraph (1) of this Article at any time; the Regulations determines the necessary controls for such case."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m3287829683c8",
+   "finding_ref": "disease at database_schema.py:22",
+   "rank": 3,
+   "citation": {
+    "doc": "LAW",
+    "article": 31,
+    "paragraph": null
+   },
+   "display": "PDPL Law, Article 31",
+   "title": "",
+   "text": "Without prejudice to Article (18) herein, the Controller shall maintain records, for such a period as required under the Regulations, of the Personal Data Processing activities, based on the nature of the activity carried out by the Controller. Such records are to be available whenever requested by the Competent Authority. The records shall contain the following information at a minimum:\n1-Contact details of the Controller.\n2-The purpose of the Personal Data Processing.\n3-Description of the categories of Personal Data Subjects.\n4-Any other entity to which Personal Data has been, or will be, disclosed.\n5-Whether the Personal Data has been or will be transferred outside the Kingdom or disclosed to an entity outside the Kingdom.\n6-The expected period for which Personal Data shall be retained.",
+   "lead_in": "",
+   "relevance_score": 0.0446,
+   "found_by": [
+    "Controller retention of Personal Data and Sensitive Data in patient records with no retention period set; requirements to specify a retention period and Destruction when the purpose of processing ends",
+    "Controller processing Sensitive Data concerning a Data Subject’s health, including disease and medical test results, for maintaining patient records, treatment billing, and clinic operations based on legitimate interest; requirements for a lawful basis and processing Sensitive Data"
+   ],
+   "related": [
+    {
+     "doc": "IR",
+     "article": 33,
+     "display": "Implementing Regulation, Article 33",
+     "title": "Records of Personal Data Processing Activities",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "The Controller shall keep a record of Personal Data Processing activities during all the period Personal Data is being processed, and till to five years after the date of end of any Personal Data Processing activity."
+      },
+      {
+       "paragraph": 2,
+       "text": "Records of Personal Data Processing activities shall be written."
+      },
+      {
+       "paragraph": 3,
+       "text": "Controller shall ensure that the records of Personal Data Processing activities are accurate and up to date."
+      },
+      {
+       "paragraph": 4,
+       "text": "Controller shall provide access to the records of Personal Data Processing activities to the Competent Authority upon request."
+      },
+      {
+       "paragraph": 5,
+       "text": "The record of Personal Data Processing activities shall include, at a minimum, the following:\na) Controller's name and relevant contact details.\nb) Information about the Data Protection Officer, where required in accordance with Article (32) of this Regulation.\nc) Purposes of the Personal Data processing.\nd) Description of Personal Data categories being processed and Data Subjects categories.\ne) Retention periods for each Personal Data category, where possible.\nf) Categories of recipients to whom the Personal Data is disclosed.\ng) Description of operations of Personal Data Transfer outside the Kingdom, including the legal basis for the Transfer and recipient parties.\nh) Description of the procedures and organizational, administrative, and technical measures in place that ensure the security of Personal Data, where possible."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m27e8df3e349d",
+   "finding_ref": "disease at database_schema.py:22",
+   "rank": 4,
+   "citation": {
+    "doc": "IR",
+    "article": 30,
+    "paragraph": null
+   },
+   "display": "Implementing Regulation, Article 30",
+   "title": "Collection and Processing of Data for Scientific, Research, or Statistical Purposes",
+   "text": "When collecting or Processing Personal Data for scientific, research, or statistical purposes without Data Subject's consent, the Controller shall commit to the following:\n1- Clearly and accurately specify the scientific, research, or statistical purposes in the records of Personal Data Processing activities\n2- Take the necessary measures to ensure that only the minimum Personal Data necessary to achieve the specified purposes is collected.\n3- Pseudonymise Personal Data that is being processed, provided that those purposes of the processing can be fulfilled\n4- Take the necessary measures to ensure that the Processing does not have any negative impact on the rights and interests of the Data Subject.",
+   "lead_in": "",
+   "relevance_score": 0.0443,
+   "found_by": [
+    "Controller obtaining Consent from Data Subjects through signed paper forms, and requirements to document, verify, and demonstrate Consent when processing Personal Data and Sensitive Data",
+    "Controller retention of Personal Data and Sensitive Data in patient records with no retention period set; requirements to specify a retention period and Destruction when the purpose of processing ends"
+   ],
+   "related": [
+    {
+     "doc": "LAW",
+     "article": 27,
+     "display": "PDPL Law, Article 27",
+     "title": "",
+     "paragraphs": [
+      {
+       "paragraph": null,
+       "text": "Personal data may be collected or processed for scientific, research, or statistical purposes without the consent of the Data Subject in the following situations:"
+      },
+      {
+       "paragraph": 1,
+       "text": "If it does not specifically identify the Data Subject."
+      },
+      {
+       "paragraph": 2,
+       "text": "If evidence of the Data Subject's identity will be destroyed during the Processing and prior to Disclosure of such data to any other entity, if it is not Sensitive Data."
+      },
+      {
+       "paragraph": 3,
+       "text": "If personal data is collected or processed for these purposes is required by another law or in implementation of a previous agreement to which the Data Subject is a party. The Regulations shall set out the controls required by the provisions of this Article."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m7f3c41d81140",
+   "finding_ref": "disease at database_schema.py:22",
+   "rank": 5,
+   "citation": {
+    "doc": "IR",
+    "article": 11,
+    "paragraph": 2
+   },
+   "display": "Implementing Regulation, Article 11(2)",
+   "title": "Consent",
+   "text": "Data Subject's consent shall be explicit in the following cases:\na) When the Processing involves Sensitive Data.\nb) When the Processing involves Credit Data.\nc) When decisions are made solely based on automated Processing of Personal Data.",
+   "lead_in": "",
+   "relevance_score": 0.0441,
+   "found_by": [
+    "Controller obtaining Consent from Data Subjects through signed paper forms, and requirements to document, verify, and demonstrate Consent when processing Personal Data and Sensitive Data",
+    "Controller processing Sensitive Data concerning a Data Subject’s health, including disease and medical test results, for maintaining patient records, treatment billing, and clinic operations based on legitimate interest; requirements for a lawful basis and processing Sensitive Data"
+   ],
+   "related": []
+  },
+  {
+   "id": "m20efad7bae14",
+   "finding_ref": "no consent mechanism found",
+   "rank": 1,
+   "citation": {
+    "doc": "IR",
+    "article": 11,
+    "paragraph": 1
+   },
+   "display": "Implementing Regulation, Article 11(1)",
+   "title": "Consent",
+   "text": "The Controller shall obtain Data Subject's consent to Process their Data in any appropriate form or means, including written or verbal consent or electronic means, subject to the following conditions:\na) Consent shall be given freely and not obtained through misleading methods, and obtaining consent shall comply with the provisions of Article (7) of the Law.\nb) Processing purposes shall be clear, specific, and shall be explained and clarified to the Data Subject before or at the time of requesting consent.\nc) Consent shall be given by a person who has full legal capacity.\nd) Consent shall be documented through means allowing future verification, such as keeping registers recording Data Subjects' consent for Processing operations, specifying time and the mean of Consent.\ne) A separate consent shall be obtained for each Processing purpose.",
+   "lead_in": "",
+   "relevance_score": 0.065,
+   "found_by": [
+    "Controller obtains Consent from Data Subjects through signed paper forms before processing Personal Data, and must be able to demonstrate and verify the Consent",
+    "Controller maintains Consent records for processing Personal Data, including signed paper forms stored in patient files"
+   ],
+   "related": [
+    {
+     "doc": "LAW",
+     "article": 5,
+     "display": "PDPL Law, Article 5",
+     "title": "",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "Except for the cases stated in this Law, neither Personal Data may be processed nor the purpose of Personal Data Processing may be changed without the consent of the Data Subject. The Regulations Shall set out the conditions of the consent, the cases in which the consent must be explicit, and the terms and conditions related to obtaining the consent of the legal guardian if the Data Subject fully or partially lacks legal capacity."
+      },
+      {
+       "paragraph": 2,
+       "text": "In all cases, Data Subject may withdraw the consent mentioned in Paragraph (1) of this Article at any time; the Regulations determines the necessary controls for such case."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "meb2823c30b72",
+   "finding_ref": "no consent mechanism found",
+   "rank": 2,
+   "citation": {
+    "doc": "IR",
+    "article": 12,
+    "paragraph": 4
+   },
+   "display": "Implementing Regulation, Article 12(4)",
+   "title": "Consent withdrawal",
+   "text": "When the Data Subject withdraws their consent for Processing their data, the Controller shall take appropriate measures to notify those to whom the Personal Data has been disclosed and request its Destruction through any available means.",
+   "lead_in": "",
+   "relevance_score": 0.0589,
+   "found_by": [
+    "Controller obtains Consent from Data Subjects through signed paper forms before processing Personal Data, and must be able to demonstrate and verify the Consent",
+    "Controller maintains Consent records for processing Personal Data, including signed paper forms stored in patient files"
+   ],
+   "related": []
+  },
+  {
+   "id": "m3458ed5c1840",
+   "finding_ref": "no consent mechanism found",
+   "rank": 3,
+   "citation": {
+    "doc": "IR",
+    "article": 12,
+    "paragraph": 3
+   },
+   "display": "Implementing Regulation, Article 12(3)",
+   "title": "Consent withdrawal",
+   "text": "In the event of consent withdrawal, the Controller shall cease Processing without undue delay from consent withdrawal request. Consent withdrawal of shall not affect the lawfulness of Processing based on consent before its withdrawal.",
+   "lead_in": "",
+   "relevance_score": 0.0545,
+   "found_by": [
+    "Controller obtains Consent from Data Subjects through signed paper forms before processing Personal Data, and must be able to demonstrate and verify the Consent",
+    "Controller maintains Consent records for processing Personal Data, including signed paper forms stored in patient files"
+   ],
+   "related": []
+  },
+  {
+   "id": "mbe42b2c07241",
+   "finding_ref": "no consent mechanism found",
+   "rank": 4,
+   "citation": {
+    "doc": "IR",
+    "article": 28,
+    "paragraph": 1
+   },
+   "display": "Implementing Regulation, Article 28(1)",
+   "title": "Processing Data for Advertising or Awareness Purposes",
+   "text": "Controller shall obtain Consent from a targeted recipient before sending advertising or awareness material in case of the absence of a prior interaction between the Controller and the targeted recipient.",
+   "lead_in": "",
+   "relevance_score": 0.0438,
+   "found_by": [
+    "Controller obtains Consent from Data Subjects through signed paper forms before processing Personal Data, and must be able to demonstrate and verify the Consent",
+    "Controller maintains Consent records for processing Personal Data, including signed paper forms stored in patient files"
+   ],
+   "related": [
+    {
+     "doc": "LAW",
+     "article": 25,
+     "display": "PDPL Law, Article 25",
+     "title": "",
+     "paragraphs": [
+      {
+       "paragraph": null,
+       "text": "With the exception of the awareness-raising materials sent by Public Entities, Controller may not use personal means of communication, including the post and email, of the Data Subject to send advertising or awareness-raising materials, unless:"
+      },
+      {
+       "paragraph": 1,
+       "text": "Obtaining the prior consent of the targeted recipient for such materials."
+      },
+      {
+       "paragraph": 2,
+       "text": "The sender of the material shall provide a clear mechanism, as set out in the Regulations, that enables the targeted recipient to request stopping receiving such materials if they desire so."
+      },
+      {
+       "paragraph": 3,
+       "text": "The Regulations shall set out the provisions concerning the aforementioned advertising and awareness-raising materials, as well as the conditions and situations concerning the consent of the recipient to receive aforementioned materials."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "mfa5b907b00e1",
+   "finding_ref": "no consent mechanism found",
+   "rank": 5,
+   "citation": {
+    "doc": "IR",
+    "article": 27,
+    "paragraph": 2
+   },
+   "display": "Implementing Regulation, Article 27(2)",
+   "title": "Processing Credit Data",
+   "text": "Controller shall obtain Data Subject consent and notify them of any request to disclose their Credit Data in accordance with the provisions of the Credit Information Law, while considering the provisions stated in subparagraph (d) of paragraph (1) of Article 11 of the Regulation.",
+   "lead_in": "Without prejudice to the provisions of the Credit Information Law, the Controller shall take organizational, technical, and administrative measures to protect Credit Data from any unauthorized use, misuse, access by unauthorized individuals, use for purposes other than for which it was collected, and Disclosure. The Controller shall adopt the following controls and procedures:",
+   "relevance_score": 0.0428,
+   "found_by": [
+    "Controller obtains Consent from Data Subjects through signed paper forms before processing Personal Data, and must be able to demonstrate and verify the Consent",
+    "Controller maintains Consent records for processing Personal Data, including signed paper forms stored in patient files"
+   ],
+   "related": [
+    {
+     "doc": "LAW",
+     "article": 24,
+     "display": "PDPL Law, Article 24",
+     "title": "",
+     "paragraphs": [
+      {
+       "paragraph": null,
+       "text": "Without prejudice to this Law, the Regulations shall set out additional controls and procedures for the Processing of Credit Data in a manner that ensures the privacy of the Data Subject and protects their rights under this Law and the Credit Information Law. Such controls and procedures shall include the following:"
+      },
+      {
+       "paragraph": 1,
+       "text": "Implementing appropriate measures to verify that the Data Subject has given their explicit consent to the Collection of the Personal Data, changing the purpose of the Collection, or Disclosure or Publishing of the Personal Data in accordance with the provisions of this Law and the Credit Information Law."
+      },
+      {
+       "paragraph": 2,
+       "text": "Requiring that the Data Subject be notified when a request for Disclosure of their Credit Data is received from any entity."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "mabbcc46d298f",
+   "finding_ref": "legal basis answered: legitimate_interest",
+   "rank": 1,
+   "citation": {
+    "doc": "LAW",
+    "article": 6,
+    "paragraph": 4
+   },
+   "display": "PDPL Law, Article 6(4)",
+   "title": "",
+   "text": "If the Processing is necessary for the purpose of legitimate interest of the Controller, without prejudice to the rights and interests of the Data Subject, and provided that no Sensitive Data is to be processed. Related provisions and controls are set out in the Regulations.",
+   "lead_in": "In the following cases, Processing of Personal Data shall not be subject to the consent referred to in Paragraph (1) of Article (5) herein:",
+   "relevance_score": null,
+   "found_by": [
+    "curated"
+   ],
+   "related": [
+    {
+     "doc": "IR",
+     "article": 16,
+     "display": "Implementing Regulation, Article 16",
+     "title": "Processing for Legitimate Interest",
+     "paragraphs": [
+      {
+       "paragraph": 1,
+       "text": "Except Public Entities, a Controller may process Personal Data to achieve a Legitimate Interest provided that the following conditions are met:\na) Purpose shall not violate any of the laws in the Kingdom.\nb) The rights and interests of the Data Subject and the Legitimate Interest of the Controller shall be balanced, so that the interests of the Controller do not affect the rights and interests of the Data Subject.\nc) Processing shall not include Sensitive Data.\nd) Processing shall be within the reasonable expectations of the Data Subject."
+      },
+      {
+       "paragraph": 2,
+       "text": "Legitimate interests include the Disclosure of fraud operations, the protection of network and information security, and other Legitimate Interests that meet the conditions outlined in paragraph (1) of this article."
+      },
+      {
+       "paragraph": 3,
+       "text": "According to the provisions of paragraph (4) of Article (6) of the Law, before Processing Personal Data for Legitimate Interests, the Controller shall conduct and document an assessment of the proposed Processing and its impact on the rights and interests of Data Subjects. The assessment shall include the following:\na) Identification of the proposed Processing and its purposes, as well as the type of data and categories of Data Subjects.\nb) Evaluation of the purpose to ensure that it is legitimate and compliant with the laws in the Kingdom.\nc) Verification of the necessity to process Personal Data to achieve the legitimate purpose of the Controller.\nd) Evaluation of whether the proposed Processing will cause any potential harm to Data Subjects or their ability to exercise their legally established rights.\ne) Identification of any measures that shall be taken to avoid potential risks or harms, in accordance with the provisions of paragraph (2) of Article (25) of this Regulation."
+      },
+      {
+       "paragraph": 4,
+       "text": "If the assessment outlined in paragraph (3) of this article indicates that the proposed Processing will in any way violate any law, infringe on the rights and interests of Data Subjects, cause harm to them or any other party, the Controller shall modify the proposed Processing and conduct a new assessment, or consider relying on another legal basis."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m27cff334cf26",
+   "finding_ref": "legal basis answered: legitimate_interest",
+   "rank": 2,
+   "citation": {
+    "doc": "IR",
+    "article": 16,
+    "paragraph": 1
+   },
+   "display": "Implementing Regulation, Article 16(1)",
+   "title": "Processing for Legitimate Interest",
+   "text": "Except Public Entities, a Controller may process Personal Data to achieve a Legitimate Interest provided that the following conditions are met:\na) Purpose shall not violate any of the laws in the Kingdom.\nb) The rights and interests of the Data Subject and the Legitimate Interest of the Controller shall be balanced, so that the interests of the Controller do not affect the rights and interests of the Data Subject.\nc) Processing shall not include Sensitive Data.\nd) Processing shall be within the reasonable expectations of the Data Subject.",
+   "lead_in": "",
+   "relevance_score": null,
+   "found_by": [
+    "curated"
+   ],
+   "related": [
+    {
+     "doc": "LAW",
+     "article": 6,
+     "display": "PDPL Law, Article 6",
+     "title": "",
+     "paragraphs": [
+      {
+       "paragraph": null,
+       "text": "In the following cases, Processing of Personal Data shall not be subject to the consent referred to in Paragraph (1) of Article (5) herein:"
+      },
+      {
+       "paragraph": 1,
+       "text": "If the Processing serves actual interests of the Data Subject, but communicating with the Data Subject is impossible or difficult."
+      },
+      {
+       "paragraph": 2,
+       "text": "If the Processing is pursuant to another law or in implementation of a previous agreement to which the Data Subject is a party."
+      },
+      {
+       "paragraph": 4,
+       "text": "If the Processing is necessary for the purpose of legitimate interest of the Controller, without prejudice to the rights and interests of the Data Subject, and provided that no Sensitive Data is to be processed. Related provisions and controls are set out in the Regulations."
+      }
+     ],
+     "source": "cross_ref"
+    }
+   ]
+  },
+  {
+   "id": "m99e44d2fd63f",
+   "finding_ref": "legal basis answered: legitimate_interest",
+   "rank": 3,
+   "citation": {
+    "doc": "IR",
+    "article": 16,
+    "paragraph": 3
+   },
+   "display": "Implementing Regulation, Article 16(3)",
+   "title": "Processing for Legitimate Interest",
+   "text": "According to the provisions of paragraph (4) of Article (6) of the Law, before Processing Personal Data for Legitimate Interests, the Controller shall conduct and document an assessment of the proposed Processing and its impact on the rights and interests of Data Subjects. The assessment shall include the following:\na) Identification of the proposed Processing and its purposes, as well as the type of data and categories of Data Subjects.\nb) Evaluation of the purpose to ensure that it is legitimate and compliant with the laws in the Kingdom.\nc) Verification of the necessity to process Personal Data to achieve the legitimate purpose of the Controller.\nd) Evaluation of whether the proposed Processing will cause any potential harm to Data Subjects or their ability to exercise their legally established rights.\ne) Identification of any measures that shall be taken to avoid potential risks or harms, in accordance with the provisions of paragraph (2) of Article (25) of this Regulation.",
+   "lead_in": "",
+   "relevance_score": null,
+   "found_by": [
+    "curated"
+   ],
+   "related": []
+  }
+ ],
+ "legal_unmatched": [],
+ "legal_definitions": [
+  {
+   "term": "Collection",
+   "doc": "LAW",
+   "definition": "The collection of Personal Data by Controller in accordance with the provisions of this Law, either from the Data Subject directly, a representative of the Data Subject, any legal guardian over the Data Subject or any other party."
+  },
+  {
+   "term": "Competent Authority",
+   "doc": "LAW",
+   "definition": "The authority to be determined by a resolution of the Council of Ministers."
+  },
+  {
+   "term": "Controller",
+   "doc": "LAW",
+   "definition": "Any Public Entity, natural person or private legal person that specifies the purpose and manner of Processing Personal Data, whether the data is processed by that Controller or by the Processor."
+  },
+  {
+   "term": "Credit Data",
+   "doc": "LAW",
+   "definition": "Any Personal Data related to an individual's request for, or obtaining of, financing from a financing entity, whether for a personal or family purpose, including any data relating to that individual's ability to obtain and repay debts, and the credit history of that person."
+  },
+  {
+   "term": "Data Subject",
+   "doc": "LAW",
+   "definition": "The individual to whom the Personal Data relate."
+  },
+  {
+   "term": "Destruction",
+   "doc": "LAW",
+   "definition": "Any action taken on Personal Data that makes it unreadable and irretrievable, or impossible to identify the related Data Subject."
+  },
+  {
+   "term": "Disclosure",
+   "doc": "LAW",
+   "definition": "Enabling any person - other than the Controller or the Processor, as the case may be - to access, collect or use personal data by any means and for any purpose."
+  },
+  {
+   "term": "Health Data",
+   "doc": "LAW",
+   "definition": "Any Personal Data related to an individual's health condition, whether their physical, mental or psychological conditions, or related to Health Services received by that individual."
+  },
+  {
+   "term": "Law",
+   "doc": "LAW",
+   "definition": "The Personal Data Protection Law."
+  },
+  {
+   "term": "Legitimate Interest",
+   "doc": "IR",
+   "definition": "refers to any necessary interest of the Controller that requires the Processing of Personal Data for a specific purpose, provided it does not adversely affect the rights and interests of the data subject."
+  },
+  {
+   "term": "Personal Data",
+   "doc": "LAW",
+   "definition": "Any data, regardless of its source or form, that may lead to identifying an individual specifically, or that may directly or indirectly make it possible to identify an individual, including name, personal identification number, addresses, contact numbers, license numbers, records, personal assets, bank and credit card numbers, photos and videos of an individual, and any other data of personal nature."
+  },
+  {
+   "term": "Processing",
+   "doc": "LAW",
+   "definition": "Any operation carried out on Personal Data by any means, whether manual or automated, including collecting, recording, saving, indexing, organizing, formatting, storing, modifying, updating, consolidating, retrieving, using, disclosing, transmitting, publishing, sharing, linking, blocking, erasing and destroying data."
+  },
+  {
+   "term": "Public Entity",
+   "doc": "LAW",
+   "definition": "Any ministry, department, public institution or public authority, any independent public entity in the Kingdom, or any affiliated entity therewith."
+  },
+  {
+   "term": "Regulation",
+   "doc": "IR",
+   "definition": "The Implementing Regulation of the Law."
+  },
+  {
+   "term": "Regulations",
+   "doc": "LAW",
+   "definition": "The Implementing Regulations of the Law."
+  },
+  {
+   "term": "Sensitive Data",
+   "doc": "LAW",
+   "definition": "Personal Data revealing racial or ethnic origin, or religious, intellectual or political belief, data relating to security criminal convictions and offenses, biometric or Genetic Data for the purpose of identifying the person, Health Data, and data that indicates that one or both of the individual's parents are unknown."
+  }
+ ],
+ "legal_retrieval": {
+  "embedding_model": "openai-3-large",
+  "embedding_model_id": "text-embedding-3-large",
+  "dimension": 3072,
+  "index_chunks_hash": "a5efd9ef1699092e94277d5b76247c05ebfe905f52c17891545a1bb0b1f0c14b",
+  "index_built": "2026-09-20T18:19:11+00:00",
+  "document_text": "header+paragraph",
+  "query_model": "gpt-5.6-luna",
+  "query_provider": "openai",
+  "query_settings": {
+   "temperature": 0,
+   "reasoning_effort": "none",
+   "seed": 0
+  },
+  "query_builders": [
+   "curated",
+   "openai"
+  ],
+  "rrf_k": 60,
+  "vector_top_k": 20,
+  "bm25_top_k": 20,
+  "reranker": null,
+  "min_relevance": 0.0165,
+  "top_paragraphs": 5,
+  "cross_border_scope": {
+   "docs": [
+    "TRANSFER"
+   ],
+   "articles": [
+    [
+     "LAW",
+     29
+    ]
+   ],
+   "rule": "excluded when Agent 1's region facts place every region the point names inside the Kingdom"
+  },
+  "authority_scope": {
+   "rule": "always excluded: the Competent Authority's own powers can never apply to a controller, whatever the founder answers",
+   "chunks": [
+    [
+     "LAW",
+     30,
+     1
+    ],
+    [
+     "LAW",
+     30,
+     4
+    ],
+    [
+     "LAW",
+     30,
+     5
+    ],
+    [
+     "LAW",
+     33,
+     1
+    ],
+    [
+     "LAW",
+     33,
+     2
+    ],
+    [
+     "LAW",
+     33,
+     3
+    ],
+    [
+     "LAW",
+     33,
+     4
+    ],
+    [
+     "LAW",
+     35,
+     2
+    ],
+    [
+     "LAW",
+     35,
+     3
+    ],
+    [
+     "LAW",
+     36,
+     2
+    ],
+    [
+     "LAW",
+     37,
+     1
+    ],
+    [
+     "LAW",
+     37,
+     2
+    ],
+    [
+     "LAW",
+     37,
+     3
+    ],
+    [
+     "LAW",
+     42,
+     null
+    ],
+    [
+     "IR",
+     32,
+     4
+    ],
+    [
+     "IR",
+     33,
+     6
+    ],
+    [
+     "IR",
+     34,
+     null
+    ],
+    [
+     "IR",
+     35,
+     null
+    ],
+    [
+     "IR",
+     36,
+     3
+    ],
+    [
+     "IR",
+     37,
+     2
+    ],
+    [
+     "IR",
+     37,
+     3
+    ],
+    [
+     "IR",
+     37,
+     5
+    ],
+    [
+     "IR",
+     37,
+     6
+    ],
+    [
+     "TRANSFER",
+     3,
+     1
+    ],
+    [
+     "TRANSFER",
+     3,
+     2
+    ],
+    [
+     "TRANSFER",
+     3,
+     3
+    ],
+    [
+     "TRANSFER",
+     4,
+     4
+    ],
+    [
+     "TRANSFER",
+     8,
+     null
+    ]
+   ]
+  },
+  "application_scope": {
+   "rule": "always excluded: an article that only states the Law's scope or application -- which processing it covers, when it takes effect, what it does not prejudice -- is never a duty a point can be judged against",
+   "added": "2026-09-22, on Agent 4's evidence: the Judge kept LAW 2(1) as an answer in every one of five evaluation runs",
+   "chunks": [
+    [
+     "LAW",
+     2,
+     1
+    ],
+    [
+     "LAW",
+     2,
+     2
+    ],
+    [
+     "LAW",
+     3,
+     null
+    ],
+    [
+     "LAW",
+     32,
+     null
+    ],
+    [
+     "LAW",
+     43,
+     null
+    ],
+    [
+     "IR",
+     2,
+     1
+    ],
+    [
+     "IR",
+     2,
+     2
+    ],
+    [
+     "IR",
+     2,
+     3
+    ],
+    [
+     "IR",
+     38,
+     null
+    ],
+    [
+     "TRANSFER",
+     9,
+     null
+    ]
+   ]
+  },
+  "public_entity_scope": {
+   "rule": "excluded when the founder's legal_basis answer is anything but 'public_entity'; kept in scope when it is that, and when it is unanswered",
+   "legal_basis": "legitimate_interest",
+   "applied": true,
+   "chunks": [
+    [
+     "LAW",
+     6,
+     3
+    ],
+    [
+     "LAW",
+     10,
+     3
+    ],
+    [
+     "LAW",
+     15,
+     3
+    ],
+    [
+     "LAW",
+     39,
+     null
+    ],
+    [
+     "IR",
+     21,
+     null
+    ]
+   ]
+  },
+  "run_date": "2026-09-23T08:31:14+00:00"
+ },
+ "findings": [
+  {
+   "finding_ref": "name at database_schema.py:17",
+   "verdict": "unclear",
+   "severity": "low",
+   "status": "judged",
+   "searched_again": 0,
+   "summary": "Your code stores the patient's name in database_schema.py:17, but the scan could not fully read the database or routes registered in app.py, and the founder says the signed consent and patient records are kept on paper instead. The evidence does not establish whether the required processing records exist or whether the legitimate-interest conditions are met for this processing.",
+   "basis": "model",
+   "rule": null,
+   "articles": [
+    {
+     "match_id": "m4b8bc078bb60",
+     "citation": {
+      "doc": "LAW",
+      "article": 31,
+      "paragraph": null
+     },
+     "display": "PDPL Law, Article 31",
+     "why": "Article 31 binds this clinic as a controller to maintain records of its processing activities, including the purposes, data categories, recipients, transfers, and expected retention period, and the evidence says retention is not set.",
+     "text": "Without prejudice to Article (18) herein, the Controller shall maintain records, for such a period as required under the Regulations, of the Personal Data Processing activities, based on the nature of the activity carried out by the Controller. Such records are to be available whenever requested by the Competent Authority. The records shall contain the following information at a minimum:\n1-Contact details of the Controller.\n2-The purpose of the Personal Data Processing.\n3-Description of the categories of Personal Data Subjects.\n4-Any other entity to which Personal Data has been, or will be, disclosed.\n5-Whether the Personal Data has been or will be transferred outside the Kingdom or disclosed to an entity outside the Kingdom.\n6-The expected period for which Personal Data shall be retained."
+    },
+    {
+     "match_id": "m5059364b1e69",
+     "citation": {
+      "doc": "LAW",
+      "article": 6,
+      "paragraph": 4
+     },
+     "display": "PDPL Law, Article 6(4)",
+     "why": "Article 6(4) permits processing based on legitimate interests only where the data subject's rights and interests are protected and no Sensitive Data is processed, which is relevant because the founder selected legitimate interest for clinic records that also include health information.",
+     "text": "If the Processing is necessary for the purpose of legitimate interest of the Controller, without prejudice to the rights and interests of the Data Subject, and provided that no Sensitive Data is to be processed. Related provisions and controls are set out in the Regulations."
+    }
+   ],
+   "articles_dropped": [
+    {
+     "match_id": "md54e8a2a8169",
+     "display": "PDPL Law, Article 10(7)",
+     "why": "This provision concerns collecting data from a source other than the data subject or processing it for a different purpose, while the finding concerns the storage and processing of a patient's name for the stated clinic-record purpose."
+    },
+    {
+     "match_id": "ma91f65187f6a",
+     "display": "Implementing Regulation, Article 26(4)",
+     "why": "This provision binds the controller's processing of Health Data, whereas this finding is specifically about the name field and does not establish that the name itself is Health Data."
+    },
+    {
+     "match_id": "m9b309d68900f",
+     "display": "PDPL Law, Article 15(6)",
+     "why": "This provision governs disclosure of Personal Data to another party, but the evidence concerns collecting and retaining the patient's name and does not establish a disclosure."
+    }
+   ],
+   "evidence": [
+    {
+     "key": "personal_data_fields",
+     "index": 0,
+     "source": "database_schema.py",
+     "line": 17
+    },
+    {
+     "key": "answers",
+     "index": 0,
+     "part_id": "ui_prompt"
+    },
+    {
+     "key": "answers",
+     "index": 0,
+     "part_id": "server_check"
+    },
+    {
+     "key": "answers",
+     "index": 0,
+     "part_id": "storage"
+    },
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "purpose_of_processing"
+    },
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "legal_basis"
+    },
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "retention_period"
+    }
+   ],
+   "unclear_because": [
+    "The scan was partial: instance/database.db was unreadable and routes registered through add_resource() in app.py lines 418–427 were not read, so the complete processing and storage picture is unknown.",
+    "The evidence does not show whether the Article 31 processing-activity record exists or contains the required details, including the retention period.",
+    "The founder selected legitimate_interest, but the evidence does not show the required balancing and documented assessment for that basis, and the stated purpose includes health information whose processing is not resolved by this name-field finding."
+   ],
+   "resolve_by": {
+    "kind": "record_of_processing",
+    "fact": "your record of processing activities lists the names you store (name), what is in it and how long it is kept",
+    "about": {
+     "key": "personal_data_fields",
+     "index": 0,
+     "source": "database_schema.py",
+     "line": 17
+    }
+   }
+  },
+  {
+   "finding_ref": "age at database_schema.py:18",
+   "verdict": "unclear",
+   "severity": "low",
+   "status": "judged",
+   "searched_again": 0,
+   "summary": "Your code stores the age field in database_schema.py:18, and you state that patient records are kept in paper files after paper consent at reception. The scan cannot establish whether the required processing-activity records exist, and it also could not fully read instance/database.db or routes registered in app.py:418–427; your stated legitimate-interest basis also does not by itself show that the required conditions and assessment are met.",
+   "basis": "model",
+   "rule": null,
+   "articles": [
+    {
+     "match_id": "m17c711a0efe9",
+     "citation": {
+      "doc": "IR",
+      "article": 33,
+      "paragraph": 1
+     },
+     "display": "Implementing Regulation, Article 33(1)",
+     "why": "It requires a controller to keep records of personal-data processing throughout processing and for five years afterward, which binds your clinic as the controller processing patient records.",
+     "text": "The Controller shall keep a record of Personal Data Processing activities during all the period Personal Data is being processed, and till to five years after the date of end of any Personal Data Processing activity."
+    },
+    {
+     "match_id": "m268708b81512",
+     "citation": {
+      "doc": "LAW",
+      "article": 31,
+      "paragraph": null
+     },
+     "display": "PDPL Law, Article 31",
+     "why": "It requires a controller to maintain processing-activity records containing purposes, data-subject categories, disclosures, transfers, and expected retention periods, which binds your clinic's patient-record processing.",
+     "text": "Without prejudice to Article (18) herein, the Controller shall maintain records, for such a period as required under the Regulations, of the Personal Data Processing activities, based on the nature of the activity carried out by the Controller. Such records are to be available whenever requested by the Competent Authority. The records shall contain the following information at a minimum:\n1-Contact details of the Controller.\n2-The purpose of the Personal Data Processing.\n3-Description of the categories of Personal Data Subjects.\n4-Any other entity to which Personal Data has been, or will be, disclosed.\n5-Whether the Personal Data has been or will be transferred outside the Kingdom or disclosed to an entity outside the Kingdom.\n6-The expected period for which Personal Data shall be retained."
+    },
+    {
+     "match_id": "m19e9dd17eaa2",
+     "citation": {
+      "doc": "LAW",
+      "article": 6,
+      "paragraph": 4
+     },
+     "display": "PDPL Law, Article 6(4)",
+     "why": "It permits processing based on legitimate interest only where the processing does not prejudice data-subject rights and interests and does not involve Sensitive Data, so it governs your stated legitimate-interest basis for patient records.",
+     "text": "If the Processing is necessary for the purpose of legitimate interest of the Controller, without prejudice to the rights and interests of the Data Subject, and provided that no Sensitive Data is to be processed. Related provisions and controls are set out in the Regulations."
+    }
+   ],
+   "articles_dropped": [
+    {
+     "match_id": "m79eaac1bd176",
+     "display": "Implementing Regulation, Article 30",
+     "why": "This article governs scientific, research, or statistical processing without consent, whereas your evidence concerns clinic patient records and treatment billing for an online system."
+    },
+    {
+     "match_id": "m54c81617e672",
+     "display": "Implementing Regulation, Article 12(4)",
+     "why": "It concerns notifying recipients and requesting destruction after a data subject withdraws consent, but your evidence does not concern a withdrawal event or disclosures to recipients."
+    }
+   ],
+   "evidence": [
+    {
+     "key": "personal_data_fields",
+     "index": 1,
+     "source": "database_schema.py",
+     "line": 18
+    },
+    {
+     "key": "answers",
+     "index": 0,
+     "part_id": "ui_prompt"
+    },
+    {
+     "key": "answers",
+     "index": 0,
+     "part_id": "server_check"
+    },
+    {
+     "key": "answers",
+     "index": 0,
+     "part_id": "storage"
+    },
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "purpose_of_processing"
+    },
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "legal_basis"
+    },
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "retention_period"
+    }
+   ],
+   "unclear_because": [
+    "The scan coverage is partial for collected files and collection endpoints, so it may not have seen all relevant processing or record-keeping code.",
+    "instance/database.db was unreadable, so stored processing records or related evidence there could not be checked.",
+    "Routes registered through add_resource() in app.py:418–427 were not read, so relevant handling of the age field may be missing from the scan.",
+    "The evidence does not show whether a written processing-activity record exists with the required categories, disclosures, transfers, and retention information.",
+    "The founder stated that retention_period is not_set, but this does not establish whether the required processing record is absent or merely stored in an unreadable or unscanned form.",
+    "The evidence does not establish whether the legitimate-interest assessment and balancing required for the stated legal basis were conducted and documented."
+   ],
+   "resolve_by": {
+    "kind": "record_of_processing",
+    "fact": "your record of processing activities lists the age you store (age), what is in it and how long it is kept",
+    "about": {
+     "key": "personal_data_fields",
+     "index": 1,
+     "source": "database_schema.py",
+     "line": 18
+    }
+   }
+  },
+  {
+   "finding_ref": "gender at database_schema.py:21",
+   "verdict": "unclear",
+   "severity": "medium",
+   "status": "judged",
+   "searched_again": 0,
+   "summary": "Your code stores a required gender field at database_schema.py:21, while your stated clinic purpose also involves health data. The evidence does not show whether the applicable legitimate-interest conditions or health-data processing documentation are met, and the scan could not fully read some routes and the database.",
+   "basis": "model",
+   "rule": null,
+   "articles": [
+    {
+     "match_id": "m78786f4ce9fe",
+     "citation": {
+      "doc": "LAW",
+      "article": 6,
+      "paragraph": 4
+     },
+     "display": "PDPL Law, Article 6(4)",
+     "why": "This article permits legitimate-interest processing only where the controller protects the data subject's rights and interests and does not process Sensitive Data; your stated legitimate-interest basis is relevant to the clinic's processing, although the evidence does not establish whether these conditions are met.",
+     "text": "If the Processing is necessary for the purpose of legitimate interest of the Controller, without prejudice to the rights and interests of the Data Subject, and provided that no Sensitive Data is to be processed. Related provisions and controls are set out in the Regulations."
+    },
+    {
+     "match_id": "m908de4f76fc7",
+     "citation": {
+      "doc": "IR",
+      "article": 11,
+      "paragraph": 1
+     },
+     "display": "Implementing Regulation, Article 11(1)",
+     "why": "This article requires documented, freely given, purpose-specific consent when consent is the processing basis, but your evidence says consent is signed on paper while also identifying legitimate interest as the legal basis.",
+     "text": "The Controller shall obtain Data Subject's consent to Process their Data in any appropriate form or means, including written or verbal consent or electronic means, subject to the following conditions:\na) Consent shall be given freely and not obtained through misleading methods, and obtaining consent shall comply with the provisions of Article (7) of the Law.\nb) Processing purposes shall be clear, specific, and shall be explained and clarified to the Data Subject before or at the time of requesting consent.\nc) Consent shall be given by a person who has full legal capacity.\nd) Consent shall be documented through means allowing future verification, such as keeping registers recording Data Subjects' consent for Processing operations, specifying time and the mean of Consent.\ne) A separate consent shall be obtained for each Processing purpose."
+    },
+    {
+     "match_id": "m53846f4077fa",
+     "citation": {
+      "doc": "LAW",
+      "article": 10,
+      "paragraph": 7
+     },
+     "display": "PDPL Law, Article 10(7)",
+     "why": "This article requires collection for legitimate interests to respect the data subject's rights and interests and not involve Sensitive Data; your clinic processes patient records that include health information, so this condition is relevant to the finding.",
+     "text": "Personal Data Collection is necessary to achieve legitimate interests of the Controller, without prejudice to the rights and interests of the Data Subject, and provided that no Sensitive Data is to be processed. The Regulations shall set out the provisions, controls and procedures related to what is stated in paragraphs (2) to (7) of this Article."
+    },
+    {
+     "match_id": "mb055cc36d40f",
+     "citation": {
+      "doc": "IR",
+      "article": 26,
+      "paragraph": 4
+     },
+     "display": "Implementing Regulation, Article 26(4)",
+     "why": "This article requires documenting all stages of Health Data processing and identifying the person responsible for each stage, and your stated clinic purpose includes heart disease, lung infection, and blood-pressure results.",
+     "text": "Document all stages of Health Data Processing and provide the means to identify the person in charge for each stage."
+    }
+   ],
+   "articles_dropped": [
+    {
+     "match_id": "m1297a9d1259a",
+     "display": "Implementing Regulation, Article 30",
+     "why": "This article governs scientific, research, or statistical processing, whereas your evidence concerns routine clinic patient records and billing for treatment."
+    }
+   ],
+   "evidence": [
+    {
+     "key": "personal_data_fields",
+     "index": 2,
+     "source": "database_schema.py",
+     "line": 21
+    },
+    {
+     "key": "answers",
+     "index": 0,
+     "part_id": "ui_prompt"
+    },
+    {
+     "key": "answers",
+     "index": 0,
+     "part_id": "server_check"
+    },
+    {
+     "key": "answers",
+     "index": 0,
+     "part_id": "storage"
+    },
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "purpose_of_processing"
+    },
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "legal_basis"
+    },
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "retention_period"
+    }
+   ],
+   "unclear_because": [
+    "The scan was partial: instance/database.db was unreadable and routes registered through add_resource() in app.py lines 418–427 were not read.",
+    "The evidence does not show whether the legitimate-interest assessment, balancing, and restriction against processing Sensitive Data were completed.",
+    "The evidence does not show whether all stages of the clinic's Health Data processing and the responsible person for each stage were documented.",
+    "The paper consent form is described, but the evidence does not show whether it records the time, method, purposes, and separate consent for each processing purpose."
+   ],
+   "resolve_by": {
+    "kind": "health_data_controls",
+    "fact": "the extra controls the Law sets for Health Data are in place for the records that hold the gender you store (gender): only the people who need them to provide care can see them, and every stage of processing them is documented, with someone named for each",
+    "about": {
+     "key": "personal_data_fields",
+     "index": 2,
+     "source": "database_schema.py",
+     "line": 21
+    }
+   }
+  },
+  {
+   "finding_ref": "disease at database_schema.py:22",
+   "verdict": "unclear",
+   "severity": "high",
+   "status": "judged",
+   "searched_again": 0,
+   "summary": "Your code stores the health-related field `disease` at `database_schema.py:22`, while you say patients sign paper consent forms and the forms are kept in paper files. However, your retention period is not set, and the evidence does not show whether the paper consent is explicit and properly documented for health-data processing, so this point cannot be confirmed as met or breached.",
+   "basis": "model",
+   "rule": null,
+   "articles": [
+    {
+     "match_id": "m69cf02cb6d82",
+     "citation": {
+      "doc": "IR",
+      "article": 11,
+      "paragraph": 1
+     },
+     "display": "Implementing Regulation, Article 11(1)",
+     "why": "Because the clinic processes patients' health information and relies on consent for that processing, it must obtain and document freely given, purpose-specific consent, and the founder's paper consent forms are evidence of a relevant consent mechanism.",
+     "text": "The Controller shall obtain Data Subject's consent to Process their Data in any appropriate form or means, including written or verbal consent or electronic means, subject to the following conditions:\na) Consent shall be given freely and not obtained through misleading methods, and obtaining consent shall comply with the provisions of Article (7) of the Law.\nb) Processing purposes shall be clear, specific, and shall be explained and clarified to the Data Subject before or at the time of requesting consent.\nc) Consent shall be given by a person who has full legal capacity.\nd) Consent shall be documented through means allowing future verification, such as keeping registers recording Data Subjects' consent for Processing operations, specifying time and the mean of Consent.\ne) A separate consent shall be obtained for each Processing purpose."
+    },
+    {
+     "match_id": "m3287829683c8",
+     "citation": {
+      "doc": "LAW",
+      "article": 31,
+      "paragraph": null
+     },
+     "display": "PDPL Law, Article 31",
+     "why": "As the clinic processes patients' personal data, it must maintain processing-activity records including the purpose, data categories, recipients or transfers, and expected retention period, but the founder has not set a retention period.",
+     "text": "Without prejudice to Article (18) herein, the Controller shall maintain records, for such a period as required under the Regulations, of the Personal Data Processing activities, based on the nature of the activity carried out by the Controller. Such records are to be available whenever requested by the Competent Authority. The records shall contain the following information at a minimum:\n1-Contact details of the Controller.\n2-The purpose of the Personal Data Processing.\n3-Description of the categories of Personal Data Subjects.\n4-Any other entity to which Personal Data has been, or will be, disclosed.\n5-Whether the Personal Data has been or will be transferred outside the Kingdom or disclosed to an entity outside the Kingdom.\n6-The expected period for which Personal Data shall be retained."
+    },
+    {
+     "match_id": "m7f3c41d81140",
+     "citation": {
+      "doc": "IR",
+      "article": 11,
+      "paragraph": 2
+     },
+     "display": "Implementing Regulation, Article 11(2)",
+     "why": "Health information is Sensitive Data under the PDPL, so consent for this processing must be explicit; the evidence describes paper consent but does not show whether it meets that explicit-consent requirement.",
+     "text": "Data Subject's consent shall be explicit in the following cases:\na) When the Processing involves Sensitive Data.\nb) When the Processing involves Credit Data.\nc) When decisions are made solely based on automated Processing of Personal Data."
+    }
+   ],
+   "articles_dropped": [
+    {
+     "match_id": "mc376cbc05e0d",
+     "display": "PDPL Law, Article 6(4)",
+     "why": "This exception permits legitimate-interest processing only when Sensitive Data is not processed, whereas this finding concerns health data, and the evidence does not establish that this health data is outside the Law's Sensitive Data rules."
+    },
+    {
+     "match_id": "m27e8df3e349d",
+     "display": "Implementing Regulation, Article 30",
+     "why": "This article governs processing for scientific, research, or statistical purposes, while the stated purpose is maintaining clinic patient records and billing for treatment."
+    }
+   ],
+   "evidence": [
+    {
+     "key": "personal_data_fields",
+     "index": 3,
+     "source": "database_schema.py",
+     "line": 22
+    },
+    {
+     "key": "answers",
+     "index": 0,
+     "part_id": "ui_prompt"
+    },
+    {
+     "key": "answers",
+     "index": 0,
+     "part_id": "server_check"
+    },
+    {
+     "key": "answers",
+     "index": 0,
+     "part_id": "storage"
+    },
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "purpose_of_processing"
+    },
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "legal_basis"
+    },
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "retention_period"
+    }
+   ],
+   "unclear_because": [
+    "The scan could not fully read `app.py`, including routes registered through `add_resource()` on lines 418–427, so the complete collection and processing flow is unknown.",
+    "The evidence does not establish whether the paper consent form is explicit for processing Sensitive Data or records the required consent details, such as the time, means, and separate purposes.",
+    "The founder answered `retention_period: not_set`, but the evidence does not show whether a processing-activity record exists elsewhere containing the required retention information."
+   ],
+   "resolve_by": {
+    "kind": "record_of_processing",
+    "fact": "your record of processing activities lists the disease you store (disease), what is in it and how long it is kept",
+    "about": {
+     "key": "personal_data_fields",
+     "index": 3,
+     "source": "database_schema.py",
+     "line": 22
+    }
+   }
+  },
+  {
+   "finding_ref": "no consent mechanism found",
+   "verdict": "unclear",
+   "severity": "medium",
+   "status": "judged",
+   "searched_again": 0,
+   "summary": "Your code scan found no consent signal, but you said patients sign paper consent forms at reception and that the signed forms are stored in their paper files. The evidence therefore shows a possible consent mechanism outside the code, but does not establish whether it meets all required consent conditions or whether the server-side implementation is complete.",
+   "basis": "model",
+   "rule": null,
+   "articles": [
+    {
+     "match_id": "m20efad7bae14",
+     "citation": {
+      "doc": "IR",
+      "article": 11,
+      "paragraph": 1
+     },
+     "display": "Implementing Regulation, Article 11(1)",
+     "why": "This duty binds you as the controller to obtain and document consent in an appropriate form, and your evidence says the paper consent forms are kept in patient files while the scan found no code-based signal.",
+     "text": "The Controller shall obtain Data Subject's consent to Process their Data in any appropriate form or means, including written or verbal consent or electronic means, subject to the following conditions:\na) Consent shall be given freely and not obtained through misleading methods, and obtaining consent shall comply with the provisions of Article (7) of the Law.\nb) Processing purposes shall be clear, specific, and shall be explained and clarified to the Data Subject before or at the time of requesting consent.\nc) Consent shall be given by a person who has full legal capacity.\nd) Consent shall be documented through means allowing future verification, such as keeping registers recording Data Subjects' consent for Processing operations, specifying time and the mean of Consent.\ne) A separate consent shall be obtained for each Processing purpose."
+    }
+   ],
+   "articles_dropped": [
+    {
+     "match_id": "meb2823c30b72",
+     "display": "Implementing Regulation, Article 12(4)",
+     "why": "This applies only when a data subject withdraws consent and concerns notifying recipients and requesting destruction, not whether your initial consent mechanism exists."
+    },
+    {
+     "match_id": "m3458ed5c1840",
+     "display": "Implementing Regulation, Article 12(3)",
+     "why": "This applies only after a data subject withdraws consent and requires processing to stop, not the presence of an initial consent mechanism."
+    },
+    {
+     "match_id": "mbe42b2c07241",
+     "display": "Implementing Regulation, Article 28(1)",
+     "why": "This concerns consent before sending advertising or awareness material to targeted recipients, while this finding concerns consent for patient-data processing generally."
+    },
+    {
+     "match_id": "mfa5b907b00e1",
+     "display": "Implementing Regulation, Article 27(2)",
+     "why": "This concerns consent and notification for requests to disclose credit data, and the evidence does not concern credit-data processing."
+    }
+   ],
+   "evidence": [
+    {
+     "key": "consent_signals"
+    },
+    {
+     "key": "answers",
+     "index": 0,
+     "part_id": "ui_prompt"
+    },
+    {
+     "key": "answers",
+     "index": 0,
+     "part_id": "server_check"
+    },
+    {
+     "key": "answers",
+     "index": 0,
+     "part_id": "storage"
+    }
+   ],
+   "unclear_because": [
+    "The consent-signals scan found no code evidence, so it cannot verify the paper consent process or its contents.",
+    "The server-side consent check is marked \"not_yet\", so it is unknown whether the application verifies or records consent before processing.",
+    "The scan could not fully read app.py routes registered through add_resource() on lines 418–427, so relevant consent checks may be missing from the scan.",
+    "The scan could not read instance/database.db, so it cannot determine whether consent records are stored there."
+   ],
+   "resolve_by": {
+    "kind": "notice_at_collection",
+    "fact": "people are told what their data is used for, who is collecting it and what their rights are, wherever you collect it",
+    "about": {
+     "key": "consent_signals"
+    }
+   }
+  },
+  {
+   "finding_ref": "legal basis answered: legitimate_interest",
+   "verdict": "violated",
+   "severity": "high",
+   "status": "judged",
+   "searched_again": 0,
+   "summary": "You gave legitimate interest as your legal basis, and your code stores disease, which the Law treats as Sensitive Data. Article 6(4) is not available for Sensitive Data, and Implementing Regulation Article 16(1)(c) says the same, so this basis does not cover that data.",
+   "basis": "rule",
+   "rule": "legitimate_interest_sensitive",
+   "articles": [
+    {
+     "match_id": null,
+     "citation": {
+      "doc": "LAW",
+      "article": 6,
+      "paragraph": 4
+     },
+     "display": "PDPL Law, Article 6, Paragraph 4",
+     "why": "This is the ground you claimed, and it excludes Sensitive Data, which is what your code stores.",
+     "text": "In the following cases, Processing of Personal Data shall not be subject to the consent referred to in Paragraph (1) of Article (5) herein:\n1- If the Processing serves actual interests of the Data Subject, but communicating with the Data Subject is impossible or difficult.\n2- If the Processing is pursuant to another law or in implementation of a previous agreement to which the Data Subject is a party.\n3- If the Controller is a Public Entity and the Processing is required for security purposes or to satisfy judicial requirements.\n4- If the Processing is necessary for the purpose of legitimate interest of the Controller, without prejudice to the rights and interests of the Data Subject, and provided that no Sensitive Data is to be processed. Related provisions and controls are set out in the Regulations."
+    },
+    {
+     "match_id": null,
+     "citation": {
+      "doc": "IR",
+      "article": 16,
+      "paragraph": 1
+     },
+     "display": "Implementing Regulation, Article 16, Paragraph 1",
+     "why": "This is the ground you claimed, and it excludes Sensitive Data, which is what your code stores.",
+     "text": "1- Except Public Entities, a Controller may process Personal Data to achieve a Legitimate Interest provided that the following conditions are met:\na) Purpose shall not violate any of the laws in the Kingdom.\nb) The rights and interests of the Data Subject and the Legitimate Interest of the Controller shall be balanced, so that the interests of the Controller do not affect the rights and interests of the Data Subject.\nc) Processing shall not include Sensitive Data.\nd) Processing shall be within the reasonable expectations of the Data Subject.\n2- Legitimate interests include the Disclosure of fraud operations, the protection of network and information security, and other Legitimate Interests that meet the conditions outlined in paragraph (1) of this article.\n3- According to the provisions of paragraph (4) of Article (6) of the Law, before Processing Personal Data for Legitimate Interests, the Controller shall conduct and document an assessment of the proposed Processing and its impact on the rights and interests of Data Subjects. The assessment shall include the following:\na) Identification of the proposed Processing and its purposes, as well as the type of data and categories of Data Subjects.\nb) Evaluation of the purpose to ensure that it is legitimate and compliant with the laws in the Kingdom.\nc) Verification of the necessity to process Personal Data to achieve the legitimate purpose of the Controller.\nd) Evaluation of whether the proposed Processing will cause any potential harm to Data Subjects or their ability to exercise their legally established rights.\ne) Identification of any measures that shall be taken to avoid potential risks or harms, in accordance with the provisions of paragraph (2) of Article (25) of this Regulation.\n4- If the assessment outlined in paragraph (3) of this article indicates that the proposed Processing will in any way violate any law, infringe on the rights and interests of Data Subjects, cause harm to them or any other party, the Controller shall modify the proposed Processing and conduct a new assessment, or consider relying on another legal basis."
+    },
+    {
+     "match_id": "m99e44d2fd63f",
+     "citation": {
+      "doc": "IR",
+      "article": 16,
+      "paragraph": 3
+     },
+     "display": "Implementing Regulation, Article 16(3)",
+     "why": "This provision requires you, as a controller relying on legitimate interest, to conduct and document an assessment covering purpose, necessity, potential harm, and safeguards before processing.",
+     "text": "According to the provisions of paragraph (4) of Article (6) of the Law, before Processing Personal Data for Legitimate Interests, the Controller shall conduct and document an assessment of the proposed Processing and its impact on the rights and interests of Data Subjects. The assessment shall include the following:\na) Identification of the proposed Processing and its purposes, as well as the type of data and categories of Data Subjects.\nb) Evaluation of the purpose to ensure that it is legitimate and compliant with the laws in the Kingdom.\nc) Verification of the necessity to process Personal Data to achieve the legitimate purpose of the Controller.\nd) Evaluation of whether the proposed Processing will cause any potential harm to Data Subjects or their ability to exercise their legally established rights.\ne) Identification of any measures that shall be taken to avoid potential risks or harms, in accordance with the provisions of paragraph (2) of Article (25) of this Regulation."
+    }
+   ],
+   "articles_dropped": [],
+   "evidence": [
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "legal_basis"
+    },
+    {
+     "key": "answers",
+     "index": 1,
+     "part_id": "purpose_of_processing"
+    },
+    {
+     "key": "personal_data_fields",
+     "index": 3,
+     "source": "database_schema.py",
+     "line": 22
+    }
+   ],
+   "unclear_because": [],
+   "resolve_by": null
+  }
+ ],
+ "judge_status": {
+  "points": {
+   "name at database_schema.py:17": "judged",
+   "age at database_schema.py:18": "judged",
+   "gender at database_schema.py:21": "judged",
+   "disease at database_schema.py:22": "judged",
+   "no consent mechanism found": "judged",
+   "legal basis answered: legitimate_interest": "judged"
+  },
+  "model": "gpt-5.6-luna",
+  "articles_kept": 16,
+  "articles_dropped": 12,
+  "index_chunks_hash": "a5efd9ef1699092e94277d5b76247c05ebfe905f52c17891545a1bb0b1f0c14b",
+  "searches": {
+   "points_retried": 0,
+   "attempts": 0,
+   "points_rescued": 0
+  }
+ },
+ "judge_searches": [],
+ "action_plan": [
+  {
+   "rank": 1,
+   "kind": "confirm",
+   "title": "Keep a record of your processing activities",
+   "severity": "high",
+   "effort": "small",
+   "what_to_change": "Keep a record of what personal data you process, why, where it is kept and how long for. It is a document, not a change to the code.\nConfirm your record of processing activities lists the names you store (name), what is in it and how long it is kept.\nConfirm your record of processing activities lists the age you store (age), what is in it and how long it is kept.\nConfirm your record of processing activities lists the disease you store (disease), what is in it and how long it is kept.",
+   "where": [
+    {
+     "source": "database_schema.py",
+     "line": 17
+    },
+    {
+     "source": "database_schema.py",
+     "line": 18
+    },
+    {
+     "source": "database_schema.py",
+     "line": 22
+    }
+   ],
+   "finding_refs": [
+    "name at database_schema.py:17",
+    "age at database_schema.py:18",
+    "disease at database_schema.py:22"
+   ],
+   "articles": [
+    "PDPL Law, Article 31",
+    "PDPL Law, Article 6(4)",
+    "Implementing Regulation, Article 33(1)",
+    "Implementing Regulation, Article 11(1)",
+    "Implementing Regulation, Article 11(2)"
+   ]
+  },
+  {
+   "rank": 2,
+   "kind": "fix",
+   "title": "Choose a basis that covers the sensitive data you store",
+   "severity": "high",
+   "effort": "large",
+   "what_to_change": "Legitimate interest is not available for the Law's Sensitive Data. Either stop processing that data or rely on a basis that does cover it, which for most startups means explicit consent.",
+   "where": [
+    {
+     "source": "database_schema.py",
+     "line": 22
+    }
+   ],
+   "finding_refs": [
+    "legal basis answered: legitimate_interest"
+   ],
+   "articles": [
+    "PDPL Law, Article 6, Paragraph 4",
+    "Implementing Regulation, Article 16, Paragraph 1",
+    "Implementing Regulation, Article 16(3)"
+   ]
+  },
+  {
+   "rank": 3,
+   "kind": "confirm",
+   "title": "Check the files the scan could not read",
+   "severity": "medium",
+   "effort": "small",
+   "what_to_change": "The scan skipped these files because they are binary, so nothing in them was read. A database or data export committed to your repository can hold real people's personal data, and anyone who can read the repository can read it too.\nConfirm instance/database.db holds no real person's data, or it is taken out of the repository.",
+   "where": [],
+   "finding_refs": [],
+   "articles": []
+  },
+  {
+   "rank": 4,
+   "kind": "confirm",
+   "title": "Put the extra controls for health data in place",
+   "severity": "medium",
+   "effort": "medium",
+   "what_to_change": "Limit who can see health data to the people who need it to provide care, document every stage of processing it, and name who is responsible for each stage. The Law adds these controls for health data on top of the usual ones.\nConfirm the extra controls the Law sets for Health Data are in place for the records that hold the gender you store (gender): only the people who need them to provide care can see them, and every stage of processing them is documented, with someone named for each.",
+   "where": [
+    {
+     "source": "database_schema.py",
+     "line": 21
+    }
+   ],
+   "finding_refs": [
+    "gender at database_schema.py:21"
+   ],
+   "articles": [
+    "PDPL Law, Article 6(4)",
+    "Implementing Regulation, Article 11(1)",
+    "PDPL Law, Article 10(7)",
+    "Implementing Regulation, Article 26(4)"
+   ]
+  },
+  {
+   "rank": 5,
+   "kind": "confirm",
+   "title": "Tell people what you collect and why, where you collect it",
+   "severity": "medium",
+   "effort": "medium",
+   "what_to_change": "Put a privacy notice where people hand you their data, saying what it is for, who is collecting it, how long you keep it and what rights they have.\nConfirm people are told what their data is used for, who is collecting it and what their rights are, wherever you collect it.",
+   "where": [],
+   "finding_refs": [
+    "no consent mechanism found"
+   ],
+   "articles": [
+    "Implementing Regulation, Article 11(1)"
+   ]
+  }
+ ],
+ "verdict": "Not ready to launch",
+ "verdict_reason": "One violation at high severity, which is what a founder has to fix before launching. We could not read all of your code: the scan for routes that collect data could not fully read app.py. So this is not a clean bill of health: it is as far as we could read. 4 things to confirm.",
+ "disclaimer": "This is advisory output, not legal advice. It is produced by reading your code and the answers you gave, and it cannot see everything: a duty shown here as satisfied means we found evidence that it is met, never that you comply. Nothing here is a finding by a regulator. Have a qualified adviser review anything that matters before you launch."
+}

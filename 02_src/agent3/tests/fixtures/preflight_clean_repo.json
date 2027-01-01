@@ -1,0 +1,396 @@
+{
+  "repo": {
+    "path": "C:\\Users\\user\\AppData\\Local\\Temp\\preflight_clone_zih919_p\\clean-repo",
+    "commit_sha": "9ab5f6128c51139d07acb635fec9f91f6a986df0",
+    "languages": [
+      "HTML",
+      "Python"
+    ],
+    "files_scanned": 5
+  },
+  "scan_status": {
+    "tools": {
+      "collect_files": "ok",
+      "personal_data_fields": "ok",
+      "third_party_sdks": "ok",
+      "collection_endpoints": "ok",
+      "consent_signals": "ok",
+      "storage_hints": "ok",
+      "interpret": "ok"
+    },
+    "skipped": []
+  },
+  "label_basis": {
+    "third_party_sdks.data_leaves_country": "model_judgment"
+  },
+  "personal_data_fields": [
+    {
+      "field": "email",
+      "source": "clean_shop/models/user.py",
+      "line": 12,
+      "snippet": "email = db.Column(db.String(255), unique=True, nullable=False)",
+      "category": "identifier",
+      "confidence": "high"
+    }
+  ],
+  "third_party_sdks": [
+    {
+      "package": "google-cloud-storage",
+      "source": "clean_shop/requirements.txt",
+      "line": 5,
+      "purpose_guess": "cloud_storage",
+      "data_leaves_country": "likely"
+    }
+  ],
+  "collection_endpoints": [
+    {
+      "route": "POST /api/signup",
+      "source": "clean_shop/app/routes.py",
+      "line": 23,
+      "fields_accepted": [
+        "email",
+        "consent"
+      ],
+      "auth_required": false
+    },
+    {
+      "route": "POST /api/account/email",
+      "source": "clean_shop/app/routes.py",
+      "line": 50,
+      "fields_accepted": [
+        "email"
+      ],
+      "auth_required": true
+    }
+  ],
+  "consent_signals": {
+    "found": true,
+    "evidence": [
+      {
+        "signal": "PRIVACY_POLICY_VERSION = \"2026-09-01\"",
+        "source": "clean_shop/app/routes.py",
+        "line": 11,
+        "kind": "policy_doc"
+      },
+      {
+        "signal": "if data.get(\"consent\") not in (True, \"true\", \"yes\"):",
+        "source": "clean_shop/app/routes.py",
+        "line": 29,
+        "kind": "server_check"
+      },
+      {
+        "signal": "return jsonify(error=\"consent to the privacy policy is required\"), 400",
+        "source": "clean_shop/app/routes.py",
+        "line": 30,
+        "kind": "server_check"
+      },
+      {
+        "signal": "consent = Consent(purpose=\"account\", policy_version=PRIVACY_POLICY_VERSION, granted=True)",
+        "source": "clean_shop/app/routes.py",
+        "line": 33,
+        "kind": "storage"
+      },
+      {
+        "signal": "blob = gcs.bucket(os.environ[\"GCS_BUCKET\"]).blob(f\"consent-receipts/{user.id}.json\")",
+        "source": "clean_shop/app/routes.py",
+        "line": 44,
+        "kind": "storage"
+      },
+      {
+        "signal": "<input type=\"checkbox\" name=\"consent\" value=\"yes\" required>",
+        "source": "clean_shop/app/templates/signup.html",
+        "line": 14,
+        "kind": "ui_prompt"
+      },
+      {
+        "signal": "I agree to the <a href=\"/privacy\">Privacy Policy</a> and consent to Clean Shop processing my email address to run my account.",
+        "source": "clean_shop/app/templates/signup.html",
+        "line": 15,
+        "kind": "ui_prompt"
+      },
+      {
+        "signal": "<span lang=\"ar\" dir=\"rtl\">أوافق على سياسة الخصوصية وعلى معالجة بريدي الإلكتروني لإدارة حسابي.</span>",
+        "source": "clean_shop/app/templates/signup.html",
+        "line": 16,
+        "kind": "ui_prompt"
+      },
+      {
+        "signal": "class Consent(db.Model):",
+        "source": "clean_shop/models/user.py",
+        "line": 18,
+        "kind": "storage"
+      },
+      {
+        "signal": "__tablename__ = \"consents\"",
+        "source": "clean_shop/models/user.py",
+        "line": 19,
+        "kind": "storage"
+      }
+    ],
+    "searched_for": [
+      "consent",
+      "opt_in",
+      "agree",
+      "tos_accepted",
+      "privacy_policy",
+      "terms",
+      "أوافق",
+      "سياسة الخصوصية",
+      "الشروط والأحكام",
+      "شروط وأحكام",
+      "شروط الاستخدام"
+    ]
+  },
+  "storage_hints": [],
+  "unknowns": [
+    "purpose_of_processing",
+    "legal_basis",
+    "retention_period"
+  ],
+  "questions": [
+    {
+      "id": "endpoint_auth",
+      "text": "These routes accept data, and we couldn't see a sign-in check on them: POST /api/signup (clean_shop/app/routes.py:23). Routes such as signup and login are often open by design. Should any of them accept only signed-in users, and if so, where is that checked, for example in a before_request hook, inside the handler, or at a gateway?",
+      "why_asked": {
+        "reason": "The scan recognises a sign-in check only as an auth decorator placed under the route decorator.",
+        "evidence": [
+          {
+            "key": "collection_endpoints",
+            "index": 0,
+            "source": "clean_shop/app/routes.py",
+            "line": 23
+          }
+        ]
+      },
+      "parts": [
+        {
+          "id": "item_1",
+          "about": {
+            "key": "collection_endpoints",
+            "index": 0,
+            "source": "clean_shop/app/routes.py",
+            "line": 23
+          },
+          "prompt": "POST /api/signup (clean_shop/app/routes.py:23)",
+          "type": "choice",
+          "options": [
+            {
+              "value": "open_by_design",
+              "label": "Open by design",
+              "detail": ""
+            },
+            {
+              "value": "checked_elsewhere",
+              "label": "Signed-in users only, checked where the scan couldn't see",
+              "detail": "Where, for example a before_request hook, inside the handler, or a gateway?"
+            },
+            {
+              "value": "not_checked_yet",
+              "label": "Should be signed-in users only, but it isn't checked yet",
+              "detail": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vendor_data_location",
+      "text": "Your app uses these third-party services, and we couldn't see where they keep the data it sends them: google-cloud-storage (clean_shop/requirements.txt:5). Where does each of them keep that data?",
+      "why_asked": {
+        "reason": "Where a service keeps data isn't written in code, and no storage setting in this repo places these services' data.",
+        "evidence": [
+          {
+            "key": "third_party_sdks",
+            "index": 0,
+            "source": "clean_shop/requirements.txt",
+            "line": 5
+          }
+        ]
+      },
+      "parts": [
+        {
+          "id": "item_1",
+          "about": {
+            "key": "third_party_sdks",
+            "index": 0,
+            "source": "clean_shop/requirements.txt",
+            "line": 5
+          },
+          "prompt": "google-cloud-storage (clean_shop/requirements.txt:5)",
+          "type": "choice",
+          "options": [
+            {
+              "value": "in_saudi_arabia",
+              "label": "In Saudi Arabia",
+              "detail": ""
+            },
+            {
+              "value": "outside_saudi_arabia",
+              "label": "Outside Saudi Arabia",
+              "detail": "Where, if you know?"
+            },
+            {
+              "value": "no_personal_data",
+              "label": "We don't send it personal data",
+              "detail": ""
+            },
+            {
+              "value": "not_known",
+              "label": "We don't know",
+              "detail": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "processing_basics",
+      "text": "Your app stores email (clean_shop/models/user.py:12). Code can't show what this data is used for, the legal basis for processing it, or how long it's kept.",
+      "why_asked": {
+        "reason": "No code can show these, so the scan always leaves them to you.",
+        "evidence": [
+          {
+            "key": "personal_data_fields",
+            "index": 0,
+            "source": "clean_shop/models/user.py",
+            "line": 12
+          }
+        ]
+      },
+      "parts": [
+        {
+          "id": "purpose_of_processing",
+          "about": null,
+          "prompt": "What is it used for? Name each use.",
+          "type": "text",
+          "options": []
+        },
+        {
+          "id": "legal_basis",
+          "about": null,
+          "prompt": "Which legal basis do you rely on to process it?",
+          "type": "choice",
+          "options": [
+            {
+              "value": "consent",
+              "label": "We asked for and got the user's explicit consent",
+              "detail": ""
+            },
+            {
+              "value": "contract_or_law",
+              "label": "It's necessary to fulfil a contract with the user, or required by another law",
+              "detail": ""
+            },
+            {
+              "value": "users_interest",
+              "label": "It serves the user's own interest and we couldn't reasonably reach them to ask first",
+              "detail": "What evidence do you keep that it served the user's interest and that they couldn't be reached?"
+            },
+            {
+              "value": "legitimate_interest",
+              "label": "It's a legitimate business interest of ours",
+              "detail": ""
+            },
+            {
+              "value": "public_entity",
+              "label": "We're a public entity acting for security or judicial reasons",
+              "detail": ""
+            },
+            {
+              "value": "none_apply",
+              "label": "None of these apply",
+              "detail": ""
+            },
+            {
+              "value": "not_sure",
+              "label": "We're not sure",
+              "detail": ""
+            }
+          ]
+        },
+        {
+          "id": "retention_period",
+          "about": null,
+          "prompt": "How long do you keep it?",
+          "type": "choice",
+          "options": [
+            {
+              "value": "until_account_closed",
+              "label": "Until the person closes their account",
+              "detail": "How soon after that is it deleted?"
+            },
+            {
+              "value": "fixed_period",
+              "label": "For a fixed period",
+              "detail": "How long, counted from when?"
+            },
+            {
+              "value": "another_law",
+              "label": "As long as another law requires",
+              "detail": "Which law?"
+            },
+            {
+              "value": "not_set",
+              "label": "No period is set yet",
+              "detail": ""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "question_status": {
+    "national_id_verification": "not_triggered",
+    "consent_mechanism": "not_triggered",
+    "endpoint_auth": "asked",
+    "vendor_data_location": "asked",
+    "processing_basics": "asked"
+  },
+  "answers": [
+    {
+      "question_id": "endpoint_auth",
+      "parts": [
+        {
+          "part_id": "item_1",
+          "status": "answered",
+          "choice": "open_by_design",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "question_id": "vendor_data_location",
+      "parts": [
+        {
+          "part_id": "item_1",
+          "status": "answered",
+          "choice": "in_saudi_arabia",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "question_id": "processing_basics",
+      "parts": [
+        {
+          "part_id": "purpose_of_processing",
+          "status": "answered",
+          "choice": "",
+          "text": "for log-in"
+        },
+        {
+          "part_id": "legal_basis",
+          "status": "answered",
+          "choice": "consent",
+          "text": ""
+        },
+        {
+          "part_id": "retention_period",
+          "status": "answered",
+          "choice": "until_account_closed",
+          "text": "immediately"
+        }
+      ]
+    }
+  ]
+}

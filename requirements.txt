@@ -1,0 +1,34 @@
+# Preflight: every package the project needs, pinned, for Python 3.11: the commands, Agent 3's index build, the web
+# app and both test suites. Install it into the venv the README's Setup builds, running from 02_src/:
+#   preflight/.venv/Scripts/python.exe -m pip install -r ../requirements.txt
+# What each part of the code may import is held by tests (C4, C4' and C4''), not by these sections.
+
+# The scanning pipeline, Agents 1 and 2, and the tests (C4). tenacity is the retry on the OpenAI calls: langchain-core
+# pulls it in too, but it is declared rather than borrowed.
+langchain-core==1.6.3
+openai==3.14.1
+pytest==9.1.1
+tenacity==9.1.4
+
+# Agent 3's search, which the Judge also calls in process (C4'). numpy 2.4.6 is the newest release that installs on
+# Python 3.11: 2.5.x requires 3.12 or newer.
+faiss-cpu==1.15.0
+jsonschema==4.26.0
+numpy==2.4.6
+
+# The web app, preflight/web/ and preflight/run_web.py, and nothing else (C4''). Its tests use FastAPI's TestClient,
+# which runs on httpx, already installed with openai.
+fastapi==0.141.1
+uvicorn==0.54.0
+
+# Rebuilding agent3/data/ from the PDFs in 01_data/ with agent3/data_preparation.py, run from agent3/ with
+# --kb-dir ../../01_data as the README shows, and nothing else. A run doesn't need it: the data is included, and the
+# script rebuilds the same.
+pymupdf==1.28.2
+
+# Not installed: the local rerankers Agent 3's experiments compared (agent3/rag/rerank.py). They are off by default, and
+# nothing imports these unless AGENT3_RERANKER in agent3/rag/config.py selects a cross_encoder or qwen3_reranker entry.
+# evaluation/agent3/EXPERIMENTS.md has what each one scored.
+# torch==2.14.0
+# transformers==5.17.0
+# sentence-transformers==6.0.1

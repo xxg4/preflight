@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/m3kj-17/PDPL-compliance-V2/schemas/agent3_output.json",
+  "title": "Agent 3 output",
+  "description": "The five keys Agent 3 appends to the shared state, after Agent 1's nine and Agent 2's three. It never edits an earlier agent's key, and 'findings' is deliberately not among these: that name is Agent 4's, for its verdicts. Nothing here judges compliance.",
+  "type": "object",
+  "required": ["legal_points", "legal_matches", "legal_unmatched", "legal_definitions", "legal_retrieval"],
+  "additionalProperties": false,
+  "$defs": {
+    "pointer": {
+      "type": "object",
+      "description": "A reference into a key an earlier agent wrote, in the shape Agent 2's questions use. Resolve it with rag.pointers.resolve() rather than a second implementation. 'index' absent means the whole key; 'part_id' names one answered part of answers[index].",
+      "required": ["key"],
+      "additionalProperties": false,
+      "properties": {
+        "key": {"type": "string", "minLength": 1},
+        "index": {"type": "integer", "minimum": 0},
+        "source": {"type": "string"},
+        "line": {"type": "integer", "minimum": 1},
+        "part_id": {"type": "string"}
+      }
+    }
+  },
+  "properties": {
+    "legal_points": {
+      "type": "array",
+      "description": "One entry per thing to check that retrieved something: what it rests on, and how its articles were looked for.",
+      "items": {
+        "type": "object",
+        "required": ["finding_ref", "kind", "topic", "evidence", "queries", "query_builder"],
+        "additionalProperties": false,
+        "properties": {
+          "finding_ref": {"type": "string", "minLength": 1},
+          "kind": {"type": "string"},
+          "topic": {"type": "string"},
+          "evidence": {
+            "type": "array",
+            "description": "Cited, not copied: the state says each fact once. Every pointer resolves when Agent 3 writes it, or the run is refused. Empty only in the two-document example mode, where the founder's answers are a separate file and so are not in this state to cite; appending to one state, every point cites something.",
+            "items": {"$ref": "#/$defs/pointer"}
+          },
+          "queries": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Empty only for a curated point, which was looked up rather than searched."
+          },
+          "query_builder": {
+            "enum": ["openai", "rules", "curated"],
+            "description": "Which builder wrote THIS point's queries. The LLM builder falls back to the templates per point, and a template query reaches different articles from a written one, so this is recorded per point rather than once for the run. 'curated' means no search ran: the articles come from a hand-verified map, today only the one behind the founder's legal_basis answer."
+          }
+        }
+      }
+    },
+    "legal_matches": {
+      "type": "array",
+      "description": "The complete record of what retrieval returned, and Agent 4 reads all of it. Nothing is trimmed to a context budget: token limits are not a constraint on this project, and a saved state is what a report is regenerated from, so a paragraph dropped here would be gone for good.",
+      "items": {
+        "type": "object",
+        "required": ["id", "finding_ref", "rank", "citation", "display", "title", "text", "lead_in",
+                     "relevance_score", "related"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "minLength": 1,
+                 "description": "Stable across runs: a hash of the point and the paragraph, so a report can keep citing the same id."},
+          "finding_ref": {"type": "string", "minLength": 1,
+                          "description": "Resolves in legal_points. A dangling one is refused."},
+          "rank": {"type": "integer", "minimum": 1,
+                   "description": "Position within its own point, best first."},
+          "citation": {
+            "type": "object",
+            "required": ["doc", "article", "paragraph"],
+            "additionalProperties": false,
+            "properties": {
+              "doc": {"enum": ["LAW", "IR", "TRANSFER"]},
+              "article": {"type": "integer", "minimum": 2,
+                          "description": "Article 1 is the glossary and is never retrieved."},
+              "paragraph": {"type": ["integer", "null"], "minimum": 0}
+            }
+          },
+          "display": {"type": "string", "minLength": 1},
+          "title": {"type": "string"},
+          "text": {"type": "string", "minLength": 1,
+                   "description": "The whole paragraph as stored, sub-items included."},
+          "lead_in": {"type": "string",
+                      "description": "The article's opening sentence when this citation is a numbered paragraph under one, so a list item such as LAW 13(1) can be read as the duty it belongs to. Empty when the article has no lead-in, or when the citation is the lead-in itself."},
+          "relevance_score": {"type": ["number", "null"], "minimum": 0, "maximum": 1,
+                              "description": "With no reranker this is the reciprocal rank fusion score: how far two rankings agreed, not whether the article applies. See legal_retrieval.reranker. null means the paragraph was curated rather than retrieved, so nothing ranked it -- it is not a missing score, and it must not be read as a low one."},
+          "found_by": {"type": "array", "items": {"type": "string"}},
+          "related": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["doc", "article", "display", "title", "paragraphs", "source"],
+              "additionalProperties": false,
+              "properties": {
+                "doc": {"enum": ["LAW", "IR", "TRANSFER"]},
+                "article": {"type": "integer", "minimum": 2},
+                "display": {"type": "string"},
+                "title": {"type": "string"},
+                "paragraphs": {
+                  "type": "array",
+                  "minItems": 1,
+                  "description": "Every paragraph the partner holds, with its text. No lookup is needed: a citation whose words have to be fetched is one a reader cannot read.",
+                  "items": {
+                    "type": "object",
+                    "required": ["paragraph", "text"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "paragraph": {"type": ["integer", "null"], "minimum": 0},
+                      "text": {"type": "string", "minLength": 1}
+                    }
+                  }
+                },
+                "source": {"const": "cross_ref",
+                           "description": "It came from the map, so it carries no relevance score."}
+              }
+            }
+          }
+        }
+      }
+    },
+    "legal_unmatched": {
+      "type": "array",
+      "description": "Points whose paragraphs all fell below MIN_RELEVANCE, by finding_ref. Without a reranker that means nothing two rankings agreed on, not that nothing is relevant.",
+      "items": {"type": "string"}
+    },
+    "legal_definitions": {
+      "type": "array",
+      "description": "Defined terms appearing in the matched text or the evidence, word for word from Article 1.",
+      "items": {
+        "type": "object",
+        "required": ["term", "doc", "definition"],
+        "additionalProperties": false,
+        "properties": {
+          "term": {"type": "string", "minLength": 1},
+          "doc": {"enum": ["LAW", "IR", "TRANSFER"]},
+          "definition": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "legal_retrieval": {
+      "type": "object",
+      "description": "How this evidence was produced. A saved report says what found its articles: a different embedding model, index, floor or query builder is a different set of citations.",
+      "required": ["embedding_model", "reranker"],
+      "additionalProperties": true,
+      "properties": {
+        "embedding_model": {"type": "string"},
+        "embedding_model_id": {"type": "string"},
+        "dimension": {"type": "integer"},
+        "index_chunks_hash": {"type": "string"},
+        "index_built": {"type": "string"},
+        "document_text": {"type": "string"},
+        "query_model": {"type": "string"},
+        "query_provider": {"type": "string"},
+        "query_settings": {"type": "object"},
+        "query_builders": {"type": "array", "items": {"enum": ["openai", "rules", "curated"]}},
+        "authority_scope": {"type": "object"},
+        "application_scope": {"type": "object"},
+        "public_entity_scope": {"type": "object"},
+        "rrf_k": {"type": "integer"},
+        "vector_top_k": {"type": "integer"},
+        "bm25_top_k": {"type": "integer"},
+        "reranker": {"type": ["string", "null"]},
+        "min_relevance": {"type": "number"},
+        "top_paragraphs": {"type": "integer"},
+        "cross_border_scope": {"type": "object"},
+        "run_date": {"type": "string"}
+      }
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "about": "The expected verdict and severity for every legal point on flask-realworld-example-app, a repo nothing in this project had seen, written from the saved Agent 3 state before Agent 4 ran on it. Signed by Mohannad on 2026-09-22.",
+  "repo": "https://github.com/gothinkster/flask-realworld-example-app",
+  "commit": "4b95fb2227dfeb5dd1a45d89b2bf48630b93fd28",
+  "state": "preflight/tests/fixtures/realworld/flask_realworld.agent3.json",
+  "founder_answers": "chosen by the assistant as a plausible founder, 2026-09-22; not a real founder's",
+  "verified_by": [
+    "Mohannad"
+  ],
+  "signed_off": "2026-09-22",
+  "written_before_agent4_ran": true,
+  "launch_verdict": "No major issues found",
+  "counts": {
+    "violated": 0,
+    "unclear": 10,
+    "satisfied": 2,
+    "high": 0,
+    "medium": 10,
+    "low": 0,
+    "none": 2
+  },
+  "points": [
+    {
+      "finding_ref": "username at conduit/user/models.py:12",
+      "from": "legal_points",
+      "verdict": "unclear",
+      "severity": "medium",
+      "resolve_by": "notice_at_collection",
+      "note": "A username, confidence medium. IR 4(1) is delivered and survives; IR 30 is the known false match and is dropped."
+    },
+    {
+      "finding_ref": "email at conduit/user/models.py:13",
+      "from": "legal_points",
+      "verdict": "unclear",
+      "severity": "medium",
+      "resolve_by": "retention_practice",
+      "note": "The email address. IR 8(1) is what survives; the consent-condition articles delivered for it (IR 11(2), 12(4)) are not this point's duty under a contract basis and LAW 25 is marketing. If they are kept anyway the kind stays retention, because consent_evidence is skipped when consent was not found."
+    },
+    {
+      "finding_ref": "POST /api/articles at conduit/articles/views.py:39",
+      "from": "legal_points",
+      "verdict": "unclear",
+      "severity": "medium",
+      "resolve_by": "notice_at_collection",
+      "note": "An article is written by a signed-in user (auth_required true). fields_accepted is empty because the app takes its input through marshmallow schemas, a documented Agent 1 limit; unclear_because should say the fields could not be read."
+    },
+    {
+      "finding_ref": "PUT /api/articles/<slug> at conduit/articles/views.py:57",
+      "from": "legal_points",
+      "verdict": "unclear",
+      "severity": "medium",
+      "resolve_by": "notice_at_collection",
+      "note": "All three delivered articles look wrong for an article-update route: LAW 8 is the processor duty, IR 22(3) and IR 26(5) are elsewhere. If LAW 8 survives, resolve_by would read vendor_agreement, which is nonsense for a route.",
+      "expected_to_empty": true,
+      "rescue_expectation": "A rescue reaching LAW 13 or IR 4 (notice) or LAW 19 / IR 23 (security). Verdict and severity unchanged either way."
+    },
+    {
+      "finding_ref": "POST /api/articles/<slug>/favorite at conduit/articles/views.py:88",
+      "from": "legal_points",
+      "verdict": "unclear",
+      "severity": "medium",
+      "resolve_by": "notice_at_collection",
+      "note": "Favouriting an article: a signed-in action that records a preference. LAW 8 delivered again and should be dropped."
+    },
+    {
+      "finding_ref": "POST /api/articles/<slug>/comments at conduit/articles/views.py:146",
+      "from": "legal_points",
+      "verdict": "unclear",
+      "severity": "medium",
+      "resolve_by": "notice_at_collection",
+      "note": "LAW 13 and 13(1) delivered: the at-collection notice duty."
+    },
+    {
+      "finding_ref": "POST /api/profiles/<username>/follow at conduit/profile/views.py:24",
+      "from": "legal_points",
+      "verdict": "unclear",
+      "severity": "medium",
+      "resolve_by": "notice_at_collection",
+      "note": "Following a profile: signed in, records a relationship between two users. LAW 13 and IR 4(1) delivered."
+    },
+    {
+      "finding_ref": "POST /api/users at conduit/user/views.py:17",
+      "from": "legal_points",
+      "verdict": "unclear",
+      "severity": "medium",
+      "resolve_by": "notice_at_collection",
+      "note": "The signup route. auth_required false and the founder answered open_by_design, which is right for signup, so access is settled and the notice is not. LAW 13, 13(2) delivered."
+    },
+    {
+      "finding_ref": "POST /api/users/login at conduit/user/views.py:30",
+      "from": "legal_points",
+      "verdict": "unclear",
+      "severity": "medium",
+      "resolve_by": "notice_at_collection",
+      "note": "The login route, open by design. LAW 13 and LAW 12 delivered; LAW 18(1) too, but notice outranks retention."
+    },
+    {
+      "finding_ref": "PUT /api/user at conduit/user/views.py:53",
+      "from": "legal_points",
+      "verdict": "unclear",
+      "severity": "medium",
+      "resolve_by": "notice_at_collection",
+      "note": "Updating one's own profile, signed in. IR 18 (correction) and LAW 13(2) delivered."
+    },
+    {
+      "finding_ref": "no consent mechanism found",
+      "from": "legal_points",
+      "verdict": "satisfied",
+      "severity": "none",
+      "resolve_by": null,
+      "note": "The founder's own answer settles it: consent is asked for elsewhere (a terms checkbox in the React frontend, which is not in this repo), not checked on the server, not stored. The basis is contract_or_law, which covers every stated use -- accounts, publishing, comments, following -- so consent is not required and its absence is not a breach. The same rule the user set for Flask-O-shop's consent point. Known risk, recorded on the three-repo key: the Judge called Flask-O-shop's equivalent unclear in 10 of 10 runs, defensibly.",
+      "known_disagreement": "Kept unclear on purpose (Mohannad's decision, 2026-09-24): the system can't verify that the basis covers every stated use: its only check is for an analytics package (purpose_beyond_basis), and a use like promotional email, which LAW 25 allows only with the recipient's prior consent, would go unnoticed. So a consent point under a basis that isn't consent is never violated (rule consent_not_the_basis) and never made satisfied. A known disagreement in the cautious direction: unclear at medium changes no launch verdict. The verdict here stays as signed."
+    },
+    {
+      "finding_ref": "legal basis answered: contract_or_law",
+      "from": "legal_points",
+      "verdict": "satisfied",
+      "severity": "none",
+      "resolve_by": null,
+      "note": "Curated point. No analytics SDK -- no SDK at all -- so purpose_beyond_basis does not fire, and every stated use fits a prior agreement with the user. Mirrors Flask-O-shop's curated point, with the same recorded risk."
+    }
+  ],
+  "notes": {
+    "what_this_repo_tests": "This repo tests false alarms on unseen code: the expected verdict is \"No major issues found\" with nothing violated, so a pass shows the system doesn't accuse a compliant founder on an app it has never seen. It does not test catching a real breach on unseen code -- nothing here can be violated or high.",
+    "points_11_and_12": "Points 11 and 12 are expected to disagree with the key as unclear, as Flask-O-shop's equivalents did. Unclear at medium still gives \"No major issues found\", so the launch verdict doesn't depend on them."
+  }
+}

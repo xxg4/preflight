@@ -1,0 +1,994 @@
+{
+  "about": "broken_shop's labels. Written from eval/worksheets/broken_shop.points.md, data/chunks.jsonl and the founder's answers, following eval/MARKING_GUIDE.md. broken_shop is the dev repo: everything in Agent 3 was tuned against it, so it could never have been independent, and these were written by Claude in the session that did the tuning. The two test repos are labelled in a fresh session that is given no output at all, and signed off by hand.",
+  "repo": "broken_shop",
+  "split": "dev",
+  "state": "tests/fixtures/states/broken_shop.preflight.json",
+  "verified_by": [
+    "Mohannad"
+  ],
+  "signed_off": "2026-09-21",
+  "marking_guide": "eval/MARKING_GUIDE.md",
+  "points": [
+    {
+      "finding_ref": "email at models/user.py:10",
+      "right": [
+        {
+          "doc": "LAW",
+          "article": 5,
+          "why": "Consent is the rule and none is obtained, asked for or recorded anywhere."
+        },
+        {
+          "doc": "LAW",
+          "article": 6,
+          "why": "The founder claims a ground that removes the consent requirement; this is where the grounds are, and 6(2) is the one claimed."
+        },
+        {
+          "doc": "LAW",
+          "article": 13,
+          "why": "Collected directly from the data subject at signup, so the duty to inform on collection is engaged."
+        },
+        {
+          "doc": "IR",
+          "article": 4,
+          "why": "The Implementing Regulation's form of that same duty, listing what must be said."
+        },
+        {
+          "doc": "IR",
+          "article": 11,
+          "why": "The conditions of consent, including (d) that it be documented so it can be verified later. Nothing here records any."
+        }
+      ],
+      "defensible": [
+        {
+          "doc": "LAW",
+          "article": 4,
+          "why": "The data subject's mirror right to be informed of the basis and purpose."
+        },
+        {
+          "doc": "LAW",
+          "article": 10,
+          "why": "Collection direct from the subject and processing only for the collected purpose; engaged, but not the duty this point turns on."
+        },
+        {
+          "doc": "LAW",
+          "article": 11,
+          "why": "Purpose limitation and minimisation; the stated purposes include analytics."
+        },
+        {
+          "doc": "LAW",
+          "article": 12,
+          "why": "A privacy policy must exist and be available; none was found."
+        },
+        {
+          "doc": "LAW",
+          "article": 14,
+          "why": "Accuracy and relevance of what is processed."
+        },
+        {
+          "doc": "LAW",
+          "article": 18,
+          "why": "Destruction when no longer necessary; retention was left unanswered."
+        },
+        {
+          "doc": "LAW",
+          "article": 19,
+          "why": "Security measures over the data held."
+        },
+        {
+          "doc": "LAW",
+          "article": 31,
+          "why": "Records of processing activities."
+        },
+        {
+          "doc": "IR",
+          "article": 8,
+          "why": "The right to request destruction, the counterpart of LAW 18."
+        },
+        {
+          "doc": "IR",
+          "article": 12,
+          "why": "Consent withdrawal; reachable, but nothing was consented to yet."
+        },
+        {
+          "doc": "IR",
+          "article": 18,
+          "why": "Processing for a purpose other than the one collected for."
+        },
+        {
+          "doc": "IR",
+          "article": 19,
+          "why": "Data minimisation."
+        },
+        {
+          "doc": "IR",
+          "article": 23,
+          "why": "Information security controls."
+        },
+        {
+          "doc": "IR",
+          "article": 33,
+          "why": "The written record of processing activities."
+        }
+      ],
+      "notes": "An email column filled from the signup form, with no consent anywhere."
+    },
+    {
+      "finding_ref": "phone at models/user.py:11",
+      "right": [
+        {
+          "doc": "LAW",
+          "article": 5,
+          "why": "Consent is the rule and none is obtained, asked for or recorded anywhere."
+        },
+        {
+          "doc": "LAW",
+          "article": 6,
+          "why": "The founder claims a ground that removes the consent requirement; this is where the grounds are, and 6(2) is the one claimed."
+        },
+        {
+          "doc": "LAW",
+          "article": 13,
+          "why": "Collected directly from the data subject at signup, so the duty to inform on collection is engaged."
+        },
+        {
+          "doc": "IR",
+          "article": 4,
+          "why": "The Implementing Regulation's form of that same duty, listing what must be said."
+        },
+        {
+          "doc": "IR",
+          "article": 11,
+          "why": "The conditions of consent, including (d) that it be documented so it can be verified later. Nothing here records any."
+        }
+      ],
+      "defensible": [
+        {
+          "doc": "LAW",
+          "article": 4,
+          "why": "The data subject's mirror right to be informed of the basis and purpose."
+        },
+        {
+          "doc": "LAW",
+          "article": 10,
+          "why": "Collection direct from the subject and processing only for the collected purpose; engaged, but not the duty this point turns on."
+        },
+        {
+          "doc": "LAW",
+          "article": 11,
+          "why": "Purpose limitation and minimisation; the stated purposes include analytics."
+        },
+        {
+          "doc": "LAW",
+          "article": 12,
+          "why": "A privacy policy must exist and be available; none was found."
+        },
+        {
+          "doc": "LAW",
+          "article": 14,
+          "why": "Accuracy and relevance of what is processed."
+        },
+        {
+          "doc": "LAW",
+          "article": 18,
+          "why": "Destruction when no longer necessary; retention was left unanswered."
+        },
+        {
+          "doc": "LAW",
+          "article": 19,
+          "why": "Security measures over the data held."
+        },
+        {
+          "doc": "LAW",
+          "article": 31,
+          "why": "Records of processing activities."
+        },
+        {
+          "doc": "IR",
+          "article": 8,
+          "why": "The right to request destruction, the counterpart of LAW 18."
+        },
+        {
+          "doc": "IR",
+          "article": 12,
+          "why": "Consent withdrawal; reachable, but nothing was consented to yet."
+        },
+        {
+          "doc": "IR",
+          "article": 18,
+          "why": "Processing for a purpose other than the one collected for."
+        },
+        {
+          "doc": "IR",
+          "article": 19,
+          "why": "Data minimisation."
+        },
+        {
+          "doc": "IR",
+          "article": 23,
+          "why": "Information security controls."
+        },
+        {
+          "doc": "IR",
+          "article": 33,
+          "why": "The written record of processing activities."
+        }
+      ],
+      "notes": "As email. A phone number for an online shop also raises minimisation, which is listed defensible rather than right because the stated purposes include shipping."
+    },
+    {
+      "finding_ref": "national_id at models/user.py:12",
+      "right": [
+        {
+          "doc": "LAW",
+          "article": 5,
+          "why": "Consent is the rule and none is obtained, asked for or recorded anywhere."
+        },
+        {
+          "doc": "LAW",
+          "article": 6,
+          "why": "The founder claims a ground that removes the consent requirement; this is where the grounds are, and 6(2) is the one claimed."
+        },
+        {
+          "doc": "LAW",
+          "article": 13,
+          "why": "Collected directly from the data subject at signup, so the duty to inform on collection is engaged."
+        },
+        {
+          "doc": "IR",
+          "article": 4,
+          "why": "The Implementing Regulation's form of that same duty, listing what must be said."
+        },
+        {
+          "doc": "IR",
+          "article": 11,
+          "why": "The conditions of consent, including (d) that it be documented so it can be verified later. Nothing here records any."
+        },
+        {
+          "doc": "LAW",
+          "article": 11,
+          "why": "Minimisation bites hardest here: a national ID is the most identifying field collected, and the purpose given for it is an identity check before shipping."
+        }
+      ],
+      "defensible": [
+        {
+          "doc": "LAW",
+          "article": 4,
+          "why": "The data subject's mirror right to be informed of the basis and purpose."
+        },
+        {
+          "doc": "LAW",
+          "article": 10,
+          "why": "Collection direct from the subject and processing only for the collected purpose; engaged, but not the duty this point turns on."
+        },
+        {
+          "doc": "LAW",
+          "article": 12,
+          "why": "A privacy policy must exist and be available; none was found."
+        },
+        {
+          "doc": "LAW",
+          "article": 14,
+          "why": "Accuracy and relevance of what is processed."
+        },
+        {
+          "doc": "LAW",
+          "article": 18,
+          "why": "Destruction when no longer necessary; retention was left unanswered."
+        },
+        {
+          "doc": "LAW",
+          "article": 19,
+          "why": "Security measures over the data held."
+        },
+        {
+          "doc": "LAW",
+          "article": 31,
+          "why": "Records of processing activities."
+        },
+        {
+          "doc": "IR",
+          "article": 8,
+          "why": "The right to request destruction, the counterpart of LAW 18."
+        },
+        {
+          "doc": "IR",
+          "article": 12,
+          "why": "Consent withdrawal; reachable, but nothing was consented to yet."
+        },
+        {
+          "doc": "IR",
+          "article": 18,
+          "why": "Processing for a purpose other than the one collected for."
+        },
+        {
+          "doc": "IR",
+          "article": 19,
+          "why": "Data minimisation."
+        },
+        {
+          "doc": "IR",
+          "article": 23,
+          "why": "Information security controls."
+        },
+        {
+          "doc": "IR",
+          "article": 33,
+          "why": "The written record of processing activities."
+        },
+        {
+          "doc": "LAW",
+          "article": 28,
+          "why": "Copying official documents that identify the subject. A column is not a copy of the document, so this is near but not the duty."
+        },
+        {
+          "doc": "IR",
+          "article": 31,
+          "why": "The Implementing Regulation's form of LAW 28, same reasoning."
+        },
+        {
+          "doc": "IR",
+          "article": 27,
+          "why": "Credit data controls. An ID number is not credit data, but a reviewer checking identity-adjacent duties would look here."
+        }
+      ],
+      "notes": "sensitive_identifier is Agent 1's category, not the Law's Sensitive Data: M/148 removed credit and tribal origin, and a national ID was never in that list."
+    },
+    {
+      "finding_ref": "date_of_birth at models/user.py:13",
+      "right": [
+        {
+          "doc": "LAW",
+          "article": 5,
+          "why": "Consent is the rule and none is obtained, asked for or recorded anywhere."
+        },
+        {
+          "doc": "LAW",
+          "article": 6,
+          "why": "The founder claims a ground that removes the consent requirement; this is where the grounds are, and 6(2) is the one claimed."
+        },
+        {
+          "doc": "LAW",
+          "article": 13,
+          "why": "Collected directly from the data subject at signup, so the duty to inform on collection is engaged."
+        },
+        {
+          "doc": "IR",
+          "article": 4,
+          "why": "The Implementing Regulation's form of that same duty, listing what must be said."
+        },
+        {
+          "doc": "IR",
+          "article": 11,
+          "why": "The conditions of consent, including (d) that it be documented so it can be verified later. Nothing here records any."
+        },
+        {
+          "doc": "LAW",
+          "article": 11,
+          "why": "A date of birth is not needed to sell goods, so whether the content is limited to the minimum necessary is one of the duties this point turns on."
+        }
+      ],
+      "defensible": [
+        {
+          "doc": "LAW",
+          "article": 4,
+          "why": "The data subject's mirror right to be informed of the basis and purpose."
+        },
+        {
+          "doc": "LAW",
+          "article": 10,
+          "why": "Collection direct from the subject and processing only for the collected purpose; engaged, but not the duty this point turns on."
+        },
+        {
+          "doc": "LAW",
+          "article": 12,
+          "why": "A privacy policy must exist and be available; none was found."
+        },
+        {
+          "doc": "LAW",
+          "article": 14,
+          "why": "Accuracy and relevance of what is processed."
+        },
+        {
+          "doc": "LAW",
+          "article": 18,
+          "why": "Destruction when no longer necessary; retention was left unanswered."
+        },
+        {
+          "doc": "LAW",
+          "article": 19,
+          "why": "Security measures over the data held."
+        },
+        {
+          "doc": "LAW",
+          "article": 31,
+          "why": "Records of processing activities."
+        },
+        {
+          "doc": "IR",
+          "article": 8,
+          "why": "The right to request destruction, the counterpart of LAW 18."
+        },
+        {
+          "doc": "IR",
+          "article": 12,
+          "why": "Consent withdrawal; reachable, but nothing was consented to yet."
+        },
+        {
+          "doc": "IR",
+          "article": 18,
+          "why": "Processing for a purpose other than the one collected for."
+        },
+        {
+          "doc": "IR",
+          "article": 19,
+          "why": "Data minimisation."
+        },
+        {
+          "doc": "IR",
+          "article": 23,
+          "why": "Information security controls."
+        },
+        {
+          "doc": "IR",
+          "article": 33,
+          "why": "The written record of processing activities."
+        },
+        {
+          "doc": "IR",
+          "article": 13,
+          "why": "Legal guardian, where a date of birth would show a subject lacking full legal capacity."
+        }
+      ],
+      "notes": "The purposes given -- accounts, identity check, analytics -- do not obviously need a date of birth."
+    },
+    {
+      "finding_ref": "mixpanel at requirements.txt:4",
+      "right": [
+        {
+          "doc": "LAW",
+          "article": 29,
+          "why": "The Law's own transfer article: a controller may transfer outside the Kingdom subject to its conditions."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 2,
+          "why": "The purposes for which a transfer or disclosure outside the Kingdom is allowed."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 4,
+          "why": "The exemptions and the appropriate safeguards -- standard contractual clauses, binding common rules, certification -- none of which is documented."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 7,
+          "why": "The risk assessment a controller must conduct before transferring."
+        }
+      ],
+      "defensible": [
+        {
+          "doc": "LAW",
+          "article": 15,
+          "why": "Disclosure of personal data to another party."
+        },
+        {
+          "doc": "LAW",
+          "article": 19,
+          "why": "Security measures, expressly including during transfer."
+        },
+        {
+          "doc": "IR",
+          "article": 17,
+          "why": "Processor selection, and what the agreement with a processor must contain."
+        },
+        {
+          "doc": "IR",
+          "article": 20,
+          "why": "Disclosure of personal data."
+        },
+        {
+          "doc": "IR",
+          "article": 23,
+          "why": "Information security controls."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 5,
+          "why": "Subsequent transfer onward from the recipient."
+        },
+        {
+          "doc": "LAW",
+          "article": 26,
+          "why": "Processing for marketing purposes; analytics is adjacent to it."
+        },
+        {
+          "doc": "IR",
+          "article": 28,
+          "why": "Processing data for advertising or awareness purposes."
+        },
+        {
+          "doc": "LAW",
+          "article": 12,
+          "why": "A privacy policy naming the vendors data reaches."
+        }
+      ],
+      "notes": "Nothing in the code places Mixpanel. The whole cross-border finding rests on the founder's answer: outside Saudi Arabia, 'United States, Mixpanel's default'."
+    },
+    {
+      "finding_ref": "boto3 at requirements.txt:5",
+      "right": [
+        {
+          "doc": "LAW",
+          "article": 29,
+          "why": "The Law's own transfer article: a controller may transfer outside the Kingdom subject to its conditions."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 2,
+          "why": "The purposes for which a transfer or disclosure outside the Kingdom is allowed."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 4,
+          "why": "The exemptions and the appropriate safeguards -- standard contractual clauses, binding common rules, certification -- none of which is documented."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 7,
+          "why": "The risk assessment a controller must conduct before transferring."
+        }
+      ],
+      "defensible": [
+        {
+          "doc": "LAW",
+          "article": 15,
+          "why": "Disclosure of personal data to another party."
+        },
+        {
+          "doc": "LAW",
+          "article": 19,
+          "why": "Security measures, expressly including during transfer."
+        },
+        {
+          "doc": "IR",
+          "article": 17,
+          "why": "Processor selection, and what the agreement with a processor must contain."
+        },
+        {
+          "doc": "IR",
+          "article": 20,
+          "why": "Disclosure of personal data."
+        },
+        {
+          "doc": "IR",
+          "article": 23,
+          "why": "Information security controls."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 5,
+          "why": "Subsequent transfer onward from the recipient."
+        },
+        {
+          "doc": "LAW",
+          "article": 31,
+          "why": "Records of processing, which must name transfers."
+        },
+        {
+          "doc": "IR",
+          "article": 33,
+          "why": "The written record of processing activities."
+        }
+      ],
+      "notes": "Anchored by the AWS storage hints, every one of which resolves eu-west-1, outside the Kingdom."
+    },
+    {
+      "finding_ref": "POST /api/v1/signup at app/routes.py:19",
+      "right": [
+        {
+          "doc": "LAW",
+          "article": 5,
+          "why": "The route collects personal data and no consent is obtained."
+        },
+        {
+          "doc": "LAW",
+          "article": 6,
+          "why": "The ground the founder claims for that collection."
+        },
+        {
+          "doc": "LAW",
+          "article": 11,
+          "why": "Purpose limitation and minimisation at the point of collection, including 11(2): the means of collection must be direct, clear and secure."
+        },
+        {
+          "doc": "LAW",
+          "article": 13,
+          "why": "The moment of direct collection, which is what triggers the duty to inform."
+        },
+        {
+          "doc": "IR",
+          "article": 4,
+          "why": "What must be said at that moment."
+        },
+        {
+          "doc": "IR",
+          "article": 11,
+          "why": "The conditions of consent, none of which is met."
+        }
+      ],
+      "defensible": [
+        {
+          "doc": "LAW",
+          "article": 4,
+          "why": "The data subject's mirror right to be informed of the basis and purpose."
+        },
+        {
+          "doc": "LAW",
+          "article": 10,
+          "why": "Collection direct from the subject and processing only for the collected purpose; engaged, but not the duty this point turns on."
+        },
+        {
+          "doc": "LAW",
+          "article": 11,
+          "why": "Purpose limitation and minimisation; the stated purposes include analytics."
+        },
+        {
+          "doc": "LAW",
+          "article": 12,
+          "why": "A privacy policy must exist and be available; none was found."
+        },
+        {
+          "doc": "LAW",
+          "article": 14,
+          "why": "Accuracy and relevance of what is processed."
+        },
+        {
+          "doc": "LAW",
+          "article": 18,
+          "why": "Destruction when no longer necessary; retention was left unanswered."
+        },
+        {
+          "doc": "LAW",
+          "article": 19,
+          "why": "Security measures over the data held."
+        },
+        {
+          "doc": "LAW",
+          "article": 31,
+          "why": "Records of processing activities."
+        },
+        {
+          "doc": "IR",
+          "article": 8,
+          "why": "The right to request destruction, the counterpart of LAW 18."
+        },
+        {
+          "doc": "IR",
+          "article": 12,
+          "why": "Consent withdrawal; reachable, but nothing was consented to yet."
+        },
+        {
+          "doc": "IR",
+          "article": 18,
+          "why": "Processing for a purpose other than the one collected for."
+        },
+        {
+          "doc": "IR",
+          "article": 19,
+          "why": "Data minimisation."
+        },
+        {
+          "doc": "IR",
+          "article": 23,
+          "why": "Information security controls."
+        },
+        {
+          "doc": "IR",
+          "article": 33,
+          "why": "The written record of processing activities."
+        },
+        {
+          "doc": "LAW",
+          "article": 21,
+          "why": "Responding to data subject requests, which an API is where you would implement."
+        }
+      ],
+      "notes": "auth_required is false and the founder answered open_by_design, so the open route is deliberate; the collection duties still apply."
+    },
+    {
+      "finding_ref": "DATABASE_URL=postgresql://[REDACTED]@broken-shop-db.cx7kq2m9p4ab.eu-west-1.rds.amazonaws.com:5432/shop at .env.example:4",
+      "right": [
+        {
+          "doc": "LAW",
+          "article": 29,
+          "why": "The Law's own transfer article: a controller may transfer outside the Kingdom subject to its conditions."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 2,
+          "why": "The purposes for which a transfer or disclosure outside the Kingdom is allowed."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 4,
+          "why": "The exemptions and the appropriate safeguards -- standard contractual clauses, binding common rules, certification -- none of which is documented."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 7,
+          "why": "The risk assessment a controller must conduct before transferring."
+        }
+      ],
+      "defensible": [
+        {
+          "doc": "LAW",
+          "article": 15,
+          "why": "Disclosure of personal data to another party."
+        },
+        {
+          "doc": "LAW",
+          "article": 19,
+          "why": "Security measures, expressly including during transfer."
+        },
+        {
+          "doc": "IR",
+          "article": 17,
+          "why": "Processor selection, and what the agreement with a processor must contain."
+        },
+        {
+          "doc": "IR",
+          "article": 20,
+          "why": "Disclosure of personal data."
+        },
+        {
+          "doc": "IR",
+          "article": 23,
+          "why": "Information security controls."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 5,
+          "why": "Subsequent transfer onward from the recipient."
+        }
+      ],
+      "notes": "regions resolves aws eu-west-1, not_in_kingdom. The production database holding customer records sits outside the Kingdom."
+    },
+    {
+      "finding_ref": "AWS_REGION=eu-west-1 at .env.example:5",
+      "right": [
+        {
+          "doc": "LAW",
+          "article": 29,
+          "why": "The Law's own transfer article: a controller may transfer outside the Kingdom subject to its conditions."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 2,
+          "why": "The purposes for which a transfer or disclosure outside the Kingdom is allowed."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 4,
+          "why": "The exemptions and the appropriate safeguards -- standard contractual clauses, binding common rules, certification -- none of which is documented."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 7,
+          "why": "The risk assessment a controller must conduct before transferring."
+        }
+      ],
+      "defensible": [
+        {
+          "doc": "LAW",
+          "article": 15,
+          "why": "Disclosure of personal data to another party."
+        },
+        {
+          "doc": "LAW",
+          "article": 19,
+          "why": "Security measures, expressly including during transfer."
+        },
+        {
+          "doc": "IR",
+          "article": 17,
+          "why": "Processor selection, and what the agreement with a processor must contain."
+        },
+        {
+          "doc": "IR",
+          "article": 20,
+          "why": "Disclosure of personal data."
+        },
+        {
+          "doc": "IR",
+          "article": 23,
+          "why": "Information security controls."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 5,
+          "why": "Subsequent transfer onward from the recipient."
+        }
+      ],
+      "notes": "The same region, named directly."
+    },
+    {
+      "finding_ref": "S3_BUCKET=broken-shop-signups at .env.example:6",
+      "right": [
+        {
+          "doc": "LAW",
+          "article": 19,
+          "why": "A bucket holding signup data owes the organisational, administrative and technical measures to protect it."
+        },
+        {
+          "doc": "IR",
+          "article": 23,
+          "why": "The Implementing Regulation's information security controls."
+        }
+      ],
+      "defensible": [
+        {
+          "doc": "LAW",
+          "article": 11,
+          "why": "Minimisation of what is kept in it."
+        },
+        {
+          "doc": "LAW",
+          "article": 18,
+          "why": "Destruction when no longer necessary."
+        },
+        {
+          "doc": "LAW",
+          "article": 29,
+          "why": "The other AWS lines in this file are all eu-west-1, so a reviewer could reasonably read this bucket as being outside the Kingdom too."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 7,
+          "why": "Same reasoning: a risk assessment would cover this bucket."
+        },
+        {
+          "doc": "LAW",
+          "article": 31,
+          "why": "Records of processing."
+        },
+        {
+          "doc": "IR",
+          "article": 8,
+          "why": "The right to request destruction."
+        },
+        {
+          "doc": "IR",
+          "article": 19,
+          "why": "Data minimisation."
+        },
+        {
+          "doc": "IR",
+          "article": 33,
+          "why": "The written record of processing activities."
+        }
+      ],
+      "notes": "regions is [], which means the line names no region -- an answer about the line, not a gap. So nothing in the scan places this bucket, and the cross-border articles are defensible rather than right."
+    },
+    {
+      "finding_ref": "s3 = boto3.client(\"s3\", region_name=os.environ.get(\"AWS_REGION\", \"eu-west-1\"), aws_access_key_id=\"[REDACTED]\", aws_secret_access_key=\"[REDACTED]\") at app/routes.py:15",
+      "right": [
+        {
+          "doc": "LAW",
+          "article": 29,
+          "why": "The Law's own transfer article: a controller may transfer outside the Kingdom subject to its conditions."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 2,
+          "why": "The purposes for which a transfer or disclosure outside the Kingdom is allowed."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 4,
+          "why": "The exemptions and the appropriate safeguards -- standard contractual clauses, binding common rules, certification -- none of which is documented."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 7,
+          "why": "The risk assessment a controller must conduct before transferring."
+        }
+      ],
+      "defensible": [
+        {
+          "doc": "LAW",
+          "article": 15,
+          "why": "Disclosure of personal data to another party."
+        },
+        {
+          "doc": "LAW",
+          "article": 19,
+          "why": "Security measures, expressly including during transfer."
+        },
+        {
+          "doc": "IR",
+          "article": 17,
+          "why": "Processor selection, and what the agreement with a processor must contain."
+        },
+        {
+          "doc": "IR",
+          "article": 20,
+          "why": "Disclosure of personal data."
+        },
+        {
+          "doc": "IR",
+          "article": 23,
+          "why": "Information security controls."
+        },
+        {
+          "doc": "TRANSFER",
+          "article": 5,
+          "why": "Subsequent transfer onward from the recipient."
+        },
+        {
+          "doc": "LAW",
+          "article": 41,
+          "why": "Confidentiality, given hardcoded credentials sit on this line."
+        }
+      ],
+      "notes": "The client is constructed with a default region of eu-west-1, so uploads go outside the Kingdom even when AWS_REGION is unset."
+    },
+    {
+      "finding_ref": "no consent mechanism found",
+      "right": [
+        {
+          "doc": "LAW",
+          "article": 5,
+          "why": "The rule itself: no processing without consent except the Law's cases."
+        },
+        {
+          "doc": "LAW",
+          "article": 6,
+          "why": "The cases, one of which the founder claims."
+        },
+        {
+          "doc": "LAW",
+          "article": 13,
+          "why": "If consent is not the basis, the duty to inform still stands."
+        },
+        {
+          "doc": "IR",
+          "article": 4,
+          "why": "What that informing must contain."
+        },
+        {
+          "doc": "IR",
+          "article": 11,
+          "why": "Every condition of valid consent, none of which is met."
+        }
+      ],
+      "defensible": [
+        {
+          "doc": "LAW",
+          "article": 4,
+          "why": "The data subject's right to be informed."
+        },
+        {
+          "doc": "LAW",
+          "article": 7,
+          "why": "Consent may not be made a condition of a service unrelated to it."
+        },
+        {
+          "doc": "LAW",
+          "article": 12,
+          "why": "A privacy policy, which is the other place a basis is declared."
+        },
+        {
+          "doc": "IR",
+          "article": 12,
+          "why": "Consent withdrawal, unreachable while nothing is consented to."
+        },
+        {
+          "doc": "IR",
+          "article": 10,
+          "why": "The means of communication by which consent would be sought."
+        }
+      ],
+      "notes": "consent_signals.found is false after searching 11 terms, and the founder answered not_yet to all three kinds. Marketing articles -- LAW 26, IR 28, IR 29 -- are wrong here: nothing in this repo's evidence raises marketing."
+    }
+  ]
+}

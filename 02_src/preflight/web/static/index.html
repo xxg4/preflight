@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preflight — PDPL pre-launch check</title>
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app.css">
+<script src="/theme.js"></script>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<div class="pf">
+
+  <div id="live" class="sr-only" aria-live="polite"></div>
+
+  <header class="topbar">
+    <button id="home" class="btn brand" type="button" aria-label="Preflight, back to the start">
+      <img class="logo logo-light" src="/logo.svg" alt="" width="26" height="26">
+      <img class="logo logo-dark" src="/logo-dark.svg" alt="" width="26" height="26">
+      <span class="brand-name">Preflight</span>
+    </button>
+    <button id="theme" class="btn icon-btn" type="button" aria-label="Switch to dark mode">
+      <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/></svg>
+      <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.3M12 19.2v2.3M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.5 12h2.3M19.2 12h2.3M4.4 19.6 6 18M18 6l1.6-1.6"/></svg>
+    </button>
+  </header>
+
+  <main>
+
+    <!-- ===================== LANDING ===================== -->
+    <section id="screen-landing" class="screen landing" aria-labelledby="landing-title">
+      <div class="eyebrow">PDPL pre-launch check</div>
+      <h1 id="landing-title" class="hero" tabindex="-1">Know where you stand with PDPL — before you launch.</h1>
+      <p class="lead">Preflight reads your code, asks a few questions only you can answer, and matches what it finds against the actual text of the law — so gaps surface before launch, not after.</p>
+
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+          <div class="feature-title">Scan the code</div>
+          <div class="feature-text">Finds personal data fields, SDKs, endpoints and consent signals.</div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4 2.8c-.8.4-1.3 1-1.3 2.2"/><circle class="dot" cx="12" cy="17.5" r="0.9"/><rect x="3.5" y="3.5" width="17" height="17" rx="4"/></svg></div>
+          <div class="feature-title">Ask you</div>
+          <div class="feature-text">Five questions at most — only what the code can't show.</div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v13l-3-2.2-3 2.2-3-2.2-3 2.2v-13Z"/><path d="M8 9h8M8 12h5"/></svg></div>
+          <div class="feature-title">Get your report</div>
+          <div class="feature-text">Every finding traced to a file, a line and an article.</div>
+        </div>
+      </div>
+
+      <div id="not-ready" class="alert" role="alert" hidden>
+        <strong>This server can't run a check yet.</strong>
+        <ul id="not-ready-list"></ul>
+      </div>
+
+      <button id="start" class="btn btn-primary btn-large" type="button">Start a compliance check</button>
+      <div class="note start-note">Takes a few minutes. You can skip any question.</div>
+    </section>
+
+    <!-- ===================== INPUT ===================== -->
+    <section id="screen-input" class="screen input" aria-labelledby="input-title" hidden>
+      <button id="input-back" class="btn link small" type="button">← Back</button>
+      <div>
+        <h1 id="input-title" class="title" tabindex="-1">Where's your code?</h1>
+        <p class="muted">Paste a link to a public GitHub repository, or upload a .zip of your code if the repository is private. Secrets in your code are masked before anything is sent to the AI model.</p>
+      </div>
+
+      <div class="tabs" role="group" aria-label="How to share your code">
+        <button id="tab-link" class="btn tab" type="button" aria-pressed="true">Public repository</button>
+        <button id="tab-zip" class="btn tab" type="button" aria-pressed="false">Private repository (.zip)</button>
+      </div>
+
+      <div id="panel-link" class="field">
+        <label id="repo-url-label" for="repo-url">Public repository link</label>
+        <input id="repo-url" class="input-box" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://github.com/your-org/your-app">
+      </div>
+
+      <div id="panel-zip" class="field" hidden>
+        <span class="field-label">Upload your code</span>
+        <label for="zip-input" id="dropzone" class="dropzone">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M12 4 8 8M12 4l4 4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          <span id="zip-prompt" class="dropzone-prompt">Drop a .zip here or click to choose</span>
+          <span class="note">.zip only — up to 200 MB</span>
+          <input id="zip-input" class="file-input" type="file" accept=".zip,application/zip">
+        </label>
+        <span class="note">On GitHub: Code → Download ZIP. The file is unpacked for the scan and deleted when the scan ends.</span>
+      </div>
+
+      <div id="input-error" class="alert alert-inline" role="alert" hidden>
+        <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><circle class="dot" cx="12" cy="16" r="0.6"/></svg>
+        <span><strong id="input-error-title"></strong> <span id="input-error-message"></span></span>
+      </div>
+
+      <button id="continue" class="btn btn-primary btn-wide" type="button">Continue</button>
+    </section>
+
+    <!-- ===================== PROCESSING ===================== -->
+    <section id="screen-processing" class="screen processing" aria-labelledby="processing-title" hidden>
+      <div>
+        <h1 id="processing-title" class="title" tabindex="-1">Reading your code…</h1>
+        <p id="processing-detail" class="muted small-text"></p>
+        <p id="processing-progress" class="progress-line" hidden></p>
+      </div>
+      <ol id="steps" class="steps"></ol>
+    </section>
+
+    <!-- ===================== QUESTIONS ===================== -->
+    <section id="screen-questions" class="screen questions" aria-labelledby="question-text" hidden>
+      <div class="question-top">
+        <div class="question-counter">
+          <span id="question-count"></span>
+          <span id="question-title"></span>
+        </div>
+        <div class="bar"><div id="question-bar" class="bar-fill"></div></div>
+      </div>
+
+      <div class="card question-card">
+        <h1 id="question-text" class="question-text" tabindex="-1"></h1>
+        <div class="places">
+          <span class="places-label">Found in your code at</span>
+          <span id="question-places" class="chips"></span>
+        </div>
+        <div class="why">
+          <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5v.5"/></svg>
+          <span><strong>Why we ask: </strong><span id="question-why"></span></span>
+        </div>
+        <div id="question-parts" class="parts"></div>
+      </div>
+
+      <div class="question-nav">
+        <button id="question-back" class="btn link small" type="button">← Back</button>
+        <div class="question-actions">
+          <button id="question-skip" class="btn link" type="button">Skip this question</button>
+          <button id="question-next" class="btn btn-primary" type="button">Next question</button>
+        </div>
+      </div>
+      <span class="note skip-note">A skipped part is recorded as unanswered — never guessed.</span>
+    </section>
+
+    <!-- ===================== ERROR ===================== -->
+    <section id="screen-error" class="screen failure" aria-labelledby="error-title" hidden>
+      <div class="failure-icon"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><circle class="dot" cx="12" cy="16.5" r="0.7"/></svg></div>
+      <h1 id="error-title" class="title" tabindex="-1">Couldn't finish the check</h1>
+      <p id="error-message" class="muted"></p>
+      <div class="failure-actions">
+        <button id="error-retry" class="btn btn-primary" type="button">Try again</button>
+        <button id="error-back" class="btn btn-ghost" type="button">Back to start</button>
+      </div>
+    </section>
+
+    <!-- ===================== RESULTS ===================== -->
+    <section id="screen-results" class="screen results" aria-labelledby="results-title" hidden>
+      <div class="results-head">
+        <div>
+          <div id="results-repo" class="mono-line"></div>
+          <h1 id="results-title" class="title" tabindex="-1"></h1>
+        </div>
+        <div class="results-actions">
+          <a id="download-state" class="btn btn-ghost small-button" href="#" download>Download the record (JSON)</a>
+          <button id="export" class="btn btn-primary small-button" type="button">Export report</button>
+        </div>
+      </div>
+
+      <div id="verdict" class="card verdict">
+        <div class="verdict-main">
+          <span id="verdict-icon" class="verdict-icon"></span>
+          <div class="verdict-words">
+            <div class="verdict-eyebrow">LAUNCH VERDICT</div>
+            <div id="verdict-label" class="verdict-label"></div>
+            <div id="verdict-reason" class="verdict-reason"></div>
+          </div>
+        </div>
+        <div class="verdict-stats">
+          <div class="stat"><span class="stat-dot dot-fix"></span><span id="count-fix" class="stat-number"></span><span class="stat-label">To fix</span></div>
+          <div class="stat"><span class="stat-dot dot-confirm"></span><span id="count-confirm" class="stat-number"></span><span class="stat-label">To confirm</span></div>
+          <div class="stat"><span class="stat-dot dot-met"></span><span id="count-met" class="stat-number"></span><span class="stat-label">Confirmed met</span></div>
+        </div>
+      </div>
+
+      <div class="filters" id="filters">
+        <div class="filter-group" role="group" aria-label="Show">
+          <span class="filter-label">Show</span>
+          <button class="btn filter" type="button" data-status="all" aria-pressed="true">All</button>
+          <button class="btn filter" type="button" data-status="fix" aria-pressed="false">To fix</button>
+          <button class="btn filter" type="button" data-status="confirm" aria-pressed="false">To confirm</button>
+          <button class="btn filter" type="button" data-status="met" aria-pressed="false">Met</button>
+        </div>
+        <div class="filter-group" role="group" aria-label="Severity">
+          <span class="filter-label">Severity</span>
+          <button class="btn filter" type="button" data-severity="all" aria-pressed="true">All</button>
+          <button class="btn filter" type="button" data-severity="high" aria-pressed="false">High</button>
+          <button class="btn filter" type="button" data-severity="medium" aria-pressed="false">Medium</button>
+          <button class="btn filter" type="button" data-severity="low" aria-pressed="false">Low</button>
+        </div>
+      </div>
+
+      <div id="items" class="items"></div>
+      <div id="no-items" class="no-items" hidden>Nothing matches these filters.</div>
+
+      <div id="not-judged" class="card not-judged" hidden>
+        <div class="not-judged-title">Not judged</div>
+        <p id="not-judged-sentence" class="muted small-text"></p>
+        <ul id="not-judged-list" class="plain-list mono-list"></ul>
+        <div class="not-judged-actions">
+          <button id="not-judged-retry" class="btn btn-ghost small-button" type="button">Try again</button>
+          <span class="muted small-text">Judges every point again from your answers. You won't be asked the questions again.</span>
+        </div>
+      </div>
+
+      <div class="card answers">
+        <button id="answers-toggle" class="btn answers-toggle" type="button" aria-expanded="false" aria-controls="answers-list">
+          <span>Your answers</span>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+        <div id="answers-list" class="answers-list" hidden></div>
+      </div>
+
+      <p id="disclaimer" class="disclaimer"></p>
+    </section>
+
+  </main>
+</div>
+
+<!-- Icons the report builds its rows from: static markup, cloned, never assembled from data -->
+<template id="icon-chevron"><svg class="chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></template>
+<template id="icon-not_ready"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.5 20h19Z"/><path d="M12 10v4.5"/><path d="M12 17.2v.3"/></svg></template>
+<template id="icon-review"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></template>
+<template id="icon-no_issues"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg></template>
+<template id="icon-done"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17l9-11"/></svg></template>
+</body>
+</html>

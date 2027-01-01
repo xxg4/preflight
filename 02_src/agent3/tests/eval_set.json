@@ -1,0 +1,341 @@
+{
+  "about": "Findings written the way Agent 3 sends them, with the (doc, article) pairs a retriever must return for Agent 4. Expected articles were drafted from data/chunks.jsonl; 'why' names the paragraphs they rest on. Only verified items count in scores. All items were verified by Claude (the user delegated the review), with scripts/eval_review.py and eval/eval_review.csv; 'verified_by' records who checked an item, and 'why' lists the articles added in that review. Split: 'dev' for tuning, 'test' for the final report (about 70/30).",
+  "items": [
+    {
+      "id": "Q01", "split": "dev", "verified": true,
+      "query": "The registration endpoint POST /api/v1/users requires the user's national ID number and stores it in the users.national_id column. No consent is requested or recorded before the ID is collected.",
+      "expected": [["LAW", 5], ["IR", 11]],
+      "why": "LAW 5(1): no processing without consent. IR 11(1): conditions of consent, (d) consent documented.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q02", "split": "dev", "verified": true,
+      "query": "KYC onboarding asks customers to upload a photo of their national ID card or Iqama. The images are stored in an S3 bucket and kept indefinitely after the identity check is finished.",
+      "expected": [["LAW", 11], ["LAW", 18], ["LAW", 28], ["IR", 8], ["IR", 31]],
+      "why": "LAW 28: copying official documents where Data Subjects are identifiable. IR 31: refrain from photographing or copying official documents; destroy them once the purpose has ended. Added in review: LAW 18: 18(1) destroy when no longer necessary (kept after the check); IR 8: 8(1)(b) destroy when no longer necessary; LAW 11: 11(4) destroy data no longer necessary.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q03", "split": "test", "verified": true,
+      "query": "The production PostgreSQL database with the names, mobile numbers and home addresses of customers in Saudi Arabia is hosted in AWS eu-west-1 (Ireland). No assessment of the transfer and no safeguards such as standard contractual clauses are documented.",
+      "expected": [["LAW", 29], ["TRANSFER", 3], ["TRANSFER", 4], ["TRANSFER", 7]],
+      "why": "LAW 29: transfer outside the Kingdom and its conditions. TRANSFER 3: adequacy list of countries. TRANSFER 4: exemptions and appropriate safeguards (standard contractual clauses). TRANSFER 7: risk assessment before transferring.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q04", "split": "dev", "verified": true,
+      "query": "The mobile app embeds a third-party analytics SDK that sends device IDs, user IDs and in-app events to the vendor's servers in the United States.",
+      "expected": [["LAW", 29], ["TRANSFER", 3], ["TRANSFER", 4]],
+      "why": "LAW 29: transfer to a party outside the Kingdom. TRANSFER 3: adequate level of protection of the destination. TRANSFER 4: safeguards when the adequacy conditions are not met.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q05", "split": "dev", "verified": true,
+      "query": "There is no data retention policy. User accounts, order history and support tickets are kept forever, including accounts closed years ago, and no deletion job exists.",
+      "expected": [["LAW", 11], ["LAW", 18], ["IR", 8]],
+      "why": "LAW 11(4): destroy data no longer necessary. LAW 18(1): destroy without undue delay when no longer necessary. IR 8(1)(b): destruction when no longer necessary for the purpose.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q06", "split": "test", "verified": true,
+      "query": "The wellness app stores users' medical conditions, medications and blood test results, and every customer-support agent can view these fields in the admin panel.",
+      "expected": [["LAW", 23], ["IR", 26]],
+      "why": "LAW 23(1)-(2): restrict access to Health Data to the minimum number of employees. IR 26(3): access levels among employees; IR 26(6): minimum necessary.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q07", "split": "dev", "verified": true,
+      "query": "Patients' diagnoses and lab results are processed on the basis of a pre-ticked 'I agree' checkbox on the clinic booking form.",
+      "expected": [["LAW", 5], ["IR", 11]],
+      "why": "LAW 5(1): consent. IR 11(1)(a): consent given freely, not through misleading methods; IR 11(2)(a): explicit consent for Sensitive Data (health).",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q08", "split": "test", "verified": true,
+      "query": "A misconfigured database exposed the emails and password hashes of 50,000 customers. The issue was fixed, but neither SDAIA nor the affected users were notified.",
+      "expected": [["LAW", 19], ["LAW", 20], ["IR", 23], ["IR", 24]],
+      "why": "LAW 20(1)-(2): notify the Competent Authority and the Data Subject of a breach. IR 24(1): notify within 72 hours; IR 24(5): notify the Data Subject. Added in review: IR 23: security measures that limit breach risk; LAW 19: the misconfiguration is a failure of security measures.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q09", "split": "dev", "verified": true,
+      "query": "The incident response runbook allows up to 7 days before the regulator is told about a confirmed personal data breach and has no template for what the notification must contain.",
+      "expected": [["LAW", 20], ["IR", 24]],
+      "why": "LAW 20(1): notify the Competent Authority. IR 24(1): within 72 hours, with the listed content (a)-(e).",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q10", "split": "dev", "verified": true,
+      "query": "Customer data is handled by an outsourced call-center vendor under a purchase order only. There is no data processing agreement defining the purpose, duration, data categories or breach notification duties.",
+      "expected": [["LAW", 8], ["IR", 17]],
+      "why": "LAW 8: select Processors with guarantees and monitor them. IR 17(1): the agreement with the Processor must include purpose, categories, duration, breach notification.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q11", "split": "dev", "verified": true,
+      "query": "Our cloud hosting provider engages sub-processors in several countries that the company never reviewed or approved.",
+      "expected": [["LAW", 8], ["LAW", 29], ["IR", 17], ["TRANSFER", 3], ["TRANSFER", 4]],
+      "why": "LAW 8: subsequent contracts conducted by the Processor. IR 17(5): sub-Processors need guarantees and the Controller's prior acceptance. Added in review: LAW 29: sub-processors in several countries = transfer outside the Kingdom; TRANSFER 4: transfer core set (safeguards); TRANSFER 3: transfer core set (adequacy of the destinations).",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q12", "split": "dev", "verified": true,
+      "query": "The website collects names, emails and phone numbers through a contact form, but there is no privacy policy anywhere on the site.",
+      "expected": [["LAW", 12], ["LAW", 13], ["IR", 4]],
+      "why": "LAW 12: privacy policy available before collection. LAW 13: inform the Data Subject upon collection. IR 4(1): information to give before or when collecting.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q13", "split": "test", "verified": true,
+      "query": "The privacy notice does not say how long data is kept, does not explain how to withdraw consent, and gives no contact details for the data protection officer.",
+      "expected": [["LAW", 12], ["LAW", 13], ["IR", 4]],
+      "why": "IR 4(1)(b), (d), (f): DPO contact, storage period, how to withdraw consent. LAW 12 and LAW 13: privacy policy and information upon collection.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q14", "split": "dev", "verified": true,
+      "query": "The newsletter service sends promotional emails to every registered user without asking for marketing consent, and the emails have no unsubscribe link.",
+      "expected": [["LAW", 25], ["LAW", 26], ["IR", 28], ["IR", 29]],
+      "why": "LAW 25: prior consent and a mechanism to stop advertising by email. LAW 26: marketing needs consent. IR 28: consent for advertising material, opt-out. IR 29: Direct Marketing consent and halt mechanism.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q15", "split": "test", "verified": true,
+      "query": "Opting out of promotional SMS messages requires calling customer service, while opting in takes a single tap in the app.",
+      "expected": [["LAW", 25], ["IR", 28], ["IR", 29]],
+      "why": "LAW 25(2): clear mechanism to stop receiving materials. IR 28(3)(b) and IR 29(1)(b): halting must be as simple as giving consent.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q16", "split": "dev", "verified": true,
+      "query": "Users can give consent in the app, but there is no way to withdraw it, and processing continues after users ask to stop.",
+      "expected": [["LAW", 5], ["IR", 12]],
+      "why": "LAW 5(2): consent may be withdrawn at any time. IR 12(2)-(3): withdrawal as easy as giving consent; cease processing without undue delay.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q17", "split": "dev", "verified": true,
+      "query": "Users cannot get a copy of their personal data: the only export feature produces a proprietary binary file that cannot be opened without the company's software.",
+      "expected": [["LAW", 4], ["IR", 6]],
+      "why": "LAW 4(3): right to obtain their data in a readable and clear format. IR 6(2): a commonly used electronic format.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q18", "split": "test", "verified": true,
+      "query": "Data subject requests for access, correction and deletion sent to support@ are not tracked; some were answered after 90 days, and the requester's identity is never verified.",
+      "expected": [["LAW", 21], ["IR", 3]],
+      "why": "LAW 21: respond to requests within the period in the Regulations. IR 3(1): 30 days, (c) verify identity, (d) keep a record of requests.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q19", "split": "dev", "verified": true,
+      "query": "Users cannot edit their address or phone number in their profile, support refuses correction requests, and the outdated addresses keep being shared with delivery partners.",
+      "expected": [["LAW", 4], ["LAW", 14], ["LAW", 17], ["IR", 7], ["IR", 22]],
+      "why": "LAW 4(4): right to correction. LAW 17(1): notify corrections to entities the data was transferred to. IR 7: correction requests. IR 22(2): correcting and notifying parties. Added in review: LAW 14: outdated data keeps being processed and shared (verify accuracy).",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q20", "split": "dev", "verified": true,
+      "query": "When a user deletes their account, the row is only flagged is_deleted=true; the data stays in the database and in backups, and partners it was shared with are not told.",
+      "expected": [["LAW", 4], ["LAW", 11], ["LAW", 18], ["IR", 8]],
+      "why": "LAW 4(5): right to request destruction. LAW 18: destruction. IR 8(1)(a): destroy on request; IR 8(2): notify parties, destroy all copies including backups. Added in review: LAW 11: 11(4) destroy data no longer necessary.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q21", "split": "test", "verified": true,
+      "query": "The sign-up form of a food delivery app requires date of birth, gender, marital status and employer name, none of which the service uses.",
+      "expected": [["LAW", 11], ["IR", 19]],
+      "why": "LAW 11(3): content limited to the minimum necessary. IR 19(1): collect only the minimum Personal Data necessary.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q22", "split": "dev", "verified": true,
+      "query": "Call recordings collected for quality assurance are now used to train a voice-biometrics model, and customers were not told or asked.",
+      "expected": [["LAW", 5], ["LAW", 10], ["IR", 4], ["IR", 11], ["IR", 18]],
+      "why": "LAW 5(1): the purpose may not be changed without consent. LAW 10: processing for purposes other than those of collection. IR 18: processing for another purpose. Added in review: IR 4: 4(6) inform before processing for another purpose (customers were not told); IR 11: 11(2)(a) explicit consent; biometric data for identification is Sensitive Data.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q23", "split": "dev", "verified": true,
+      "query": "Sales leads bought from a data broker (names and phone numbers) are imported into the CRM and cold-called; the people are never told where their data came from.",
+      "expected": [["LAW", 10], ["LAW", 26], ["IR", 4], ["IR", 15]],
+      "why": "LAW 10: collection from a source other than the Data Subject. IR 15: collecting data from third parties. IR 4(3): inform within 30 days, including the source. Added in review: LAW 26: marketing needs data collected directly from the Data Subject (bought leads).",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q24", "split": "dev", "verified": true,
+      "query": "A crawler scrapes names, job titles and emails from public professional profiles into the marketing database.",
+      "expected": [["LAW", 10], ["LAW", 26], ["IR", 15]],
+      "why": "LAW 10(2): data publicly available or from a publicly available source. IR 15(2): ensure collection from a publicly available source is lawful. Added in review: LAW 26: marketing needs data collected directly from the Data Subject (scraped).",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q25", "split": "dev", "verified": true,
+      "query": "The fraud-detection service processes transaction history and device fingerprints on the basis of 'legitimate interest', but no balancing assessment was ever documented.",
+      "expected": [["LAW", 6], ["IR", 16]],
+      "why": "LAW 6(4): legitimate interest without consent. IR 16(2): fraud detection as a legitimate interest; IR 16(3): documented assessment before processing.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q26", "split": "test", "verified": true,
+      "query": "The app refuses to work unless users allow access to their full contact list, which is shared with advertising partners.",
+      "expected": [["LAW", 7], ["LAW", 15], ["IR", 11], ["IR", 20]],
+      "why": "LAW 7: consent may not be a condition of a service unless directly related. IR 11(1)(a): consent freely given, complying with Article 7 of the Law. Added in review: LAW 15: the contact list is disclosed to advertising partners; IR 20: 20(4) disclosing data of people who are not the user.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q27", "split": "dev", "verified": true,
+      "query": "An educational game for children under 13 collects names, school names and voice recordings, with no parental consent and no check that the person consenting is the child's guardian.",
+      "expected": [["LAW", 5], ["IR", 11], ["IR", 13]],
+      "why": "LAW 5(1): consent of the legal guardian. IR 11(1)(c): consent by a person with full legal capacity. IR 13(2): verify guardianship before relying on the guardian's consent.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q28", "split": "dev", "verified": true,
+      "query": "Personal data in the customer database is stored unencrypted, the admin panel has no multi-factor authentication, and access to records is not logged.",
+      "expected": [["LAW", 19], ["IR", 23]],
+      "why": "LAW 19: organizational, administrative and technical measures to protect data. IR 23: security measures and NCA controls.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q29", "split": "dev", "verified": true,
+      "query": "Contractors who had access to customer records are not bound by any confidentiality obligation once their contract ends.",
+      "expected": [["LAW", 41]],
+      "why": "LAW 41: protect confidentiality even after the end of the occupational or contractual relationship.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q30", "split": "test", "verified": true,
+      "query": "A new feature combines customers' purchase history with location data bought from a partner to build behavioural profiles. No privacy impact assessment was carried out.",
+      "expected": [["LAW", 10], ["LAW", 22], ["IR", 15], ["IR", 25]],
+      "why": "LAW 22: impact assessment for products and services. IR 25(1)(b): linking datasets obtained from different sources requires an impact assessment. Added in review: IR 15: collecting data from third parties; LAW 10: location data bought from a partner (not from the Data Subject).",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q31", "split": "dev", "verified": true,
+      "query": "An HR screening tool automatically rejects job applicants based on CV parsing, with no human review, and applicants are not told that the decision is automated.",
+      "expected": [["LAW", 22], ["IR", 4], ["IR", 11], ["IR", 25]],
+      "why": "IR 4(5)(c): say whether decisions are made solely by automated processing. IR 11(2)(c): explicit consent for automated decisions. IR 25(1)(c): impact assessment for automated decisions. Added in review: LAW 22: the Law's impact assessment rule behind IR 25.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q32", "split": "dev", "verified": true,
+      "query": "The fintech app pulls customers' credit reports from the credit bureau and shares them with partner lenders without notifying the customers.",
+      "expected": [["LAW", 24], ["IR", 27]],
+      "why": "LAW 24(2): notify the Data Subject of requests to disclose Credit Data. IR 27(2): consent and notification for disclosure of Credit Data.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q33", "split": "dev", "verified": true,
+      "query": "The company's core business is processing health records at large scale, but no data protection officer has been appointed.",
+      "expected": [["LAW", 30], ["IR", 32]],
+      "why": "LAW 30(2): situations where a personal data protection officer must be appointed. IR 32(1)(c): core activities based on processing sensitive data.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q34", "split": "test", "verified": true,
+      "query": "There is no record of processing activities listing the purposes, data categories, recipients, transfers abroad and retention periods.",
+      "expected": [["LAW", 31], ["IR", 33]],
+      "why": "LAW 31: records of processing activities with minimum content. IR 33: record kept, written, and its minimum content.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q35", "split": "dev", "verified": true,
+      "query": "Customer lists are shared with a partner company, which uses them for its own marketing campaigns, without the customers' consent.",
+      "expected": [["LAW", 15], ["IR", 20]],
+      "why": "LAW 15: Disclosure only in the listed situations, e.g. with consent. IR 20: conditions for disclosing Personal Data.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q36", "split": "dev", "verified": true,
+      "query": "A government agency's request for customer records was answered by email, without documenting the request or verifying who was asking.",
+      "expected": [["LAW", 15], ["IR", 20]],
+      "why": "LAW 15(3): disclosure to a Public Entity. IR 20(3): document the request for Disclosure and the related measures.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q37", "split": "test", "verified": true,
+      "query": "Analytics datasets labelled 'anonymised' still contain postcode, birth date and gender, so customers can be re-identified, and no re-identification test has been done.",
+      "expected": [["IR", 9]],
+      "why": "IR 9(1): ensure re-identification is impossible and evaluate the anonymisation techniques.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q38", "split": "dev", "verified": true,
+      "query": "Customer records are shared with a university for a research study with names and national IDs left in; the data is not pseudonymised.",
+      "expected": [["LAW", 15], ["LAW", 27], ["IR", 20], ["IR", 30]],
+      "why": "LAW 27: scientific, research or statistical purposes. IR 30(3): pseudonymise data processed for research. Added in review: IR 20: conditions for disclosing Personal Data; LAW 15: identifiable records disclosed to the university.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q39", "split": "dev", "verified": true,
+      "query": "Customer records are replicated nightly to the parent company's central CRM in Egypt. No binding corporate rules or standard contractual clauses are in place.",
+      "expected": [["LAW", 29], ["TRANSFER", 2], ["TRANSFER", 3], ["TRANSFER", 4]],
+      "why": "LAW 29: transfer outside the Kingdom. TRANSFER 2(1): central processing as a purpose. TRANSFER 4(2)(C): binding common rules or standard contractual clauses for groups. Added in review: TRANSFER 3: transfer core set (is Egypt on the adequacy list).",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q40", "split": "dev", "verified": true,
+      "query": "Data sent to our overseas support vendor is passed on by that vendor to its own subcontractors in other countries, with no controls on these onward transfers.",
+      "expected": [["LAW", 8], ["LAW", 29], ["IR", 17], ["TRANSFER", 3], ["TRANSFER", 4], ["TRANSFER", 5]],
+      "why": "TRANSFER 5: the Law and Regulations apply to subsequent transfers. IR 17(5): sub-Processors. Added in review: LAW 29: data sent to an overseas vendor; TRANSFER 3: transfer core set; TRANSFER 4: transfer core set (no controls = no safeguards); LAW 8: the Law's rule on subsequent contracts by the Processor.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q41", "split": "test", "verified": true,
+      "query": "Employee facial-recognition templates from the attendance system are synced daily to the vendor's platform in Singapore, and no risk assessment of this transfer exists.",
+      "expected": [["LAW", 29], ["TRANSFER", 3], ["TRANSFER", 4], ["TRANSFER", 7]],
+      "why": "LAW 29: transfer outside the Kingdom. TRANSFER 7(1)(B): risk assessment for continuous transfer of sensitive data. Added in review: TRANSFER 3: transfer core set; TRANSFER 4: transfer core set.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q42", "split": "dev", "verified": true,
+      "query": "The overseas processor's accreditation certificate expired last year, but transfers that relied on it as the safeguard have continued.",
+      "expected": [["LAW", 29], ["TRANSFER", 3], ["TRANSFER", 4], ["TRANSFER", 6]],
+      "why": "TRANSFER 4: certificate of accreditation as a safeguard. TRANSFER 6: exemption revoked when safeguards fail; halt the transfer. Added in review: TRANSFER 3: transfer core set; LAW 29: the transfers continue outside the Kingdom.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q43", "split": "dev", "verified": true,
+      "query": "The CRM contains duplicate and outdated customer records, and there is no process to check data accuracy before records are used for credit decisions.",
+      "expected": [["LAW", 14], ["IR", 22]],
+      "why": "LAW 14: verify accuracy, completeness and timeliness before processing. IR 22(5)(b): periodic review of accuracy.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q44", "split": "test", "verified": true,
+      "query": "The company is based in Dubai and offers its app to users living in Saudi Arabia; its compliance review assumes the Saudi data protection law does not apply.",
+      "expected": [["LAW", 2]],
+      "why": "LAW 2(1): the Law applies to processing of data of individuals residing in the Kingdom by any party outside the Kingdom.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q45", "split": "dev", "verified": true,
+      "query": "Users' emergency contact details are used to reach their family when the user cannot be reached during a medical emergency, and no record justifies this use.",
+      "expected": [["LAW", 6], ["IR", 14]],
+      "why": "LAW 6(1): actual interests of the Data Subject when communicating with them is impossible. IR 14: retain evidence that the interest exists.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q46", "split": "test", "verified": true,
+      "query": "Privacy requests can only be submitted by fax; there is no email, SMS or in-app channel.",
+      "expected": [["LAW", 21], ["IR", 10]],
+      "why": "IR 10: means of communication for Data Subject requests (e-mail, text messages, national address, applications). Added in review: LAW 21: respond in the method the Regulations set (IR 10 details it).",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q47", "split": "dev", "verified": true,
+      "query": "Consent is collected in the app but never logged, so the company cannot show when or how a given user consented or to which purposes.",
+      "expected": [["IR", 11]],
+      "why": "IR 11(1)(d): consent documented for future verification with time and means; (e): separate consent per purpose.",
+      "verified_by": "claude"
+    },
+    {
+      "id": "Q48", "split": "dev", "verified": true,
+      "query": "The hospital's contract with its outsourced laboratory processor has no clauses about protecting patients' health data.",
+      "expected": [["LAW", 8], ["LAW", 23], ["IR", 17], ["IR", 26]],
+      "why": "IR 26(5): the agreement with Processors must oblige them to follow the Health Data measures. IR 17(1): contents of the agreement with the Processor. Added in review: LAW 23: the Law's Health Data rule behind IR 26; LAW 8: the Law's Processor rule behind IR 17.",
+      "verified_by": "claude"
+    }
+  ]
+}

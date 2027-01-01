@@ -1,0 +1,27 @@
+{
+  "marked_by": "Claude Opus 5, in this session",
+  "marked_on": "2026-09-22",
+  "procedure": "Marked from each row's citation, lead-in, paragraph text, evidence and founder answer, with the labels' own mark column withheld from the view. The seal is procedural only: this session reviewed all 21 signed labels point by point minutes earlier, so these marks are NOT independent of them. Report as a consistency check, never as human agreement.",
+  "marks": {
+    "S01": ["defensible", "Processor selection is the neighbouring duty; this point is a residency hint about a named production instance, not the content of the GCP agreement."],
+    "S02": ["defensible", "IR 8 is destruction on the data subject's request, and 8(3) says it does not prejudice LAW 18; nobody has made a request, and the point turns on basis and purpose."],
+    "S03": ["right", "The founder puts Mixpanel's data in the United States, so the safeguards TRANSFER 4(3) requires are squarely engaged at this dependency."],
+    "S04": ["right", "The founder puts Stripe's data in the US and Ireland, so the pre-transfer risk assessment and its required elements apply."],
+    "S05": ["right", "TRANSFER 4(2) is the exemption route a controller transferring abroad must be measured against, and this transfer is established by the founder's answer."],
+    "S06": ["right", "boto3 is AWS, and broken_shop's AWS_REGION resolves eu-west-1, not in the Kingdom, so the transfer conditions apply even with no founder answer on this point."],
+    "S07": ["defensible", "IR 8(2) is the mechanics of destroying data once destruction is due; this point turns on what the consent-receipts bucket is and where it sits."],
+    "S08": ["defensible", "The notice duty about data leaving the Kingdom follows from a transfer; a bucket name with no region on it does not itself impose it."],
+    "S09": ["wrong", "IR 22(3) triggers when the controller identifies data as inaccurate and suspends processing. Nothing in this point concerns accuracy, and it would send a reviewer to the wrong lifecycle stage."],
+    "S10": ["wrong", "IR 27 governs Credit Data under the Credit Information Law. A Stripe webhook carries payment outcomes, which is not credit data."],
+    "S11": ["wrong", "IR 30's gate is processing for scientific, research or statistical purposes without consent. 'Product analytics' is commercial, and the founder claims contract, not the research route. The documented false match."],
+    "S12": ["right", "The founder answered consent, and IR 11(1) is the article stating the conditions that consent must meet. Exactly what the curated mapping is for."],
+    "S13": ["right", "The founder answered contract_or_law, and LAW 6(2) is that ground in the Law's own words."],
+    "S14": ["wrong", "IR 28(2) conditions consent for advertising or awareness material. The founder's purposes are accounts, payment and order confirmations, all transactional, so the article's own gate is not met."],
+    "S15": ["right", "Mixpanel is a Processor receiving personal data abroad, so the duty to instruct it and to act on its breaches is the central duty for a vendor point."],
+    "S16": ["defensible", "Same article as S01 on the same point: processor instructions are the neighbouring duty to a residency hint, so the same mark."],
+    "S17": ["defensible", "LAW 4 is the rights list the controller must honour over this field; the point is an endpoint that changes an email address."],
+    "S18": ["defensible", "Right article, wrong sub-duty: the retention claim is weighed against LAW 18(1)'s duty to destroy. 18(2) is the mandatory-retention exception, which nobody has claimed."],
+    "S19": ["wrong", "The consent gap here is general. IR 28(2)'s condition is advertising or awareness material, and this repo sends none."],
+    "S20": ["wrong", "No analytics purpose at all on this point -- accounts and order updates, on consent. The plain form of the documented IR 30 false match."]
+  }
+}
